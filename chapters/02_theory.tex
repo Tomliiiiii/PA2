@@ -4,20 +4,20 @@
 \section{ROS2 basics}
 \label{sec:ros2_basics}
 
-ROS2 (Robot Operating System 2) is a framework for robot software. Despite its name, it is not an operating system but a collection of libraries and tools that run on top of an operating system such as Linux~\citep{ros2_jazzy}. ROS2 provides ready-made packages for tasks such as mapping and navigation, for example SLAM Toolbox and Nav2, so that these do not have to be developed from scratch. ROS2 is widely used in robotics research, and navigation and SLAM are among its most common applications~\citep{albatati2026}. Its modular structure makes it possible to combine existing packages with own nodes into a larger system~\citep{bonci2023}. The most important concepts are explained below, each with an example from this project.
+ROS2 (Robot Operating System 2) is a framework for robot software. Despite its name, it is not an operating system but a collection of libraries and tools that run on top of an operating system such as Linux~\citep{ros2_jazzy}. ROS2 provides packages for tasks such as mapping and navigation, for example SLAM Toolbox and Nav2, so that these do not have to be developed from scratch. ROS2 is widely used in robotics research, and navigation and SLAM are among its most common applications~\citep{albatati2026}. Its modular structure makes it possible to combine existing packages with own nodes into a larger system~\citep{bonci2023}. The most important concepts are explained below, each with an example from a mobile robot with a lidar.
 
 \begin{description}
-  \item[Node] A node is a program with one specific task, for example reading the lidar or controlling the motors. A robot system consists of many nodes that run at the same time and work together~\citep{ros2_jazzy}. Example: the lidar driver \texttt{sllidar\_node}.
+  \item[Node] A node is a program with one specific task, for example reading the lidar or controlling the motors. A robot system consists of many nodes that run at the same time and work together~\citep{ros2_jazzy}. Example: the driver of a lidar sensor.
 
   \item[Topic] A topic is a named channel over which nodes exchange data, for example \texttt{/scan} for the lidar data. Topics are used for data that is sent continuously~\citep{ros2_jazzy}.
 
-  \item[Publisher and subscriber] A node that sends data on a topic is a publisher, a node that receives data from a topic is a subscriber. A topic can have several publishers and several subscribers, and they do not need to know each other~\citep{ros2_jazzy}. Example: the lidar driver publishes on \texttt{/scan}, and SLAM Toolbox and Nav2 subscribe to it.
+  \item[Publisher and subscriber] A node that sends data on a topic is a publisher, a node that receives data from a topic is a subscriber. A topic can have several publishers and several subscribers, and they do not need to know each other~\citep{ros2_jazzy}. Example: the lidar driver publishes on \texttt{/scan}, and the mapping and navigation nodes subscribe to it.
 
   \item[Message] Each topic has a fixed message type that defines the structure of the data~\citep{ros2_jazzy}. Example: \texttt{sensor\_msgs/LaserScan} contains the distances measured by the lidar, \texttt{geometry\_msgs/Twist} contains a linear and an angular velocity.
 
   \item[Service] A service is used for a single request with an answer, similar to a function call~\citep{ros2_jazzy}. Example: saving the map.
 
-  \item[Action] An action is used for longer tasks. A client sends a goal, receives feedback while the task is running and a result at the end. The goal can also be cancelled~\citep{ros2_jazzy}. Example: Nav2 receives a navigation goal as an action and reports the progress until the goal is reached.
+  \item[Action] An action is used for longer tasks. A client sends a goal, receives feedback while the task is running and a result at the end. The goal can also be cancelled~\citep{ros2_jazzy}. Example: a navigation system receives a navigation goal as an action and reports the progress until the goal is reached.
 
   \item[Parameter] Parameters are settings of a node that can be changed without changing the code, for example in a configuration file~\citep{ros2_jazzy}. Example: the maximum velocity of the robot in Nav2.
 
@@ -28,7 +28,7 @@ ROS2 (Robot Operating System 2) is a framework for robot software. Despite its n
 
 The communication between nodes is based on DDS (Data Distribution Service). Nodes find each other automatically in the same network, without a central server~\citep{ros2_jazzy,albatati2026}. This is why for example a computer in the same network can also receive the topics of the robot.
 
-\paragraph{Coordinate frames.} The positions of the robot and its sensors are described with coordinate frames. The library \texttt{tf2} keeps track of the transforms between these frames, so that for example a lidar point can be converted from the lidar frame into the map frame~\citep{ros2_jazzy}. The ROS standard REP~103 defines SI units and a coordinate system with $x$ forward, $y$ to the left and $z$ up~\citep{rep103}. REP~105 defines the standard frames of a mobile robot~\citep{rep105}:
+\paragraph{Coordinate frames.} The positions of the robot and its sensors are described with coordinate frames. The library \texttt{tf2} keeps track of the transforms between these frames, so that for example a lidar point can be converted from the lidar frame into the map frame~\citep{ros2_jazzy}. The ROS standard REP~103 defines SI units and a coordinate system with $x$ forward, $y$ to the left and $z$ up~\citep{ros_reps}. REP~105 defines the standard frames of a mobile robot~\citep{ros_reps}:
 \begin{itemize}
   \item \texttt{base\_link} is fixed to the robot,
   \item \texttt{odom} is a frame in which the robot position changes smoothly but drifts over time (odometry),
@@ -36,49 +36,87 @@ The communication between nodes is based on DDS (Data Distribution Service). Nod
 \end{itemize}
 The transform chain is therefore \texttt{map}~$\rightarrow$~\texttt{odom}~$\rightarrow$~\texttt{base\_link}~$\rightarrow$~sensor frames.
 
-\section{Mapping and navigation}
+\section{Lidar}
+\label{sec:theory_lidar}
+
+A lidar measures the distance to surrounding objects with laser light. To measure in more than one direction, the laser beam is moved by a scanning mechanism, for example by turning the measuring unit with a motor or by moving a mirror~\citep{raj2020}. A 2D lidar, like the one used in this work, measures in a single plane around the sensor. It therefore only detects objects that cross this plane.
+
+\section{SLAM}
 \label{sec:theory_slam}
 
-\paragraph{Lidar.} A lidar measures the distance to surrounding objects with laser light. To measure in more than one direction, the laser beam is moved by a scanning mechanism, for example by turning the measuring unit with a motor or by moving a mirror~\citep{raj2020}. A 2D lidar, like the one used in this work, measures in a single plane around the sensor. It therefore only detects objects that cross this plane.
+This section explains the principle of SLAM, the main approaches and the package SLAM Toolbox that was used in this work.
 
-\paragraph{Approaches to SLAM.} SLAM has been studied for several decades. Early approaches were based on filters, for example the extended Kalman filter or particle filters, which update the estimate of the robot pose and the map step by step. Most current systems are based on graph optimisation: the robot poses are stored as nodes of a graph, the measurements between the poses form the edges, and the whole graph is optimised to find the map that fits all measurements best~\citep{cadena2016,grisetti2010}. As sensors, mainly lidars and cameras are used~\citep{cadena2016}.
+\subsection{Principle}
+To navigate, a robot needs a map of its surroundings and has to know its own position in this map. If no map exists yet, both have to be estimated at the same time. This is called SLAM (simultaneous localisation and mapping). In ROS2, the positioning system provides the transform \texttt{map}~$\rightarrow$~\texttt{odom}, and the odometry of the robot provides \texttt{odom}~$\rightarrow$~\texttt{base\_link}~\citep{nav2_docs}.
 
-\paragraph{Mapping and localisation.} To navigate, a robot needs a map of its surroundings and has to know its own position in this map. If no map exists yet, both have to be estimated at the same time. This is called SLAM (simultaneous localisation and mapping). In ROS2, the positioning system provides the transform \texttt{map}~$\rightarrow$~\texttt{odom}, and the odometry of the robot provides \texttt{odom}~$\rightarrow$~\texttt{base\_link}~\citep{nav2_concepts}.
+\subsection{Approaches}
+SLAM has been studied for several decades. Early approaches were based on filters, for example the extended Kalman filter or particle filters, which update the estimate of the robot pose and the map step by step. Most current systems are based on graph optimisation: the robot poses are stored as nodes of a graph, the measurements between the poses form the edges, and the whole graph is optimised to find the map that fits all measurements best~\citep{cadena2016,grisetti2010}. As sensors, mainly lidars and cameras are used~\citep{cadena2016}.
 
-In this work, SLAM Toolbox was used, a ROS2 package for 2D SLAM with a lidar, which follows the graph-based approach~\citep{slam_toolbox,grisetti2010}. It is also the default package for mapping in Nav2~\citep{nav2_concepts}. SLAM Toolbox matches each new laser scan with the previous scans (scan matching), stores the robot poses in a pose graph and corrects the graph when the robot comes back to a place it has already seen (loop closure). The odometry of the robot is used as the starting point for the scan matching. SLAM Toolbox publishes the map on \texttt{/map} and the transform \texttt{map}~$\rightarrow$~\texttt{odom}. It can run in a synchronous mode, where every scan is processed, or in an asynchronous mode, where a new scan is only processed when the previous one is finished~\citep{slam_toolbox}.
+\subsection{SLAM Toolbox}
+In this work, SLAM Toolbox was used, a ROS2 package for 2D SLAM with a lidar, which follows the graph-based approach~\citep{slam_toolbox,grisetti2010}. It is also the default package for mapping in Nav2~\citep{nav2_docs}. SLAM Toolbox matches each new laser scan with the previous scans (scan matching), stores the robot poses in a pose graph and corrects the graph when the robot comes back to a place it has already seen (loop closure). The odometry of the robot is used as the starting point for the scan matching. SLAM Toolbox publishes the map on \texttt{/map} and the transform \texttt{map}~$\rightarrow$~\texttt{odom}. It can run in a synchronous mode, where every scan is processed, or in an asynchronous mode, where a new scan is only processed when the previous one is finished~\citep{slam_toolbox}.
 
-\paragraph{Costmaps.} For navigation, the surroundings are represented as a costmap. This is a 2D grid in which each cell has a cost: unknown, free, occupied, or inflated~\citep{nav2_concepts}. Inflated cells form a safety zone around obstacles, so that the robot keeps a distance to them. The costmap is built from several layers, for example from the saved map and from the current sensor data~\citep{nav2_concepts}. In Nav2, a global costmap is used for planning the whole path, and a smaller local costmap around the robot is used for following it.
+\section{Navigation}
+\label{sec:theory_navigation}
 
-\paragraph{Planning and control.} Navigation is split into two tasks~\citep{nav2_concepts}:
+This section describes the general concepts of navigation that are used by most navigation systems. Their implementation in ROS2 is described in Section~\ref{sec:theory_nav2}.
+
+\subsection{Costmaps}
+For navigation, the surroundings are represented as a costmap. This is a 2D grid in which each cell has a cost: unknown, free, occupied, or inflated~\citep{nav2_docs}. Inflated cells form a safety zone around obstacles, so that the robot keeps a distance to them. The costmap is built from several layers, for example from the saved map and from the current sensor data~\citep{nav2_docs}. Usually, a global costmap is used for planning the whole path, and a smaller local costmap around the robot is used for following it.
+
+\subsection{Planning and control}
+Navigation is split into two tasks~\citep{nav2_docs}:
 \begin{itemize}
   \item A \emph{planner} computes a path from the current position of the robot to the goal, using the global costmap.
   \item A \emph{controller} follows this path and computes the velocity commands, using the local costmap. In this way, the robot can also react to obstacles that are not in the map.
 \end{itemize}
-One of the controllers available in Nav2 is the MPPI controller (model predictive path integral). It samples many possible trajectories, rates them with several criteria (e.g.\ distance to the path and to obstacles) and chooses the best one~\citep{nav2_docs}. The Rotation Shim Controller can be placed in front of another controller. If the path points in a very different direction than the robot, it first turns the robot on the spot and then hands over to the other controller~\citep{nav2_rotation_shim}.
 
-\paragraph{Nav2.} Nav2 is the navigation stack of ROS2 and consists of several nodes~\citep{nav2_concepts}:
+\section{Nav2}
+\label{sec:theory_nav2}
+
+\subsection{Structure}
+Nav2 is the navigation stack of ROS2 and consists of several nodes~\citep{nav2_docs}:
 \begin{itemize}
   \item the \emph{behavior tree navigator} receives the goal as an action (Section~\ref{sec:ros2_basics}) and coordinates the other nodes,
   \item the \emph{planner server} and the \emph{controller server} contain the planner and the controller,
   \item the \emph{behavior server} runs recovery behaviours when the robot is stuck, for example clearing the costmap, turning on the spot or backing up,
   \item the \emph{velocity smoother} limits the velocities and accelerations before the command is sent to the robot,
-  \item the \emph{collision monitor} checks the commands again directly before they are sent to the robot and can slow down or stop the robot to prevent a collision~\citep{nav2_collision_monitor}.
+  \item the \emph{collision monitor} checks the commands again directly before they are sent to the robot and can slow down or stop the robot to prevent a collision~\citep{nav2_docs}.
 \end{itemize}
 
-Nav2 can also be used while the map is still being created. In this case, SLAM Toolbox provides the map and the transform \texttt{map}~$\rightarrow$~\texttt{odom}, and no separate localisation is needed~\citep{nav2_slam}.
+\subsection{Controllers}
+One of the controllers available in Nav2 is the MPPI controller (model predictive path integral). It samples many possible trajectories, rates them with several criteria (e.g.\ distance to the path and to obstacles) and chooses the best one~\citep{nav2_docs}. The Rotation Shim Controller can be placed in front of another controller. If the path points in a very different direction than the robot, it first turns the robot on the spot and then hands over to the other controller~\citep{nav2_docs}.
 
-\paragraph{Exploration.} To create a map without driving the robot by hand, the robot has to decide by itself where to go next. A common approach is frontier-based exploration~\citep{yamauchi1997}. A \emph{frontier} is the border between known free space and unknown space in the map. The robot drives to a frontier, sees the area behind it, and the map grows. This is repeated until no reachable frontiers are left. The ROS2 package \texttt{explore\_lite} implements this approach. It reads the map, selects a frontier and sends it as a goal to Nav2~\citep{m_explore}.
+\subsection{Navigation while mapping}
+Nav2 can also be used while the map is still being created. In this case, SLAM Toolbox provides the map and the transform \texttt{map}~$\rightarrow$~\texttt{odom}, and no separate localisation is needed~\citep{nav2_docs}.
+
+\section{Autonomous exploration}
+\label{sec:theory_exploration}
+
+To create a map without driving the robot by hand, the robot has to decide by itself where to go next. A common approach is frontier-based exploration, which was introduced by Yamauchi~\citep{yamauchi1997}. A \emph{frontier} is the border between known free space and unknown space in the map. The idea is that the robot gains the most new information about its surroundings when it drives to such a border, because from there it can see into the unknown area~\citep{yamauchi1997}.
+
+The exploration is a loop of three steps~\citep{yamauchi1997}:
+\begin{enumerate}
+  \item \emph{Detect frontiers:} every unknown cell of the map that has a free neighbour cell is a frontier cell. Neighbouring frontier cells are grouped into frontiers. Frontiers that are smaller than a minimum size are ignored.
+  \item \emph{Select a frontier:} one of the frontiers is chosen as the next goal, and the robot drives there.
+  \item \emph{Update the map:} on the way and at the goal, the sensors measure the new area and the map grows. Some frontiers disappear, new ones appear.
+\end{enumerate}
+These steps are repeated until no frontiers are left. Then the reachable area is completely mapped.
+
+In ROS2, this approach is implemented in the package \texttt{explore\_lite}~\citep{m_explore}. It reads the map, searches for frontiers starting from the position of the robot, and only considers frontiers that can be reached through free space. Frontiers smaller than a minimum size (parameter \texttt{min\_frontier\_size}) are ignored. Each frontier gets a cost from two terms: the distance from the robot to the closest cell of the frontier, weighted with \texttt{potential\_scale}, and the size of the frontier, weighted with \texttt{gain\_scale}. Close and large frontiers are therefore preferred. The centre of the frontier with the lowest cost is sent to Nav2 as a goal~\citep{m_explore}.
+
+The search is repeated regularly (parameter \texttt{planner\_frequency}), so the goal can change while the robot is driving. If the robot does not get closer to a frontier for a certain time (parameter \texttt{progress\_timeout}), or if Nav2 aborts the goal, the frontier is put on a blacklist and is not selected again. The exploration stops when no frontiers are found or when all remaining frontiers are on the blacklist. Optionally, the robot then drives back to its start position (parameter \texttt{return\_to\_init})~\citep{m_explore}.
 
 \section{Challenges of self-driving robots}
 \label{sec:challenges}
 
-Outdoor and agricultural environments are more difficult for mobile robots than indoor environments. The literature names the following challenges:
-\begin{itemize}
-  \item \textbf{Localisation:} GNSS signals are often blocked, reflected or inaccurate, for example near buildings or trees. Other methods such as SLAM are therefore needed~\citep{aguiar2020,oliveira2021}.
-  \item \textbf{Changing environment:} Outdoor environments change quickly, for example through plant growth, weather or season. This makes it difficult to use a map over a long time~\citep{aguiar2020}.
-  \item \textbf{Drift:} Small errors of the position estimate add up during long operations~\citep{aguiar2020}.
-  \item \textbf{Terrain:} Uneven or sloped ground makes driving and perception more difficult, and wheeled robots can compact the soil~\citep{oliveira2021,aguiar2020}.
-  \item \textbf{Perception:} Changing light conditions and objects that hide each other make it difficult to recognise the surroundings~\citep{oliveira2021,aguiar2020}.
-  \item \textbf{Cost and robustness:} Sensors are expensive and have to work in harsh conditions~\citep{oliveira2021}.
-\end{itemize}
-Besides these technical challenges, safety is important as soon as robots work near humans~\citep{duckett2018}.
+Outdoor and agricultural environments are more difficult for mobile robots than indoor environments. SLAM with a 2D lidar in indoor environments is a mature research field, but harsh outdoor environments are still a challenge~\citep{aguiar2020}. Agricultural robots have to move in dynamic and semi-structured environments~\citep{duckett2018,oliveira2021}. The main challenges named in the literature are described below.
+
+\paragraph{Localisation.} The most common way to localise a robot outdoors is satellite navigation (GNSS). In many agricultural and forest environments, however, the satellite signals are blocked or reflected, so that the position is unavailable or inaccurate~\citep{aguiar2020}. Therefore, robots depend on localisation methods that work without GNSS, such as SLAM and visual odometry~\citep{aguiar2020}. These methods have a drift problem: small errors of the estimated motion add up over time, so the error grows with the length of the path~\citep{aguiar2020}. In addition, stony soil can interfere with the data of the wheel odometry and the IMU~\citep{oliveira2021}.
+
+\paragraph{Changing and large environments.} Agricultural environments are highly dynamic and change drastically over the year~\citep{aguiar2020}. The appearance of objects also changes as plants grow~\citep{duckett2018}. A map that was created at one point in time may therefore not fit any more later, which makes long-term mapping difficult. For this reason, tests at different times of the day and of the year and in all weather conditions are needed~\citep{aguiar2020}. Agricultural areas are also large, and their maps are dense and used over a long time, which leads to a high memory consumption~\citep{aguiar2020}. Some environments are difficult to map because they contain few distinctive objects, for example the long corridors of a vineyard~\citep{aguiar2020}.
+
+\paragraph{Terrain.} Ground robots have to drive on uneven, inhomogeneous and muddy soil~\citep{duckett2018}. Wheeled robots are strongly affected by the local terrain, for example by rocks and branches, and steep slopes make it difficult for robots to move~\citep{oliveira2021}. Irregular terrain also leads to an unstable motion of the robot~\citep{aguiar2020}. On steep slopes, the localisation has to estimate all six degrees of freedom of the robot pose, not only the position and heading in a plane~\citep{aguiar2020}. Finally, robots that constantly drive over the field can compact the soil~\citep{oliveira2021}.
+
+\paragraph{Perception, robustness and cost.} Changes in the lighting conditions interfere with camera-based systems, and objects that are hidden behind leaves or branches (occlusion) are a recurring problem~\citep{oliveira2021}. Vision systems therefore have to be robust to changes in illumination and weather~\citep{duckett2018}. The sensors themselves can be affected by temperature, humidity and dust~\citep{oliveira2021}, and most current robot platforms are not robust to real-world conditions such as mud, rain or fog~\citep{duckett2018}. Better sensors are usually more expensive, and the financial cost is the biggest barrier that prevents small producers from using robots~\citep{oliveira2021}.
+
+\paragraph{Safety.} As soon as robots work near humans, safety becomes important. Human supervision will be a vital safety factor for most agricultural robots in the near future, because there is no safety infrastructure in the fields~\citep{duckett2018}. A common approach is to slow down or stop the robot to prevent accidents, but this reduces its productivity~\citep{duckett2018}. Robots also need to be aware of humans and predict their actions, and their motion should be understandable for humans~\citep{duckett2018}. Some commercial agricultural robots use a lidar or collision sensors to detect people and objects and to stop in time~\citep{oliveira2021}.

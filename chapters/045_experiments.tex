@@ -1,0 +1,202 @@
+\chapter{Experiments}
+\label{ch:experiments}
+
+Three experiments were carried out to evaluate the navigation system: navigation to several goals with photos (Section~\ref{sec:exp_nav}), exploration inside a defined zone (Section~\ref{sec:exp_zone}) and the behaviour with goals that cannot be reached (Section~\ref{sec:exp_unreachable}). Each experiment was repeated five times.
+
+\section{Test environment and general procedure}
+\label{sec:exp_general}
+
+The experiments were carried out at home \todo{living room or outside; size of the area, floor, obstacles, sketch of the test area as figure}. The start position of the robot was marked on the floor with tape, so that the robot started at the same position and in the same direction in every run. Because SLAM Toolbox creates a new map at every start, the origin of the map frame is the start position. All goal coordinates below are given in this frame ($x$ forward, $y$ to the left).
+
+Before every run, the whole system was restarted with \texttt{bringup.launch.py} and the robot was kept still until Nav2 was active. The terminal output was saved for every run, and a screenshot of the map was taken in Foxglove at the end. Times were taken from the timestamps in the log. Distances were measured with a measuring tape.
+
+\section{Experiment 1: Navigation to several goals}
+\label{sec:exp_nav}
+
+\subsection{Aim}
+The robot should drive to several goals one after the other, avoid an obstacle that is not in the map, and take a photo at every goal.
+
+\subsection{Setup and procedure}
+Three waypoints were marked on the floor with tape (Table~\ref{tab:exp_nav_waypoints}). They were sent to Nav2 as one waypoint mission (action \texttt{follow\_waypoints}), so that the plugin \texttt{PhotoAtWaypoint} saves a photo at every waypoint.
+
+\begin{table}[H]
+  \centering
+  \caption{Waypoints of Experiment 1 in the map frame.}
+  \label{tab:exp_nav_waypoints}
+  \begin{tabular}{lrrl}
+    \toprule
+    Waypoint & $x$ [m] & $y$ [m] & Description \\
+    \midrule
+    1 & \todo{} & \todo{} & \todo{} \\
+    2 & \todo{} & \todo{} & \todo{} \\
+    3 & \todo{} & \todo{} & \todo{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Procedure of one run:
+\begin{enumerate}
+  \item Place the robot at the start mark and start \texttt{bringup.launch.py}.
+  \item Send the waypoint mission as soon as Nav2 is active.
+  \item While the robot drives to waypoint~1, place an obstacle on the direct path between waypoint~1 and waypoint~2. The obstacle is \todo{object, size, colour} and higher than \SI{20}{\centi\metre}, so that the lidar can detect it.
+  \item Wait for the result of the mission.
+  \item Measure the distance between the centre of the robot and the mark of waypoint~3.
+  \item Check the photos in \texttt{/ros2\_ws/photos}.
+\end{enumerate}
+
+\subsection{Measured values}
+\begin{itemize}
+  \item Number of reached waypoints (from the result of the mission, \texttt{missed\_waypoints}).
+  \item Duration of the mission, from sending the mission until the result.
+  \item Number of saved photos and whether the goal is visible on them.
+  \item Whether the obstacle was avoided without contact.
+  \item Number of \texttt{Failed to make progress} messages and recovery behaviours in the log.
+  \item Position error at waypoint~3. The robot only stops at the last waypoint, so the error can only be measured there.
+\end{itemize}
+
+\subsection{Expected result}
+In all five runs, the robot reaches all three waypoints, saves three photos and drives around the obstacle without touching it. The position error at waypoint~3 is smaller than the goal tolerance of Nav2 (\texttt{xy\_goal\_tolerance}, \todo{value}). Based on the first tests (Section~\ref{sec:nav_results}), each waypoint is reached in less than \SI{30}{\second}.
+
+\subsection{Results}
+\todo{Fill in after the tests.}
+
+\begin{table}[H]
+  \centering
+  \caption{Results of Experiment 1.}
+  \label{tab:exp_nav_results}
+  \begin{tabular}{crrcrrr}
+    \toprule
+    Run & Waypoints & Photos & Obstacle & Recoveries & Duration [s] & Error [cm] \\
+     & reached & saved & avoided & & & \\
+    \midrule
+    1 & /3 & /3 & & & & \\
+    2 & /3 & /3 & & & & \\
+    3 & /3 & /3 & & & & \\
+    4 & /3 & /3 & & & & \\
+    5 & /3 & /3 & & & & \\
+    \midrule
+    Mean & & & & & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Discussion}
+\todo{Comparison with the expected result, reasons for differences.}
+
+\subsection{Conclusion}
+\todo{Short conclusion.}
+
+\section{Experiment 2: Exploration inside a zone}
+\label{sec:exp_zone}
+
+\subsection{Aim}
+The robot should explore an area on its own and stay inside a defined rectangular zone, even if the area around the zone is open. When the zone is explored, the exploration should stop by itself.
+
+\subsection{Setup and procedure}
+The zone was defined as a rectangle from $x = \todo{}$ to $\todo{}$\,m and from $y = \todo{}$ to $\todo{}$\,m and created with \texttt{make\_zone\_mask.py}. Its corners were marked on the floor with tape. The test area was chosen so that it is larger than the zone on at least \todo{number} sides, so that the robot would leave the zone without the keepout filter.
+
+Procedure of one run:
+\begin{enumerate}
+  \item Place the robot at the start mark and start \texttt{bringup.launch.py} with \texttt{zone:=true}.
+  \item As soon as Nav2 is active, check in Foxglove that the zone is visible in the global costmap.
+  \item Start \texttt{explore\_lite} with the parameter file \texttt{explore\_zone.yaml}.
+  \item Observe whether the robot crosses the tape line. If it does, estimate the largest distance outside the zone.
+  \item Stop the run when \texttt{explore\_lite} reports that the exploration is finished, or after \SI{10}{\minute}.
+  \item Save the map and take a screenshot of the map and the zone in Foxglove.
+\end{enumerate}
+
+\subsection{Measured values}
+\begin{itemize}
+  \item Whether the exploration stopped by itself.
+  \item Duration from the start of \texttt{explore\_lite} until the end of the exploration.
+  \item Number of goals set by \texttt{explore\_lite}.
+  \item Whether the robot left the zone, and if so, how far.
+  \item Whether the robot returned to the start position at the end (parameter \texttt{return\_to\_init}).
+\end{itemize}
+
+\subsection{Expected result}
+The robot does not leave the zone, because the keepout area is an obstacle in the global and the local costmap. Because of the inflation, the centre of the robot keeps a distance to the border, and only the robot body may come close to the tape line. \texttt{explore\_lite} finds no frontiers outside the zone, stops when the zone is explored and drives back to the start position. Based on the first indoor test, the exploration takes a few minutes \todo{estimate for the size of the zone}.
+
+It is not certain whether \texttt{explore\_lite} stops by itself. This depends on whether the keepout filter also marks the unknown cells outside the zone as occupied in the global costmap. If not, \texttt{explore\_lite} would still find frontiers at the border of the zone and send goals that Nav2 cannot reach.
+
+\subsection{Results}
+\todo{Fill in after the tests.}
+
+\begin{table}[H]
+  \centering
+  \caption{Results of Experiment 2.}
+  \label{tab:exp_zone_results}
+  \begin{tabular}{crrccl}
+    \toprule
+    Run & Duration [s] & Goals & Stopped by & Left zone & Returned \\
+     & & & itself & (distance) & to start \\
+    \midrule
+    1 & & & & & \\
+    2 & & & & & \\
+    3 & & & & & \\
+    4 & & & & & \\
+    5 & & & & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Discussion}
+\todo{Comparison with the expected result, reasons for differences.}
+
+\subsection{Conclusion}
+\todo{Short conclusion.}
+
+\section{Experiment 3: Unreachable goals}
+\label{sec:exp_unreachable}
+
+\subsection{Aim}
+If a goal cannot be reached, Nav2 should give up after a limited time and the robot should stop safely, instead of trying to reach the goal for ever.
+
+\subsection{Setup and procedure}
+The goal was placed in an area that is closed off completely by walls and obstacles higher than \SI{20}{\centi\metre} \todo{describe the area, e.g.\ room behind a closed door}. At the start, this area is unknown in the map. Because the planner is allowed to plan through unknown areas, Nav2 first plans a path and only notices that the goal cannot be reached when the map grows.
+
+Procedure of one run:
+\begin{enumerate}
+  \item Place the robot at the start mark and start \texttt{bringup.launch.py}.
+  \item As soon as Nav2 is active, set the goal in Foxglove with the \emph{2D pose} tool at \todo{position}.
+  \item Observe the behaviour of the robot.
+  \item Stop the run when Nav2 reports that the goal failed, or after \SI{5}{\minute}. A run that is stopped after \SI{5}{\minute} counts as \emph{not aborted}.
+\end{enumerate}
+
+\subsection{Measured values}
+\begin{itemize}
+  \item Final state of the goal (aborted by Nav2 or stopped after \SI{5}{\minute}).
+  \item Time from setting the goal until Nav2 aborts it.
+  \item Recovery behaviours executed (e.g.\ spin, back up, wait), counted in the log.
+  \item Whether the robot touched an obstacle.
+  \item Short description of the behaviour (e.g.\ driving back and forth, turning on the spot).
+\end{itemize}
+
+\subsection{Expected result}
+When no path to the goal can be found or the robot makes no progress, the behaviour tree of Nav2 executes recovery behaviours and tries again. After a limited number of retries \todo{number of retries in the behavior tree used}, the goal is aborted and the robot stops. In all five runs, Nav2 aborts the goal before the limit of \SI{5}{\minute} and the robot does not touch any obstacle.
+
+\subsection{Results}
+\todo{Fill in after the tests.}
+
+\begin{table}[H]
+  \centering
+  \caption{Results of Experiment 3.}
+  \label{tab:exp_unreachable_results}
+  \begin{tabularx}{\textwidth}{crrcX}
+    \toprule
+    Run & Aborted & Time [s] & Contact & Behaviour / recoveries \\
+    \midrule
+    1 & & & & \\
+    2 & & & & \\
+    3 & & & & \\
+    4 & & & & \\
+    5 & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Discussion}
+\todo{Comparison with the expected result. If Nav2 does not abort, possible changes (e.g.\ fewer retries, time limit for goals).}
+
+\subsection{Conclusion}
+\todo{Short conclusion.}

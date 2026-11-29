@@ -1,7 +1,7 @@
 \chapter{Source Code}
 \label{app:code}
 
-The bridge node is a ROS2 Python package (\texttt{ament\_python}) named \texttt{rasprover\_bridge}. It is built with \texttt{colcon build} inside the ROS2 container and started with \texttt{ros2 run rasprover\_bridge bridge}. The calibrated distance scale is passed as parameter: \texttt{--ros-args -p odom\_scale:=0.0097}.
+The bridge node is a ROS2 Python package (\texttt{ament\_python}) named \texttt{rasprover\_bridge}. It is built with \texttt{colcon build} inside the ROS2 container. The bridge node is started by the launch file \texttt{robot.launch.py} together with the lidar driver, the URDF and the camera, and the whole system is started with \texttt{bringup.launch.py} (Listings~\ref{lst:launch} and~\ref{lst:bringuplaunch}). The calibrated distance scale is passed to the bridge node as parameter \texttt{odom\_scale} in \texttt{robot.launch.py}.
 
 The container was created with the following command on the Raspberry Pi:
 
@@ -15,7 +15,9 @@ docker run -it --name ros2 \
 
 \lstinputlisting[language=Python, caption={\texttt{bridge\_node.py}}, label={lst:bridge}]{code/bridge_node.py}
 
-\lstinputlisting[language=XML, caption={Robot description \texttt{rasprover.urdf}}, label={lst:urdf}]{code/rasprover_bridge/rasprover.urdf}
+The robot description \texttt{rasprover.urdf} is the official model \texttt{rasp\_rover.urdf} of Waveshare~\citep{waveshare_ugv_ws}. Lines 327--548 (pan-tilt module) were removed and the following part was added at the end of the file:
+
+\lstinputlisting[language=XML, firstline=327, lastline=335, caption={Added \texttt{laser} frame in \texttt{rasprover.urdf}}, label={lst:urdf}]{code/rasprover_bridge/rasprover.urdf}
 
 \lstinputlisting[language=Python, caption={Launch file \texttt{robot.launch.py}}, label={lst:launch}]{code/rasprover_bridge/robot.launch.py}
 

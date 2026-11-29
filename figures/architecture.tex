@@ -10,12 +10,13 @@
     \node[comp, minimum width=4.0cm, minimum height=1.6cm] (pi) {\textbf{Raspberry Pi 5}\\ROS2 Jazzy (Docker)\\bridge node};
     \node[comp, minimum width=4.0cm, minimum height=1.6cm, right=2.6cm of pi] (esp) {\textbf{ESP32}\\(driver board)\\PID motor control};
     \node[comp, above left=1.0cm and -1.6cm of pi] (lidar) {RPLIDAR A2M12};
-    \node[comp, above right=1.0cm and -1.6cm of pi] (cam) {USB camera\\5\,MP, 160°};
+    \node[comp, above right=1.0cm and -1.6cm of pi] (cam) {USB camera};
     \node[comp, above left=1.0cm and -1.6cm of esp] (imu) {9-axis IMU};
     \node[comp, above right=1.0cm and -1.6cm of esp] (ina) {INA219\\voltage};
     \node[comp, below left=1.0cm and -1.6cm of esp] (mot) {4$\times$ N20 motor\\with encoder};
     \node[comp, below right=1.0cm and -1.6cm of esp] (oled) {OLED, LEDs};
     \node[comp, minimum width=2.1cm, right=0.8cm of esp] (bat) {3S battery\\UPS module};
+    \node[comp, below=1.0cm of pi] (laptop) {Laptop\\Foxglove};
     \draw[arr, <->] (pi) -- node[lbl, above] {UART (JSON)} node[lbl, below, align=center] {40-pin header\\+ \SI{5}{\volt} supply} (esp);
     \draw[arr] (lidar) -- node[lbl, left] {USB / UART} (pi);
     \draw[arr] (cam) -- node[lbl, right] {USB} (pi);
@@ -24,6 +25,7 @@
     \draw[arr, <->] (esp) -- node[lbl, left] {PWM / enc.} (mot);
     \draw[arr] (esp) -- node[lbl, right] {I\textsuperscript{2}C / PWM} (oled);
     \draw[arr, dashed] (bat) -- node[lbl, above] {power} (esp);
+    \draw[arr, <->] (pi) -- node[lbl, right] {WLAN} (laptop);
   \end{tikzpicture}
   \caption{Hardware architecture of the robot.}
   \label{fig:architecture}

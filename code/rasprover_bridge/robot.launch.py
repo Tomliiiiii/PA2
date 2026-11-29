@@ -1,6 +1,7 @@
 """
 Starts the complete robot with one command:
-  - robot_state_publisher (URDF: base_link -> laser, imu_link)
+  - robot_state_publisher and joint_state_publisher (official Waveshare URDF with added laser frame)
+  - v4l2_camera (USB camera)
   - rasprover bridge node (cmd_vel, odom, imu, battery)
   - RPLIDAR A2M12 driver (/scan)
   - foxglove_bridge (optional, for visualisation on the laptop)
@@ -40,11 +41,29 @@ def generate_launch_description():
             parameters=[{'robot_description': robot_description}],
         ),
 
+        # Wheel joints (continuous) for the TF tree
+        Node(
+            package='joint_state_publisher',
+            executable='joint_state_publisher',
+            parameters=[{'robot_description': robot_description}],
+        ),
+
+        # USB camera (only used for the photos at the waypoints)
+        Node(
+            package='v4l2_camera',
+            executable='v4l2_camera_node',
+            parameters=[{'video_device': '/dev/video0',
+                         'image_size': [640, 480],
+                         'time_per_frame': [1, 5]}],
+        ),
+
         # Bridge to the ESP32 (keep the robot still for 2 s after start)
         Node(
             package='rasprover_bridge',
             executable='bridge',
-            parameters=[{'odom_scale': 0.0097}],
+            parameters=[{'odom_scale': 0.0097,
+                         'base_frame': 'base_footprint',
+                         'imu_frame': 'base_imu_link'}],
             output='screen',
         ),
 

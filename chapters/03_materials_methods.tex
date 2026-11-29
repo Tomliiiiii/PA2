@@ -6,7 +6,7 @@
 
 A Waveshare RaspRover with a Raspberry Pi~5 was used~\citep{waveshare_rasprover}. Instead of rebuilding the chassis from the previous work~\citep{graham2024}, this platform was chosen because it already has four driven wheels with encoders, an inertial measurement unit (IMU), a voltage measurement and its own motor controller. A Slamtec RPLIDAR A2M12 lidar was used to sense the environment~\citep{slamtec_a2m12}.
 
-The robot has two controllers (Fig.~\ref{fig:architecture}). The Raspberry Pi~5 is the main computer and runs ROS2 and all other software. An ESP32 microcontroller on the Waveshare driver board controls the motors and reads the sensors on the board~\citep{waveshare_driver}. The Raspberry Pi is plugged onto the driver board with its 40-pin header, which provides both the \SI{5}{\volt} supply and the UART connection to the ESP32. Table~\ref{tab:components} lists the sensors and actuators.
+The robot has two controllers (Fig.~\ref{fig:architecture}). The Raspberry Pi~5 is the main computer and runs ROS2 and all other software. An ESP32 microcontroller on the Waveshare driver board controls the motors and reads the sensors on the board~\citep{waveshare_rasprover}. The Raspberry Pi is plugged onto the driver board with its 40-pin header, which provides both the \SI{5}{\volt} supply and the UART connection to the ESP32. Table~\ref{tab:components} lists the sensors and actuators.
 
 \input{figures/architecture}
 
@@ -21,9 +21,9 @@ The robot has two controllers (Fig.~\ref{fig:architecture}). The Raspberry Pi~5 
     \midrule
     Sensor   & RPLIDAR A2M12             & UART over USB   & 360° 2D scan~\citep{slamtec_a2m12} \\
     Sensor   & Wheel encoders            & ESP32           & Speed and distance of each side \\
-    Sensor   & 9-axis IMU                & I\textsuperscript{2}C, ESP32 & Acceleration, angular rate and magnetic field~\citep{waveshare_driver} \\
-    Sensor   & INA219                    & I\textsuperscript{2}C, ESP32 & Battery voltage~\citep{waveshare_driver} \\
-    Sensor   & USB camera                & USB             & Not used in this work \\
+    Sensor   & 9-axis IMU                & I\textsuperscript{2}C, ESP32 & Acceleration, angular rate and magnetic field~\citep{waveshare_rasprover} \\
+    Sensor   & INA219                    & I\textsuperscript{2}C, ESP32 & Battery voltage~\citep{waveshare_rasprover} \\
+    Sensor   & USB camera                & USB             & Photos at the waypoints (Section~\ref{sec:exp_nav}) \\
     Actuator & 4 DC gear motors          & ESP32           & Drive (skid steering) \\
     Actuator & Lidar motor               & Lidar           & Rotation of the lidar head \\
     \bottomrule
@@ -39,10 +39,36 @@ The Raspberry Pi runs the Raspberry Pi OS image from Waveshare (Debian Bookworm,
 
 ROS2 Jazzy Jalisco was chosen because it is a long-term support (LTS) release~\citep{ros2_jazzy}. This also follows the recommendation of the previous work to use an LTS release instead of Rolling~\citep{graham2024}. ROS2 Jazzy is made for Ubuntu~24.04 and not for Raspberry Pi OS. Therefore, ROS2 was run in a Docker container based on the official image \texttt{ros:jazzy-ros-base}. This way, the manufacturer image stays unchanged. The container was started with host networking (for the visualisation on the laptop), with access to the device files (serial port of the ESP32 and the lidar) and with the ROS2 workspace mounted from the Raspberry Pi, so the code is not lost when the container is deleted (Appendix~\ref{app:code}).
 
+The image \texttt{ros:jazzy-ros-base} only contains the core packages of ROS2. All other packages were installed in the container with \texttt{apt} or built from source in the workspace (Table~\ref{tab:packages}). The packages installed with \texttt{apt} are not stored in the workspace, so they have to be installed again when the container is created anew.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Software packages used in the ROS2 container.}
+  \label{tab:packages}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    \textbf{Package} & \textbf{Installation} & \textbf{Purpose} \\
+    \midrule
+    \texttt{ros:jazzy-ros-base} & Docker image & ROS2 core (communication, command line tools, \texttt{robot\_state\_publisher}) \\
+    \texttt{sllidar\_ros2} & source (workspace) & Driver of the lidar, publishes \texttt{/scan} \\
+    \texttt{slam\_toolbox} & apt & Creates the map (SLAM)~\citep{slam_toolbox} \\
+    \texttt{navigation2}, \texttt{nav2\_bringup} & apt & Navigation: path planning, control and recoveries~\citep{nav2_docs} \\
+    \texttt{foxglove\_bridge} & apt & Connection to Foxglove on the laptop~\citep{foxglove_bridge} \\
+    \texttt{joint\_state\_publisher} & apt & Publishes the positions of the wheel joints of the URDF \\
+    \texttt{v4l2\_camera} & apt & Driver of the USB camera, publishes \texttt{/image\_raw} \\
+    \texttt{image\_transport\_plugins} & apt & Compressed camera images \\
+    \texttt{teleop\_twist\_keyboard} & apt & Manual driving with the keyboard (tests) \\
+    \texttt{explore\_lite} & source (workspace) & Autonomous exploration~\citep{m_explore} \\
+    \texttt{rasprover\_bridge} & source (workspace) & Own package: bridge node, URDF and launch files \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 \section{Communication with the ESP32}
 \label{sec:protocol}
 
-The Raspberry Pi communicates with the ESP32 over UART (\texttt{/dev/ttyAMA0}, \SI{115200}{baud}). Each message is one line of JSON, and the key \texttt{T} gives the command type~\citep{waveshare_json}. The following commands were used (overview in Appendix~\ref{app:commands}):
+The Raspberry Pi communicates with the ESP32 over UART (\texttt{/dev/ttyAMA0}, \SI{115200}{baud}). Each message is one line of JSON, and the key \texttt{T} gives the command type~\citep{waveshare_rasprover}. The following commands were used (overview in Appendix~\ref{app:commands}):
 
 \begin{itemize}
   \item \texttt{\{"T":900,"main":1,"module":0\}} sets the chassis type to RaspRover. This has to be sent after every start, otherwise the direction and speed of the wheels are wrong.
@@ -50,7 +76,7 @@ The Raspberry Pi communicates with the ESP32 over UART (\texttt{/dev/ttyAMA0}, \
   \item \texttt{\{"T":131,"cmd":1\}} switches on the continuous feedback.
 \end{itemize}
 
-The firmware has a heartbeat function, which stops the motors when no new drive command arrives for some time~\citep{waveshare_json}. With continuous feedback switched on, the ESP32 sends a feedback message (\texttt{"T":1001}) with wheel speeds, distance counters, raw IMU values and the battery voltage (example in Appendix~\ref{app:rawdata}). The units of these values are not documented, so they had to be determined with tests (Section~\ref{sec:calibration_method}).
+The firmware has a heartbeat function, which stops the motors when no new drive command arrives for some time~\citep{waveshare_rasprover}. With continuous feedback switched on, the ESP32 sends a feedback message (\texttt{"T":1001}) with wheel speeds, distance counters, raw IMU values and the battery voltage (example in Appendix~\ref{app:rawdata}). The units of these values are not documented, so they had to be determined with tests (Section~\ref{sec:calibration_method}).
 
 \section{ROS2 bridge node}
 \label{sec:bridge}
@@ -61,21 +87,15 @@ Waveshare does not provide a ROS2 driver for the robot. Therefore, a bridge node
 
 \paragraph{Structure.} A timer sends the current drive command to the ESP32 every \SI{50}{\milli\second}. A separate thread continuously reads the serial port and processes every feedback message. A lock makes sure that two commands are not written at the same time.
 
-\paragraph{Start.} At the start, the node sets the chassis type and switches on the feedback. The robot then has to stand still for \SI{2}{\second} while the node averages the gyroscope values to get the offset $b$. During this time, no drive commands are sent.
+\paragraph{Start.} At the start, the node sets the chassis type and switches on the feedback. The robot then has to stand still for \SI{2}{\second} while the node averages the gyroscope values to get its offset. During this time, no drive commands are sent.
 
 \paragraph{Commands.} The node takes the linear velocity $v$ and the angular velocity $\omega$ from \texttt{/cmd\_vel} and sends them as a \texttt{T:13} command. The ESP32 converts them to wheel speeds. If no message arrives for \SI{0.5}{\second}, the node sends a stop command. Together with the heartbeat of the ESP32, the robot therefore stops if either the program sending the commands or the bridge node itself crashes.
 
-\paragraph{Odometry.} Each feedback message is converted to SI units (Tab.~\ref{tab:feedback}). Because the robot slips a lot when it turns (Section~\ref{sec:calibration_results}), the distance is taken from the wheel encoders, but the heading is taken from the gyroscope. With the changes of the distance counters $\Delta n_l$ and $\Delta n_r$, the scale factor $s$, the angular rate $\omega_z$ (without offset) and the time step $\Delta t$:
-
-\begin{align}
-  d &= \tfrac{1}{2}\,s\,(\Delta n_l + \Delta n_r), \qquad \psi_k = \psi_{k-1} + \omega_z\,\Delta t, \\
-  x_k &= x_{k-1} + d\,\cos\!\left(\psi_{k-1} + \tfrac{1}{2}\,\omega_z\,\Delta t\right), \qquad
-  y_k = y_{k-1} + d\,\sin\!\left(\psi_{k-1} + \tfrac{1}{2}\,\omega_z\,\Delta t\right).
-\end{align}
+\paragraph{Odometry.} Each feedback message is converted to SI units (Tab.~\ref{tab:feedback}). Because the robot slips a lot when it turns (Section~\ref{sec:calibration_results}), the distance is taken from the wheel encoders, but the heading is taken from the gyroscope. For each feedback message, the node calculates three things. The distance driven since the last message is the mean of the changes of the left and right distance counters, multiplied by the scale factor. The heading is updated by adding the angular rate of the gyroscope (without offset) multiplied by the time since the last message. The position is then moved by this distance in the direction of the mean heading during this time step, i.e.\ halfway between the old and the new heading.
 
 The distance counters are reset when the ESP32 restarts. Therefore, only the differences are used, and jumps of more than \SI{0.5}{\metre} between two messages are ignored.
 
-\paragraph{Topics.} Table~\ref{tab:topics} shows the topics of the bridge node. The frames follow REP~103 and REP~105~\citep{rep103,rep105}. The conversion factors, the port, the command rate and the timeout are ROS2 parameters, so they can be changed without changing the code.
+\paragraph{Topics.} Table~\ref{tab:topics} shows the topics of the bridge node. The frames follow REP~103 and REP~105~\citep{ros_reps}. The conversion factors, the port, the command rate and the timeout are ROS2 parameters, so they can be changed without changing the code.
 
 \begin{table}[H]
   \centering
@@ -88,7 +108,7 @@ The distance counters are reset when the ESP32 restarts. Therefore, only the dif
     \midrule
     \texttt{/cmd\_vel} (input) & \texttt{geometry\_msgs/Twist}       & Drive commands \\
     \texttt{/odom}             & \texttt{nav\_msgs/Odometry}         & Position and velocity from encoders and gyroscope \\
-    \texttt{/tf}               & \texttt{odom} $\rightarrow$ \texttt{base\_link} & Position of the robot relative to its start position \\
+    \texttt{/tf}               & \texttt{odom} $\rightarrow$ \texttt{base\_footprint} & Position of the robot relative to its start position \\
     \texttt{/imu/data\_raw}    & \texttt{sensor\_msgs/Imu}           & Acceleration and angular rate \\
     \texttt{/battery\_state}   & \texttt{sensor\_msgs/BatteryState}  & Battery voltage and rough charge level \\
     \bottomrule
@@ -114,7 +134,7 @@ The rate of \texttt{/odom} was measured with \texttt{ros2 topic hz}. After that,
 
 \begin{itemize}
   \item \textbf{Straight drive:} After restarting the node, the robot drove straight ahead for about \SI{1}{\metre}. The odometry was compared with the measured distance and the visible deviation from a straight line.
-  \item \textbf{Turn:} The robot turned to the left on the spot by about \SI{90}{\degree}. The heading was calculated from the orientation quaternion as $\psi = 2\arcsin(q_z)$, which is valid for a rotation around the vertical axis only.
+  \item \textbf{Turn:} The robot turned to the left on the spot by about \SI{90}{\degree}. The heading was calculated from the orientation (quaternion) in the \texttt{/odom} messages.
 \end{itemize}
 
 The drift of the heading while standing still was read from the recordings before and after the movements.
@@ -146,12 +166,12 @@ The scan was checked with \texttt{ros2 topic hz} and by holding a hand at a know
   \label{fig:mount}
 \end{figure}
 
-\paragraph{Position of the lidar.} The position of the lidar relative to \texttt{base\_link} (centre between the wheels on floor level) was measured with a ruler. The centre of the lidar is about \SI{0.01}{\metre} in front of the centre of the robot and in the middle between left and right. The scan plane is about \SI{0.19}{\metre} above the floor. The orientation was checked with the hand test: a hand in front of the robot appeared on the negative $x$-axis of the \texttt{laser} frame, so the lidar is mounted turned by \SI{180}{\degree}. The transform \texttt{base\_link}~$\rightarrow$~\texttt{laser} was therefore set to $(x, y, z) = (0.01, 0, 0.19)\,\si{\metre}$ and yaw $= \pi$.
+\paragraph{Position of the lidar.} The position of the lidar relative to the centre between the wheels on floor level was measured with a ruler. The centre of the lidar is about \SI{0.01}{\metre} in front of the centre of the robot and in the middle between left and right. The scan plane is about \SI{0.19}{\metre} above the floor. The orientation was checked with the hand test: a hand in front of the robot appeared on the negative $x$-axis of the \texttt{laser} frame, so the lidar is mounted turned by \SI{180}{\degree}. The transform from this point to \texttt{laser} was therefore set to $(x, y, z) = (0.01, 0, 0.19)\,\si{\metre}$ and yaw $= \pi$.
 
 \section{Mapping and navigation}
 \label{sec:slam_method}
 
-\paragraph{Robot description and launch file.} The fixed transforms of the robot were described in a URDF file with the frames \texttt{base\_link}, \texttt{laser} and \texttt{imu\_link} (Appendix~\ref{app:code}). To start the robot with one command, a launch file \texttt{robot.launch.py} was added to the package \texttt{rasprover\_bridge}. It starts the \texttt{robot\_state\_publisher}, the bridge node with the calibrated distance scale, the lidar driver and, if wanted, the \texttt{foxglove\_bridge}. SLAM Toolbox and Nav2 were installed as ROS2 packages. At first, they were started by hand in separate terminals of the same container. Later, a second launch file \texttt{bringup.launch.py} was written, which starts everything with one command: it starts \texttt{robot.launch.py}, then SLAM Toolbox after \SI{5}{\second} and Nav2 after \SI{15}{\second}. The delays make sure that the gyroscope calibration is finished before SLAM Toolbox starts and that SLAM Toolbox already provides the transform \texttt{map}~$\rightarrow$~\texttt{odom} when Nav2 starts. With the argument \texttt{nav:=false}, only the robot and SLAM Toolbox are started, e.g.\ for mapping only.
+\paragraph{Robot description and launch file.} At first, the fixed transforms of the robot were described in a simple, self-written URDF file with the frames \texttt{base\_link}, \texttt{laser} and \texttt{imu\_link}. Later, it was replaced by the official URDF model of the RaspRover from Waveshare (\texttt{rasp\_rover.urdf})~\citep{waveshare_ugv_ws}. It contains the chassis, the four wheels, the IMU, a lidar of type LD19 and a pan-tilt camera module. The pan-tilt module was removed from the file, because it is not mounted on the robot used in this work. The LD19 was left in the file unchanged. The frame \texttt{laser} of the RPLIDAR was added with a fixed joint to \texttt{base\_footprint}, the point on the floor below the centre of the robot, at the measured position described above. In this model, \texttt{base\_link} is attached to \texttt{base\_footprint} \SI{0.03}{\metre} above the floor. Therefore, the bridge node was set to publish the odometry transform to \texttt{base\_footprint} (parameter \texttt{base\_frame}), because otherwise \texttt{base\_link} would have two parent frames. The wheels are movable (continuous) joints in the model. For this reason, a \texttt{joint\_state\_publisher} was added, so that the transforms of the wheels are also published (Appendix~\ref{app:code}). With the new model, the map was created as before. To start the robot with one command, a launch file \texttt{robot.launch.py} was added to the package \texttt{rasprover\_bridge}. It starts the \texttt{robot\_state\_publisher}, the bridge node with the calibrated distance scale, the lidar driver and, if wanted, the \texttt{foxglove\_bridge}. SLAM Toolbox and Nav2 were installed as ROS2 packages. At first, they were started by hand in separate terminals of the same container. Later, a second launch file \texttt{bringup.launch.py} was written, which starts everything with one command: it starts \texttt{robot.launch.py}, then SLAM Toolbox after \SI{5}{\second} and Nav2 after \SI{15}{\second}. The delays make sure that the gyroscope calibration is finished before SLAM Toolbox starts and that SLAM Toolbox already provides the transform \texttt{map}~$\rightarrow$~\texttt{odom} when Nav2 starts. With the argument \texttt{nav:=false}, only the robot and SLAM Toolbox are started, e.g.\ for mapping only.
 
 \paragraph{Nodes.} Fig.~\ref{fig:nodes} shows all nodes and how they are connected. Table~\ref{tab:nodes} explains what each node does.
 
@@ -172,11 +192,12 @@ The scan was checked with \texttt{ros2 topic hz} and by holding a hand at a know
     \textbf{Node} & \textbf{Function} & \textbf{Topics (in / out)} \\
     \midrule
     \texttt{teleop\_twist\_keyboard} & Drives the robot with the keyboard. Used for tests and for driving while creating the map. & out: \texttt{/cmd\_vel} \\
-    \texttt{rasprover\_bridge} & Own node (Section~\ref{sec:bridge}). Sends the drive commands to the ESP32 and publishes the odometry, the IMU values and the battery voltage. & in: \texttt{/cmd\_vel} \newline out: \texttt{/odom}, \texttt{/imu/data\_raw}, \texttt{/battery\_state}, TF \texttt{odom}$\rightarrow$\texttt{base\_link} \\
-    \texttt{robot\_state\_publisher} & Reads the URDF file and publishes the fixed positions of the sensors on the robot. & out: TF \texttt{base\_link}$\rightarrow$\texttt{laser}, \texttt{imu\_link} \\
+    \texttt{rasprover\_bridge} & Own node (Section~\ref{sec:bridge}). Sends the drive commands to the ESP32 and publishes the odometry, the IMU values and the battery voltage. & in: \texttt{/cmd\_vel} \newline out: \texttt{/odom}, \texttt{/imu/data\_raw}, \texttt{/battery\_state}, TF \texttt{odom}$\rightarrow$\texttt{base\_footprint} \\
+    \texttt{robot\_state\_publisher} & Reads the URDF file and publishes the positions of the parts of the robot (chassis, wheels, sensors). & in: \texttt{/joint\_states} \newline out: TF \texttt{base\_footprint}$\rightarrow$\texttt{base\_link}, \texttt{laser}, wheels \\
+    \texttt{joint\_state\_publisher} & Publishes the positions of the movable joints of the URDF (here the wheels), so that \texttt{robot\_state\_publisher} can publish their transforms. & out: \texttt{/joint\_states} \\
     \texttt{sllidar\_node} & Driver of the lidar. Reads the measurements over USB and publishes them as laser scan. & out: \texttt{/scan} \\
     \texttt{slam\_toolbox} & Creates the map from the laser scans and the odometry and corrects the position of the robot in the map. & in: \texttt{/scan}, TF \newline out: \texttt{/map}, TF \texttt{map}$\rightarrow$\texttt{odom} \\
-    Nav2 (several nodes) & Plans a path to the goal, follows it and avoids obstacles (Section~\ref{sec:theory_slam}). & in: \texttt{/goal\_pose}, \texttt{/map}, \texttt{/scan}, \texttt{/odom}, TF \newline out: \texttt{/cmd\_vel} \\
+    Nav2 (several nodes) & Plans a path to the goal, follows it and avoids obstacles (Section~\ref{sec:theory_nav2}). & in: \texttt{/goal\_pose}, \texttt{/map}, \texttt{/scan}, \texttt{/odom}, TF \newline out: \texttt{/cmd\_vel} \\
     \texttt{foxglove\_bridge} & Makes the topics available to the Foxglove application on the laptop (WebSocket, port 8765). Foxglove shows the scan, the map and the frames and can send goals. & in/out: all topics, e.g.\ out: \texttt{/goal\_pose} \\
     \bottomrule
   \end{tabularx}
@@ -184,7 +205,7 @@ The scan was checked with \texttt{ros2 topic hz} and by holding a hand at a know
 
 \paragraph{Mapping.} The map was created with SLAM Toolbox in asynchronous online mode. In the configuration, the robot frame was changed from \texttt{base\_footprint} to \texttt{base\_link}, the maximum laser range was set to \SI{12}{\metre} as in the data sheet of the lidar~\citep{slamtec_a2m12}, and the map resolution was set to \SI{0.05}{\metre}. The robot was driven manually with \texttt{teleop\_twist\_keyboard} while the map was checked live in Foxglove. Afterwards, the map was saved with \texttt{map\_saver\_cli} from the package \texttt{nav2\_map\_server}.
 
-\paragraph{Navigation.} Following a suggestion of the supervisor, the robot should be able to navigate and avoid obstacles with only a partial map, because mapping the whole Schlosshof in advance would take a long time. Therefore, Nav2 was started with \texttt{navigation\_launch.py} while SLAM Toolbox was running. In this setup, SLAM Toolbox provides both the map and the position of the robot, as described in the Nav2 documentation~\citep{nav2_slam}. Because the map grows while the robot drives, the planner was allowed to plan through unknown areas (\texttt{allow\_unknown: true}). In the Nav2 configuration, the robot frame was changed to \texttt{base\_link}, and the MPPI controller was used. To save computing power on the Raspberry Pi, the number of sampled trajectories of the MPPI controller (\texttt{batch\_size}) was reduced to 1000 and its visualisation was switched off. Goals were set in Foxglove with the \emph{2D pose} tool of the 3D panel, which publishes a pose on \texttt{/goal\_pose}.
+\paragraph{Navigation.} The robot should be able to navigate and avoid obstacles with only a partial map, because mapping the whole Schlosshof in advance would take a long time. Therefore, Nav2 was started with \texttt{navigation\_launch.py} while SLAM Toolbox was running. In this setup, SLAM Toolbox provides both the map and the position of the robot, as described in the Nav2 documentation~\citep{nav2_docs}. Because the map grows while the robot drives, the planner was allowed to plan through unknown areas (\texttt{allow\_unknown: true}). In the Nav2 configuration, the robot frame was changed to \texttt{base\_link}, and the MPPI controller was used. To save computing power on the Raspberry Pi, the number of sampled trajectories of the MPPI controller (\texttt{batch\_size}) was reduced to 1000 and its visualisation was switched off. Goals were set in Foxglove with the \emph{2D pose} tool of the 3D panel, which publishes a pose on \texttt{/goal\_pose}.
 
 For the cost maps, the robot is described as a circle around \texttt{base\_link}. The robot is about \SI{20}{\centi\metre} long and \SI{18}{\centi\metre} wide (measured with a small buffer), which gives a radius of $\sqrt{0.10^2 + 0.09^2} \approx \SI{0.14}{\metre}$. The safety zone around obstacles (\texttt{inflation\_radius}) was reduced from \SI{0.70}{\metre} to \SI{0.30}{\metre}, because with the larger values the robot could hardly move in a small room (Section~\ref{sec:nav_results}). For the first tests, low velocity and acceleration limits were used, which were increased after the first tests (Tab.~\ref{tab:nav2}).
 

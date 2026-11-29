@@ -1,49 +1,335 @@
-<?xml version="1.0"?>
-<!--
-  Simple robot description of the Waveshare RaspRover with RPLIDAR A2M12.
-  base_link: centre between the four wheels, at floor level (REP 103: x forward, y left, z up).
-  Measured on the robot (Nov. 2026): lidar 0.01 m in front of the centre, centred laterally,
-  scan plane 0.19 m above the floor, mounted rotated by 180 degrees.
--->
-<robot name="rasprover">
-
-  <link name="base_link">
-    <!-- Rough body for visualisation only. TODO: measure the chassis and adjust the size. -->
+<?xml version="1.0" encoding="utf-8"?>
+<robot
+  name="rasp_rover">
+  <link name="base_footprint"></link>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.000162422869269728 4.57988681701327E-15 0.0452361557646266"
+        rpy="0 0 0" />
+      <mass
+        value="1.04143299444137" />
+      <inertia
+        ixx="0.00130964432205038"
+        ixy="-2.24104232540393E-17"
+        ixz="2.87884702855107E-05"
+        iyy="0.00259816035443436"
+        iyz="-1.97265629397348E-17"
+        izz="0.00240218497851418" />
+    </inertial>
     <visual>
-      <origin xyz="0 0 0.08" rpy="0 0 0"/>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
       <geometry>
-        <box size="0.25 0.20 0.08"/>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/base_link.stl" />
       </geometry>
-      <material name="grey">
-        <color rgba="0.6 0.6 0.6 1.0"/>
+      <material
+        name="">
+        <color
+          rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
       </material>
     </visual>
-  </link>
-
-  <link name="laser">
-    <visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
       <geometry>
-        <cylinder radius="0.038" length="0.04"/>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/base_link.stl" />
       </geometry>
-      <material name="black">
-        <color rgba="0.1 0.1 0.1 1.0"/>
+    </collision>
+  </link>
+  
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0.000460087791654118 6.50856019576702E-10 0.03" rpy="0 0 0"/> 
+  </joint>
+
+  <link name="base_imu_link"> 
+      <origin xyz="0 0 0" rpy="0 0 0"/> 
+  </link>
+  
+  <joint name="imu_joint" type="fixed">
+      <parent link="base_link" />
+      <child link="base_imu_link" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+      
+  <link
+    name="left_up_wheel_link">
+    <inertial>
+      <origin
+        xyz="-6.24500451351651E-16 0.0267900126654631 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.210587238755431" />
+      <inertia
+        ixx="0.000115401806837977"
+        ixy="-1.32501719335198E-18"
+        ixz="-4.34981020424034E-35"
+        iyy="0.000168890965481856"
+        iyz="2.371691443642E-21"
+        izz="0.000115401806837977" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/left_up_wheel_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
       </material>
     </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/left_up_wheel_link.stl" />
+      </geometry>
+    </collision>
   </link>
-
+  <joint
+    name="left_up_wheel_link_joint"
+    type="continuous">
+    <origin
+      xyz="0.0494657123506755 0.0380100014305094 0.00674802802973084"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_up_wheel_link" />
+    <axis
+      xyz="0 -1 0" />
+  </joint>
+  <link
+    name="left_down_wheel_link">
+    <inertial>
+      <origin
+        xyz="-6.27969898303604E-16 0.0267900126654662 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.210587238755431" />
+      <inertia
+        ixx="0.000115401806837977"
+        ixy="-1.32808581259249E-18"
+        ixz="1.27628957046806E-32"
+        iyy="0.000168890965481856"
+        iyz="-5.16307112015383E-19"
+        izz="0.000115401806837977" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/left_down_wheel_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/left_down_wheel_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_down_wheel_link_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0475324306493252 0.0380100014305063 0.00674802802973084"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_down_wheel_link" />
+    <axis
+      xyz="0 -1 0" />
+  </joint>
+  <link
+    name="right_up_wheel_link">
+    <inertial>
+      <origin
+        xyz="1.85962356624714E-15 -0.0267900015875978 8.99280649946377E-15"
+        rpy="0 0 0" />
+      <mass
+        value="0.210587238755431" />
+      <inertia
+        ixx="0.000115401806837977"
+        ixy="-1.32501719335198E-18"
+        ixz="-4.34981020424034E-35"
+        iyy="0.000168890965481856"
+        iyz="2.371691443642E-21"
+        izz="0.000115401806837977" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/right_up_wheel_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/right_up_wheel_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_up_wheel_link_joint"
+    type="continuous">
+    <origin
+      xyz="0.0494657123506773 -0.0380100014304871 0.00674802802973084"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_up_wheel_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="right_down_wheel_link">
+    <inertial>
+      <origin
+        xyz="1.81799020282369E-15 -0.0267900015875967 9.39526234589039E-15"
+        rpy="0 0 0" />
+      <mass
+        value="0.210587238755431" />
+      <inertia
+        ixx="0.000115401806837977"
+        ixy="-1.32501720355927E-18"
+        ixz="1.27637476075258E-32"
+        iyy="0.000168890965481856"
+        iyz="-5.18688069050555E-19"
+        izz="0.000115401806837977" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/right_down_wheel_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/right_down_wheel_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_down_wheel_link_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0475324306493234 -0.0380100014304901 0.00674802802973144"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_down_wheel_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="base_lidar_link">
+    <inertial>
+      <origin
+        xyz="0 -8.5259736538555E-19 0.0165546434494574"
+        rpy="0 0 0" />
+      <mass
+        value="0.0418000091653573" />
+      <inertia
+        ixx="8.26853377699878E-06"
+        ixy="2.40188591344428E-23"
+        ixz="-8.79312987446486E-22"
+        iyy="8.26853377699876E-06"
+        iyz="2.55603864237559E-22"
+        izz="8.32524607487378E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/base_lidar_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ugv_description/meshes/rasp_rover/base_lidar_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_lidar_link_joint"
+    type="fixed">
+    <origin
+      xyz="0.0316958390518911 -0.00101477740749894 0.0976480280297308"
+      rpy="0 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="base_lidar_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <!-- RPLIDAR A2M12 (added): scan plane approx. 0.19 m above the floor,
+       0.01 m in front of the robot centre, mounted rotated by 180 degrees. -->
+  <link name="laser"/>
   <joint name="laser_joint" type="fixed">
-    <parent link="base_link"/>
+    <parent link="base_footprint"/>
     <child link="laser"/>
     <origin xyz="0.01 0 0.19" rpy="0 0 3.14159265"/>
   </joint>
-
-  <link name="imu_link"/>
-
-  <joint name="imu_joint" type="fixed">
-    <parent link="base_link"/>
-    <child link="imu_link"/>
-    <!-- TODO: measure the position of the IMU on the driver board. Orientation assumed aligned with base_link. -->
-    <origin xyz="0 0 0.05" rpy="0 0 0"/>
-  </joint>
-
 </robot>
