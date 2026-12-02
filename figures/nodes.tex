@@ -1,0 +1,54 @@
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\small,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=0.9cm, inner sep=4pt, fill=white},
+      node/.style={box, minimum width=3.0cm},
+      hw/.style={box, minimum width=2.4cm, fill=black!8},
+      arr/.style={-{Stealth[length=2mm]}, thick},
+      lbl/.style={font=\scriptsize, fill=white, inner sep=1pt}
+    ]
+    % ROS2 nodes
+    \node[node] (bridge) at (4.2,0)    {\texttt{rasprover\_bridge}};
+    \node[node] (lidar)  at (4.2,-2.2) {\texttt{sllidar\_node}};
+    \node[node] (jsp)    at (4.2,-4.4) {\texttt{joint\_state\_}\\\texttt{publisher}};
+    \node[node, dashed] (teleop) at (4.2,2.2) {\texttt{teleop\_twist\_keyboard}};
+    \node[node] (cam)    at (4.2,4.4)  {\texttt{v4l2\_camera}};
+    \node[node, minimum width=3.4cm, minimum height=1.1cm] (nav) at (9.0,0) {\textbf{Nav2}\\(several nodes)};
+    \node[node] (slam)   at (9.0,-2.2) {\texttt{slam\_toolbox}};
+    \node[node] (rsp)    at (9.0,-4.4) {\texttt{robot\_state\_}\\\texttt{publisher}};
+    \node[node] (explore) at (13.6,0)  {\texttt{explore\_lite}};
+    \node[node] (fox)    at (13.6,2.2) {\texttt{foxglove\_bridge}};
+    % Docker container
+    \begin{scope}[on background layer]
+      \node[draw, dashed, rounded corners=4pt, fill=black!3, inner sep=10pt,
+            fit=(bridge)(lidar)(jsp)(teleop)(cam)(nav)(slam)(rsp)(explore)(fox),
+            label={[font=\small\bfseries, anchor=south west]north west:Docker container \texttt{ros2} on the Raspberry Pi 5}] (docker) {};
+    \end{scope}
+    % Hardware and laptop
+    \node[hw] (esp)    at (0,0)    {ESP32};
+    \node[hw] (rplidar) at (0,-2.2) {RPLIDAR A2M12};
+    \node[hw] (usbcam) at (0,4.4)  {USB camera};
+    \node[hw] (laptop) at (13.6,6.9) {Laptop\\Foxglove};
+    % Connections
+    \draw[arr, <->] (esp) -- node[lbl, above] {UART} (bridge);
+    \draw[arr] (rplidar) -- node[lbl, above] {USB} (lidar);
+    \draw[arr] (usbcam) -- node[lbl, above] {USB} (cam);
+    \draw[arr, dashed] (teleop) -- node[lbl, right] {\texttt{/cmd\_vel} (tests)} (bridge);
+    \draw[arr] ([yshift=0.2cm]nav.west) -- node[lbl, above] {\texttt{/cmd\_vel}} ([yshift=0.2cm]bridge.east);
+    \draw[arr] ([yshift=-0.2cm]bridge.east) -- node[lbl, below] {\texttt{/odom}} ([yshift=-0.2cm]nav.west);
+    \draw[arr] (bridge.south east) -- node[lbl, sloped, above] {TF} (slam.north west);
+    \draw[arr] (lidar) -- node[lbl, above] {\texttt{/scan}} (slam);
+    \draw[arr] (slam) -- node[lbl, right] {\texttt{/map}, TF} (nav);
+    \draw[arr] (jsp) -- node[lbl, above] {\texttt{/joint\_states}} (rsp);
+    \draw[arr] (rsp) -- node[lbl, right] {TF} (slam);
+    \draw[arr] (slam.east) -| node[lbl, pos=0.75, right] {\texttt{/map}} (explore.south);
+    \draw[arr] (explore) -- node[lbl, above, align=center] {goals} (nav);
+    \draw[arr] (fox.west) -| node[lbl, pos=0.25, above] {\texttt{/goal\_pose}} ([xshift=0.6cm]nav.north);
+    \draw[arr] (cam.east) -| node[lbl, pos=0.25, above] {\texttt{/image\_raw}} ([xshift=-0.6cm]nav.north);
+    \draw[arr, <->] (fox) -- node[lbl, right] {WebSocket} (laptop);
+  \end{tikzpicture}}
+  \caption{Nodes and main topics on the robot. Nav2 also uses \texttt{/scan} and TF. \texttt{explore\_lite} sends its goals to Nav2 with the action \texttt{navigate\_to\_pose}. Dashed: only for tests.}
+  \label{fig:nodes}
+\end{figure}

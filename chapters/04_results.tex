@@ -99,7 +99,7 @@ The scan was published with \SI{10.1}{\hertz} on average (time steps \SIrange{0.
 \section{Mapping and navigation}
 \label{sec:nav_results}
 
-\todo{Final results from the Schlosshof. The indoor results below are preliminary tests and serve as a template.}
+This section describes the first tests in a living room, which were used to set up and adjust the system. The systematic experiments are described in Chapter~\ref{ch:experiments}.
 
 \subsection{Exploration and map}
 
@@ -108,37 +108,28 @@ The scan was published with \SI{10.1}{\hertz} on average (time steps \SIrange{0.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.75\textwidth]{figures/map_exploration_indoor.png}
-  \caption{Map of a living room created autonomously with \texttt{explore\_lite} and SLAM Toolbox (indoor test). White: free, black: occupied, grey: unknown. Red: current lidar scan, blue: pose graph of SLAM Toolbox. \todo{Replace with Schlosshof map.}}
+  \caption{Map of a living room created autonomously with \texttt{explore\_lite} and SLAM Toolbox (indoor test). White: free, black: occupied, grey: unknown. Red: current lidar scan, blue: pose graph of SLAM Toolbox.}
   \label{fig:map}
 \end{figure}
 
-\todo{Schlosshof: duration, number of goals, map, map accuracy (table: distance in map vs.\ measured).}
+
 
 \subsection{Reaching goals}
 
 \paragraph{Indoor test (preliminary).} After the exploration, three goals were set in the finished map. All three were reached, in \SI{14}{\second}, \SI{13}{\second} and \SI{21}{\second}, without any \texttt{Failed to make progress} messages.
 
-\todo{Schlosshof: table with goal, reached yes/no, time, number of \texttt{Failed to make progress}, distance to goal.}
+
 
 \subsection{Obstacle avoidance}
 
 \paragraph{Indoor test (preliminary).} The robot detected obstacles that were not in the map and drove around them, but the result varied between runs. Before the adjustments of the controller rate and the progress checker, detours took several minutes, with repeated \texttt{Failed to make progress} messages and recovery behaviours. With a black, matte box as obstacle, the robot turned on the spot repeatedly instead of driving around it, and Nav2 aborted the goal after about \SI{5}{\minute}.
 
-\todo{Schlosshof: table with obstacle, detected yes/no, goal reached yes/no, time.}
 
-\subsection{Development notes}
 
-\todo{Shorten or move to the appendix. Notes from the development:
-\begin{itemize}
-  \item First indoor map created and saved (\texttt{raum1}).
-  \item Slowly growing offset between \texttt{odom} and \texttt{base\_link} visible in Foxglove (gyro drift), corrected by SLAM Toolbox via \texttt{map}~$\rightarrow$~\texttt{odom}.
-  \item Start problem: Nav2 reported missing transform \texttt{base\_link}~$\rightarrow$~\texttt{map}, SLAM Toolbox dropped scans (``Message Filter dropping message''). Cause: \texttt{robot\_state\_publisher} not running. Fixed by restart and fixed start order.
-  \item \texttt{bringup.launch.py}: all nodes start. \texttt{ros2 node list} first showed only part of the nodes; after \texttt{ros2 daemon stop} all nodes were listed.
-  \item Small room with robot radius \SI{0.22}{\metre} and inflation radius \SI{0.70}{\metre}: robot hardly moved.
-  \item Higher velocity limits: driving straight much smoother; turning: stuttering forward and backward movements.
-  \item Constant command \SI{1.6}{\radian\per\second} with \texttt{ros2 topic pub} (without Nav2): robot turns smoothly $\rightarrow$ hardware OK.
-  \item Rotation Shim Controller: turning with interruptions at \SI{2.5}{\radian\per\second\squared}, much better at \SI{10}{\radian\per\second\squared}.
-  \item Log: ``Control loop missed its desired rate'' at \SI{20}{\hertz} (\SIrange{19}{19.7}{\hertz}, drops to \SI{16}{\hertz}); at \SI{10}{\hertz} only rarely after costmap clearing.
-  \item \texttt{/cmd\_vel\_smoothed} and \texttt{/cmd\_vel} identical $\rightarrow$ collision monitor did not slow down the robot; commands near obstacles very small (below \SI{0.05}{\metre\per\second}).
-  \item At the goal: robot turned back and forth until the orientation was reached $\rightarrow$ \texttt{rotate\_to\_goal\_heading}.
-\end{itemize}}
+\subsection{Adjustment of Nav2}
+
+The first tests showed several problems, which led to the changes of the Nav2 configuration described in Section~\ref{sec:slam_method}. With the default robot radius of \SI{0.22}{\metre} and the inflation radius of \SI{0.70}{\metre}, the robot hardly moved in the small room. With higher velocity limits, driving straight was much smoother, but turning consisted of stuttering forward and backward movements. A constant command of \SI{1.6}{\radian\per\second}, sent with \texttt{ros2 topic pub} without Nav2, turned the robot smoothly, so the hardware was not the cause. With the Rotation Shim Controller, the robot turned on the spot, but with interruptions at an angular acceleration limit of \SI{2.5}{\radian\per\second\squared}. At \SI{10}{\radian\per\second\squared}, the rotation was much smoother. At the goal, the robot turned back and forth until the orientation was reached, which was solved with \texttt{rotate\_to\_goal\_heading}.
+
+At \SI{20}{\hertz}, the log showed the message \emph{Control loop missed its desired rate} (\SIrange{19}{19.7}{\hertz}, with drops to \SI{16}{\hertz}). At \SI{10}{\hertz}, the message only appeared rarely, after the cost maps were cleared. The topics \texttt{/cmd\_vel\_smoothed} and \texttt{/cmd\_vel} were identical, so the collision monitor did not slow down the robot. Near obstacles, the commands were very small (below \SI{0.05}{\metre\per\second}).
+
+At one start, Nav2 reported a missing transform between \texttt{base\_link} and \texttt{map}, and SLAM Toolbox dropped the scans, because \texttt{robot\_state\_publisher} was not running. This was fixed with a fixed start order, which was later put into \texttt{bringup.launch.py}. In Foxglove, the offset between \texttt{odom} and \texttt{base\_link} grew slowly because of the drift of the gyroscope. SLAM Toolbox corrected it with the transform \texttt{map}~$\rightarrow$~\texttt{odom}.

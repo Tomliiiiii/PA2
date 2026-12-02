@@ -1,4 +1,4 @@
-\chapter{Raw Data of the Calibration and Validation Tests}
+\chapter{Raw Data of the Tests}
 \label{app:rawdata}
 
 \section*{C.1 Feedback message at standstill}
@@ -87,4 +87,8 @@ average rate: 10.105
         min: 0.092s max: 0.105s std dev: 0.00205s window: 177
 \end{lstlisting}
 
-\todo{Store the complete recordings (e.g.\ as rosbag or text files) in the repository and refer to them here.}
+\section*{C.6 Maps of Experiment 1}
+
+The maps saved at the end of the five runs of Experiment~1 are stored in the repository in the folder \texttt{data/exp1\_maps} (\texttt{explore\_run1} to \texttt{explore\_run5}, each as image file \texttt{.pgm} and description file \texttt{.yaml}). The values in Table~\ref{tab:exp_explore_results} were calculated from these files: each cell of the image is free (value 254), occupied (0) or unknown (205), and one cell is $\SI{0.05}{\metre} \times \SI{0.05}{\metre}$.
+
+\todo{Store the terminal outputs of Experiments 2 and 3 in the repository and refer to them here.}

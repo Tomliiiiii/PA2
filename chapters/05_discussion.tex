@@ -3,45 +3,49 @@
 
 \section{Odometry and calibration}
 
-\todo{Write at the end. Notes:
-\begin{itemize}
-  \item Accelerometer: 8156 at standstill fits 8192 per $g$.
-  \item Gyroscope scale: turn test 16.1, 16.4 used because the angle was only estimated; test turn 97° for slightly more than 90°.
-  \item Distance error 3\,\% in two tests, corrected; counter resolution 1\,cm.
-  \item Slip when turning: only 52\,\% of commanded rate $\rightarrow$ heading from gyroscope instead of wheels.
-  \item Remaining drift approx.\ 2°/min (24°/min without offset correction), corrected by SLAM.
-  \item Limits: short tests, one smooth floor, estimates by eye; other ground (e.g.\ outside) will differ.
-  \item Gyroscope scale depends on the angle estimated by eye $\rightarrow$ possible improvement: scripted turn test with the lidar scans before and after the turn as reference \todo{only if time allows}.
-\end{itemize}}
+The calibration was done with simple tests, and some values were only estimated by eye. The accelerometer showed 8156 on the vertical axis while the robot was standing, which is close to the expected value of 8192 per $g$. The turn test gave a scale factor of 16.1 for the gyroscope. Because the angle of this test was only estimated, the value 16.4 was used, which is close to it. In the test of the bridge node, a turn of a bit more than \SI{90}{\degree} gave \SI{97}{\degree} in the odometry, so the heading from the gyroscope fits the observed movement (Section~\ref{sec:validation_results}).
+
+The odometry overestimated the distance by about \SI{3}{\percent} in the first test. This was corrected with the new scale factor of \SI{0.0097}{\metre} per unit. The distance counters only have a resolution of about \SI{1}{\centi\metre}, so very short movements are not measured exactly.
+
+When turning, the robot only reached \SI{52}{\percent} of the commanded angular velocity, because the wheels slip (skid steering). A heading calculated from the wheels would therefore be much too large. This is why the bridge node takes the heading from the gyroscope. Without the offset correction, the heading would drift by about \SI{24}{\degree} per minute (offset \SI{0.40}{\degree\per\second}). With the offset measured at every start, the remaining drift was about \SI{0.03}{\degree\per\second}, i.e.\ about \SI{2}{\degree} per minute. This drift is corrected by SLAM Toolbox with the transform \texttt{map}~$\rightarrow$~\texttt{odom}. In Foxglove, it was visible as a slowly growing offset between \texttt{odom} and \texttt{base\_link}.
+
+All calibration tests were short and done on one smooth floor, and the angles were estimated by eye. On other ground, for example outside on grass or gravel, the slip and the distance per wheel turn will be different, so the calibration would have to be repeated there.
 
 \section{Platform and software}
 
-\todo{Write at the end. Notes:
-\begin{itemize}
-  \item Commercial platform solved open points of the previous work (encoders, IMU, motor controller), but firmware is poorly documented.
-  \item Docker: manufacturer image unchanged, but privileged container; Dockerfile still missing.
-  \item Power supply: USB current limit, highest load when motors, lidar and Pi run together.
-  \item Simple Python bridge node instead of \texttt{ros2\_control}; two independent stop functions.
-\end{itemize}}
+The commercial platform solved several open points of the previous work, because it already has wheel encoders, an IMU and a motor controller. However, the firmware of the ESP32 is not well documented, and the units of the feedback values had to be found with tests.
+
+Running ROS2 in a Docker container made it possible to use ROS2 Jazzy on Raspberry Pi OS and to keep the image of the manufacturer unchanged. The container needs access to the serial ports and was therefore started with extended rights. It was set up by hand, so a Dockerfile that creates it again automatically is still missing.
+
+The power supply was a weak point. The lidar only worked after the USB current limit of the Raspberry Pi was switched off (Section~\ref{sec:lidar_results}). The highest load occurs when the motors, the lidar and the Raspberry Pi run at the same time.
+
+Instead of \texttt{ros2\_control}, a simple bridge node was written in Python. It is easy to understand and to change, and it was enough for SLAM Toolbox and Nav2. With the timeout of the bridge node and the heartbeat of the ESP32, there are two independent stop functions.
+
+The computing power of the Raspberry Pi~5 is a limit for the whole system. The controller of Nav2 could not keep its rate of \SI{20}{\hertz} and was reduced to \SI{10}{\hertz}, and with the camera node running, it only reached about \SI{4}{\hertz} (Section~\ref{sec:camera}). For additional sensors or more demanding algorithms, the load would have to be reduced further or a more powerful computer would be needed.
 
 \section{Mapping and navigation}
 
-\todo{Write at the end (map quality, localisation, obstacle avoidance, reaching goals, computing load on the Raspberry Pi). Notes:
-\begin{itemize}
-  \item Default robot radius and inflation radius too large for small rooms; values have to fit the real robot size.
-  \item MPPI with skid steering: turning in several small moves; Rotation Shim Controller makes turning on the spot possible.
-  \item Possible reason for the stuttering at low angular acceleration: the shim increases the command step by step starting from the measured angular velocity, the robot turns slower than commanded (slip, 52\,\%), so the commands stay too low to start the rotation. Still to be checked.
-  \item Partial maps: robot should work with partial maps and avoid obstacles without knowing the whole area. Nav2 already works with the growing SLAM map and the live scan in the local cost map.
-  \item Standstill during obstacle avoidance: commands near obstacles very small, Pi could not keep \SI{20}{\hertz}; after reducing to \SI{10}{\hertz} and relaxing the progress checker clearly better (goals in under \SI{25}{\second} instead of over \SI{1}{\minute}).
-  \item Dark, matte obstacle: robot turned on the spot repeatedly; possibly the lidar does not detect the box reliably (low reflection). To be checked in the scan.
-  \item Exploration works in a closed room: map created autonomously in about \SI{2}{\minute}.
-  \item 2D lidar does not see low obstacles or edges (door threshold, kerbs): robot fell over the door threshold. Open areas have to be closed off physically; possible improvements: virtual walls (keepout zones) or an additional sensor pointing at the floor.
-  \item Schlosshof not used for the tests: many low edges below the scan plane (kerbs, steps), robot would drive into them. Outdoor use would need an additional sensor (e.g.\ depth camera or lidar tilted towards the floor); link to challenges in Section~\ref{sec:challenges}.
-\end{itemize}}
+\paragraph{Map.} SLAM Toolbox created usable maps of the living room, both with manual driving and during the autonomous exploration. The maps of the five exploration runs were very similar in size, free area and outline (Table~\ref{tab:exp_explore_results}), so the mapping is repeatable. How accurate the map is could not be measured, because there was no reference measurement of the room. Similar maps only show that the result is repeatable, not that it is correct.
+
+\paragraph{Localisation.} The position of the robot in the map is corrected by SLAM Toolbox, so the drift of the gyroscope did not cause visible problems in the map. Because the map is created new at every start, its origin is the start position of the robot. For repeated tests, the start position therefore has to be marked. The accuracy of the position was not measured either, because Experiment~2 only used the position estimated by the robot.
+
+\paragraph{Obstacle avoidance.} Nav2 worked without a saved map, with the map that SLAM Toolbox created while driving, and it drove around obstacles that were not in the map yet. The default values of Nav2 for the robot radius and the inflation radius are too large for this small robot: in a small room, the robot could hardly move with them, so they had to be set to the real size of the robot. With skid steering, the MPPI controller turned the robot with many small forward and backward movements. The Rotation Shim Controller made it possible to turn on the spot. With a low angular acceleration limit, the rotation started and stopped again and again. A possible reason is that the shim increases the command step by step, starting from the measured angular velocity. Because the robot turns slower than commanded (slip), the command may stay too low to start the rotation. This was not checked further, because the rotation worked with a higher limit. Near obstacles, the robot often moved very slowly or stood still, because the commands of the controller were very small and the Raspberry Pi could not keep the controller rate. After reducing the rate to \SI{10}{\hertz} and relaxing the progress checker, it worked clearly better, but goals near obstacles still took several minutes (Experiment~2). With a black, matte box as obstacle, the robot turned on the spot repeatedly. A possible reason is that the lidar does not detect dark, matte surfaces reliably, because they reflect only little light. This was not checked in the scan data.
+
+\paragraph{Reaching goals.} Goals in open space were reached quickly and within the tolerances. \emph{Succeeded} does not always mean that the robot stands exactly at the goal, because the planner moves unreachable goals to the nearest free point within \SI{0.5}{\metre}. Goals outside the current map are rejected immediately. If a goal cannot be reached at all, Nav2 gives up by itself after 2 to 6 minutes (Experiment~3).
+
+\paragraph{Exploration.} \texttt{explore\_lite} created the map on its own and ended by itself, but only after two changes: the goal tolerance had to be reduced, and the node had to be started with \texttt{use\_sim\_time:=false}. Even then, one part of the room was skipped in all runs, and the robot did not return to its start position (Experiment~1).
+
+\paragraph{Limits of the 2D lidar.} The lidar only measures in one plane, about \SI{0.19}{\metre} above the floor. Lower obstacles and edges are not detected. In a preliminary test, the robot drove over a door threshold and fell (Section~\ref{sec:nav_results}). For this reason, open doors had to be closed off, and the Schlosshof was not used for the tests, because it has many low edges such as kerbs and steps. For outdoor use, an additional sensor that looks at the ground would be needed, for example a depth camera or a lidar tilted towards the floor. Known dangerous areas can also be excluded with virtual walls (keepout zones, Experiment~4). The challenges of agricultural environments described in Section~\ref{sec:challenges}, such as uneven terrain, changing environments and missing satellite signals, could not be tested in this work, because all tests were done indoors.
 
 \section{Achievement of objectives}
 
-\todo{Write at the end (status of objectives 1 and 2 and of the evaluation, deviations from the plan).}
+The first objective, robot and sensor control, was achieved. The robot is controlled with ROS2 through the bridge node, which also publishes the odometry, the IMU values and the battery voltage. The lidar and the camera are integrated as ROS2 nodes.
+
+The second objective, collision avoidance and mapping with the lidar, was achieved indoors. The robot creates a map on its own, drives to goals in this map and avoids obstacles. All processing runs on the Raspberry Pi on the robot. The main deviation from the plan is the test environment: instead of the Schlosshof, the tests were done in a living room, because the lidar cannot detect the low edges in the Schlosshof. Mapping and navigation of the Schlosshof was therefore not achieved.
+
+\todo{Status of Experiments 4 and 5.}
+
+Most guiding questions of Table~\ref{tab:questions} were answered. The question about the accuracy of the map could only be answered partly, because there was no reference measurement. The challenges of self-driving robots were only discussed based on the literature and not tested.
 
 \section{Reflection on the work process}
 
@@ -49,4 +53,14 @@
 
 \section{Outlook}
 
-\todo{Write at the end.}
+Several points remain open for further work:
+
+\begin{itemize}
+  \item An additional sensor for low obstacles and edges, for example a depth camera or a tilted lidar. This is needed before the robot can be used outdoors, for example in the Schlosshof.
+  \item Tests outdoors on other ground, with a new calibration of the odometry.
+  \item A fix in \texttt{explore\_lite}, so that the robot returns to its start position, and a new log to find out why the same frontier was skipped in all runs.
+  \item A time limit for each goal in the behavior tree of Nav2.
+  \item A scripted calibration of the gyroscope, using the lidar scans before and after a turn as reference instead of an angle estimated by eye.
+  \item A measurement of the map accuracy with a reference, for example distances measured with a measuring tape.
+  \item A Dockerfile, so that the container can be created again automatically.
+\end{itemize}
