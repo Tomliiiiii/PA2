@@ -3,22 +3,21 @@
 
 \section{Background}
 
-Robotics is seen as an important technology for the future of agriculture, for example to address the shortage of workers and to reduce environmental impacts such as soil compaction and the use of pesticides~\citep{duckett2018}. Typical applications of agricultural robots are weeding, harvesting and the monitoring of crops~\citep{oliveira2021}. Autonomous mobile robots can take over such repetitive tasks. Before a robot can do any of these tasks, it has to know its surroundings and be able to move in them safely without hitting obstacles. This project therefore focuses on these basic capabilities, mapping and navigation, on which later tasks can build.
+Before a mobile robot can do useful work on its own, it has to know its surroundings and where it is in them. It also has to find its way to a goal without hitting anything on the way. These two basic capabilities, mapping and navigation, are the topic of this project.
 
-This project builds on a previous project at the EDXI Lab of ZHAW, which looked at an autonomous robot for plant management on green rooftops with photovoltaic installations~\citep{graham2024}. In that project, a robot chassis, a basic control logic and design specifications were developed, and a digital twin of the robot was built with ROS2. The real robot did not drive autonomously yet: it had no sensors for the environment and no wheel encoders, so odometry, mapping and navigation were not possible. The previous work also recommended using a long-term support release of ROS2 instead of the unstable Rolling distribution.
+One field where such robots could be used in the future is agriculture. There, they could help with the shortage of workers and reduce the use of pesticides, and because of their lightweight design, they also cause less soil compaction~\citep{duckett2018}. Typical tasks are weeding, harvesting and monitoring of crops~\citep{oliveira2021}.
 
-For this project, the EDXI Lab provided a commercial robot platform, a Waveshare RaspRover, which already includes wheel encoders, an IMU and a motor controller, together with an RPLIDAR A2M12 lidar sensor.
-
+The project builds on a previous project at the EDXI Lab of ZHAW, in which a robot for plant management on green rooftops was developed~\citep{graham2024}. A robot chassis and a digital twin in ROS2 were built, but the real robot had no sensors for the environment and no wheel encoders, so it could not drive on its own. For this project, the EDXI Lab provided a Waveshare RaspRover and an RPLIDAR A2M12 lidar.
 \section{Objectives}
 
-The objective of this project is to implement robot control for movement and environmental mapping, so that the robot can map and navigate the Schlosshof of ZHAW Wädenswil using ROS2, with all processing done on the robot itself (edge computing). Two results are expected:
+The aim of this work is to implement robot control and mapping with ROS2, so that the robot can map and navigate in the Schlosshof of the ZHAW Wädenswil. All processing should run on the robot itself. Two main results are expected:
 
 \begin{enumerate}
   \item \textbf{Robot and sensor control}
   \item \textbf{Collision avoidance and mapping} with the lidar sensor
 \end{enumerate}
 
-The work follows the guiding questions from the project outline (Tab.~\ref{tab:questions}).
+Table~\ref{tab:questions} lists the guiding questions of the project outline and where they are answered. Plant detection, additional actuators and the robotic arm that students in Madrid develop for the robot are not part of this work.
 
 \begin{table}[H]
   \centering
@@ -38,16 +37,12 @@ The work follows the guiding questions from the project outline (Tab.~\ref{tab:q
     \midrule
     Mapping and        & How can the robot capture and map its environment? & \ref{ch:methods}, \ref{ch:results} \\
     navigation         & How does the robot determine its position on the map? & \ref{ch:methods}, \ref{ch:results} \\
-                       & How does the robot detect and avoid obstacles? & \ref{ch:methods}, \ref{ch:experiments} \\
-                       & How can the robot reach a given position? & \ref{ch:methods}, \ref{ch:experiments} \\
+                       & How does the robot detect and avoid obstacles? & \ref{ch:methods}, \ref{ch:results} \\
+                       & How can the robot reach a given position? & \ref{ch:methods}, \ref{ch:results} \\
     \midrule
     Evaluation         & How accurate is the generated map? & \ref{ch:results}, \ref{ch:discussion} \\
-                       & How reliably does the robot reach its target? & \ref{ch:experiments}, \ref{ch:discussion} \\
+                       & How reliably does the robot reach its target? & \ref{ch:results}, \ref{ch:discussion} \\
                        & What are the limitations of the system? & \ref{ch:discussion} \\
     \bottomrule
   \end{tabularx}
 \end{table}
-
-\section{Scope}
-
-The project only covers the perception of the environment and the movement of the robot. Plant detection, additional actuators and the robotic arm that is developed for the robot by students in Madrid are not part of this work.

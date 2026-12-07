@@ -53,8 +53,8 @@ def generate_launch_description():
             package='v4l2_camera',
             executable='v4l2_camera_node',
             parameters=[{'video_device': '/dev/video0',
-                         'image_size': [640, 480],
-                         'time_per_frame': [1, 5]}],
+                         'image_size': [2048, 1536],
+                         'time_per_frame': [1, 1]}],
         ),
 
         # Bridge to the ESP32 (keep the robot still for 2 s after start)

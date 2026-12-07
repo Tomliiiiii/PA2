@@ -1,12 +1,10 @@
-\chapter{Experiments}
-\label{ch:experiments}
-
-Five experiments were planned to evaluate the system: autonomous exploration (Section~\ref{sec:exp_explore}), navigation to different goals (Section~\ref{sec:exp_nav}), the behaviour with a goal that cannot be reached (Section~\ref{sec:exp_unreachable}), exploration inside a defined zone (Section~\ref{sec:exp_zone}) and photos at waypoints (Section~\ref{sec:exp_photo}). Each experiment was repeated five times.
-
-\section{Test environment and general procedure}
+\section{Test environment}
 \label{sec:exp_general}
+\label{sec:evaluation_method}
 
-The experiments were carried out in a living room at home with a smooth, flat floor. The area used for the tests is bounded by furniture and walls and is about $\SI{3.3}{\metre} \times \SI{3.5}{\metre}$ large, according to the maps of Experiment~1 (Table~\ref{tab:exp_explore_results}). Besides the furniture, five boxes, two of them covered with a blanket, and an upright board were used as obstacles (Figure~\ref{fig:setup_explore}). The start position of the robot was marked on the floor with tape, so that the robot started at the same position and in the same direction in every run. Because SLAM Toolbox creates a new map at every start, the origin of the map frame is the start position. All goal coordinates below are given in this frame ($x$ forward, $y$ to the left).
+Four experiments were done, each with five runs: autonomous exploration (Section~\ref{sec:exp_explore}), navigation to different goals (Section~\ref{sec:exp_nav}), an unreachable goal (Section~\ref{sec:exp_unreachable}) and photos at waypoints (Section~\ref{sec:exp_photo}).
+
+The experiments were done in a living room and not in the Schlosshof of ZHAW Wädenswil as planned. The Schlosshof has many low edges below the scan plane of the lidar, and the robot would drive into them, making the area unsuited for testing. The test area is about $\SI{3.3}{\metre} \times \SI{3.5}{\metre}$ and bounded by furniture and walls. The start position was marked on the floor with tape. SLAM Toolbox creates a new map at every start, so the origin of the map is always the start position, with $x$ forward and $y$ to the left.
 
 \begin{figure}[H]
   \centering
@@ -15,16 +13,13 @@ The experiments were carried out in a living room at home with a smooth, flat fl
   \label{fig:setup_explore}
 \end{figure}
 
-Before every run, the whole system was restarted with \texttt{bringup.launch.py}. The robot was kept still during the start, so that the gyroscope offset could be determined. At the end of each run, the map was recorded with a screenshot in Foxglove, and every run was filmed. The videos are stored on OneDrive (Appendix~\ref{app:videos}). In Experiments 2 and 3, the terminal output was saved as well. The camera node was switched off during Experiments 1 to 3 (see Section~\ref{sec:camera}).
+Before every run, the system was restarted with \texttt{bringup.launch.py}. At the end of each run, a screenshot of the map was taken in Foxglove, and every run was filmed (Appendix~\ref{app:videos}).
 
 \section{Experiment 1: Autonomous exploration}
 \label{sec:exp_explore}
 
-\subsection{Aim}
-The robot should map the room on its own with \texttt{explore\_lite} and stop when no reachable frontiers are left.
-
-\subsection{Setup and procedure}
-The obstacles in the room were placed in the same way in every run. For each run, \texttt{bringup.launch.py} was started, and \texttt{explore\_lite} was started \SI{25}{\second} later, when Nav2 was ready. The run ended when \texttt{explore\_lite} reported that it stopped. Then the map was saved with \texttt{map\_saver\_cli}. The commands are shown in Listing~\ref{lst:exp_explore}. Both terminals were started at the same time, the delay of \SI{15}{\second} gave time to start the video.
+\subsection{Aim and procedure}
+The robot should map the test area on its own with \texttt{explore\_lite}, stop when no reachable frontiers are left and drive back to the start. In each run, \texttt{explore\_lite} was started \SI{25}{\second} after the system, when Nav2 was ready (Listing~\ref{lst:exp_explore}). At the end, the map was saved, and its size and the free and occupied area were calculated from it.
 
 \begin{lstlisting}[language=bash, numbers=none, caption={Commands for one run of Experiment 1 ($N$: number of the run).}, label={lst:exp_explore}]
 # Terminal 1: start of the system
@@ -35,22 +30,12 @@ sleep 40 && ros2 launch explore_lite explore.launch.py use_sim_time:=false
 ros2 run nav2_map_server map_saver_cli -f /ros2_ws/maps/explore_runN
 \end{lstlisting}
 
-\subsection{Measured values}
-\begin{itemize}
-  \item Whether the exploration ended by itself.
-  \item Completeness of the map, from the saved maps: size of the map, free and occupied area, and which parts of the room stayed unknown.
-  \item Whether the robot drove back to the start position.
-\end{itemize}
-
-\subsection{Expected result}
-The robot explores all parts of the room that it can reach, stops by itself and drives back to the start position (parameter \texttt{return\_to\_init}).
-
 \subsection{Results}
-Figure~\ref{fig:exp_explore} shows the maps at the end of the five runs, and Table~\ref{tab:exp_explore_results} the values from the saved maps. In all five runs, the exploration ended by itself. The maps of all runs have about the same size and show the same outline of the room and of the obstacles. The free area was between \SI{5.56}{\metre\squared} and \SI{5.94}{\metre\squared}. In runs 4 and 5, it was about \SI{0.3}{\metre\squared} smaller than in runs 1 to 3.
+The exploration ended by itself in all five runs. The maps had about the same size and showed the same outline of the room and the obstacles (Table~\ref{tab:exp_explore_results}, Fig.~\ref{fig:exp_explore}). The free area was between \SI{5.56}{\metre\squared} and \SI{5.94}{\metre\squared}, and in runs 4 and 5 it was about \SI{0.3}{\metre\squared} smaller than in runs 1 to 3.
 
 \begin{table}[H]
   \centering
-  \caption{Results of Experiment 1, from the saved maps (resolution \SI{0.05}{\metre}). Free and occupied area: number of free or occupied cells times the area of one cell. The map files are described in Appendix~\ref{app:rawdata}.}
+  \caption{Results of Experiment 1, from the saved maps (resolution \SI{0.05}{\metre}). Free and occupied area: number of free or occupied cells times the area of one cell. The map files are listed in Appendix~\ref{app:rawdata}.}
   \label{tab:exp_explore_results}
   \begin{tabular}{cccc}
     \toprule
@@ -72,26 +57,22 @@ Figure~\ref{fig:exp_explore} shows the maps at the end of the five runs, and Tab
   \label{fig:exp_explore}
 \end{figure}
 
-In all runs, the left and middle part of the room was mapped completely. In all five runs, the same frontier on the right side of the room (green marker in Figure~\ref{fig:exp_explore}) was not explored, although there was enough free space below it to reach it. When \texttt{explore\_lite} sent this frontier as a goal, the robot stood still. In the log of a test run before the experiments, Nav2 reported \emph{Failed to make progress} twice, \texttt{explore\_lite} put the frontier on the blacklist after about \SI{40}{\second}, and because it was the last frontier, the exploration ended with \emph{All frontiers traversed/tried out}. For the five runs, no terminal output was saved. In all runs, the right part of the room behind this frontier stayed unknown. \todo{Cause of the standstill from the videos.} In none of the runs did the robot drive back to the start position at the end (see Section~\ref{sec:exploration_method}).
+In every run, the same frontier on the right side of the room (green in Fig.~\ref{fig:exp_explore}) was left out, although there was enough free space to reach it. The right part of the room therefore stayed unknown. The robot stood next to the boxes, about \SI{1.1}{\metre} away from the frontier. The planner found a path to the frontier and updated it every second, but the robot hardly moved. Because the robot did not move \SI{0.25}{\metre} within \SI{20}{\second}, Nav2 stopped the attempt with \emph{Failed to make progress}. After about \SI{40}{\second}, \texttt{explore\_lite} put the frontier on the blacklist and went on with the other frontiers.
+
+At the end of the exploration, the robot should drive back to the start. This only worked in run 2. In the other runs, the robot stayed where the exploration ended.
 
 \subsection{Discussion}
-The exploration ended by itself in all five runs, and the maps of the runs were very similar in size, free area and outline (Table~\ref{tab:exp_explore_results}). However, the map was never complete. Because the same frontier was skipped in all five runs, this is a systematic problem and not a random one. Why the robot stood still at this frontier could not be clarified with the saved data, because the terminal output of the runs was not saved. In the preliminary tests, the robot also stood still near obstacles, because the controller only sent very small velocity commands (Section~\ref{sec:nav_results}). Whether this was also the reason here would have to be checked with a new log.
-
-\texttt{explore\_lite} handled the problem as intended: after the progress timeout, it put the frontier on the blacklist, and the exploration ended. This only works when \texttt{explore\_lite} is started with \texttt{use\_sim\_time:=false} (Section~\ref{sec:exploration_method}). Without this setting, the robot would have stayed at this frontier for ever. The blacklist makes sure that the exploration ends, but in this case it also means that a part of the room was given up without a second try. The unknown part is still visible as grey area in the map, so it can be found by checking the map after the exploration.
-
-The robot did not drive back to the start position, although \texttt{return\_to\_init} is set. The reason is the order of the commands in \texttt{explore\_lite}: when it stops, it cancels all goals and sends the goal to the start position directly afterwards, so this goal is cancelled as well (Section~\ref{sec:exploration_method}).
+The exploration was repeatable and ended in every run, but the map was never complete. Since the same frontier was skipped every time, it was not a random error. The planner found a path, so the problem was not the map but the controller. In the first tests, the controller also sent only very small commands near obstacles (Section~\ref{sec:nav_results}), and this is probably why the robot hardly moved. Two other reasons are possible. Next to the boxes, the robot was probably inside their safety zone (inflation radius of \SI{0.30}{\metre}), where the controller rates every movement as costly. In addition, the lidar only measures from \SI{0.2}{\metre} (Section~\ref{sec:slam_method}), so parts of the boxes close to the robot may have been missing in the scan. Which of these reasons was decisive could not be found with the available data. Thanks to the blacklist, the exploration ended, but \texttt{explore\_lite} never came back to this frontier, so a part of the room was given up. The return to the start only worked in run 2, although \texttt{return\_to\_init} was set in all runs. The reason for this could not be found.
 
 \subsection{Conclusion}
-The robot can map a room on its own with \texttt{explore\_lite}, and the exploration ends by itself. The result is repeatable, but the map is not complete: one part of the room was skipped in all runs, and the robot does not return to the start position.
+\subsection{Conclusion}
+The robot maps a room on its own and stops by itself, and the maps of the five runs were very similar. However, the map was never complete, because the robot hardly moved near the boxes and one frontier was given up. The return to the start only worked once. For a complete map, the behaviour of the controller close to obstacles has to be improved.
 
 \section{Experiment 2: Navigation to different goals}
 \label{sec:exp_nav}
 
-\subsection{Aim}
-The robot should reach different goals in the room with Nav2, without a previously saved map.
-
-\subsection{Setup and procedure}
-The setup was the same as in Experiment 1 (Figure~\ref{fig:setup_explore}). Five goals of different difficulty were chosen (Table~\ref{tab:exp_nav_goals}). To get their coordinates, the robot was started once at the start mark, each goal was set in Foxglove with the \emph{2D pose} tool, and the pose was read from the topic \texttt{/goal\_pose}. In the runs, each goal was sent once with the command \texttt{ros2 action send\_goal /navigate\_to\_pose} after a new start of the system, so that the goal was exactly the same as in the preparation (Listing~\ref{lst:exp_nav}). Nav2 was started without a saved map, the map was created by SLAM Toolbox during the run.
+\subsection{Aim and procedure}
+The robot should reach five goals of different difficulty with Nav2, without a saved map (Table~\ref{tab:exp_nav_goals}). A goal counts as reached if the distance is below the goal tolerance of \SI{0.10}{\metre} and the heading deviation below \SI{0.25}{\radian} (about \SI{14}{\degree}). The setup was the same as in Experiment~1. The goals were set once with the \emph{2D pose} tool in Foxglove, and their coordinates were read from the topic \texttt{/goal\_pose}. For each run, the system was started again, and the goal was sent with \texttt{ros2 action send\_goal} (Listing~\ref{lst:exp_nav}). State, time, number of recoveries, distance to the goal and heading deviation were taken from the terminal output. The distance was not measured, but taken from the position estimated by the robot.
 
 \begin{table}[H]
   \centering
@@ -110,35 +91,15 @@ The setup was the same as in Experiment 1 (Figure~\ref{fig:setup_explore}). Five
   \end{tabularx}
 \end{table}
 
-\begin{lstlisting}[language=bash, numbers=none, caption={Commands for Experiment 2. Before each goal, the system was started again in terminal 1.}, label={lst:exp_nav}]
+\begin{lstlisting}[language=bash, numbers=none, caption={Commands for one run of Experiment 2. \texttt{X} and \texttt{Y} are the coordinates of the goal from Table~\ref{tab:exp_nav_goals}. \texttt{Z} and \texttt{W} give the heading $\theta$ as a quaternion: $Z = \sin(\theta/2)$, $W = \cos(\theta/2)$.}, label={lst:exp_nav}]
 # Terminal 1: start of the system
 sleep 15 && ros2 launch rasprover_bridge bringup.launch.py
-# Terminal 2: one goal per run, 25 s after the system
-# Goal 1
-sleep 40 && ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: 1.744, y: 0.062}, orientation: {z: -1.000, w: 0.002}}}}" --feedback
-# Goal 2
-sleep 40 && ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: 2.123, y: 1.737}, orientation: {z: -0.713, w: 0.701}}}}" --feedback
-# Goal 3
-sleep 40 && ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: 0.976, y: 1.689}, orientation: {z: 1.000, w: 0.006}}}}" --feedback
-# Goal 4
-sleep 40 && ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: -0.052, y: 1.063}, orientation: {z: 0.702, w: 0.712}}}}" --feedback
-# Goal 5
-sleep 40 && ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: 1.648, y: 2.486}, orientation: {z: 1.000, w: 0.005}}}}" --feedback
+# Terminal 2: send the goal, 25 s after the system
+sleep 40 && ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: X, y: Y}, orientation: {z: Z, w: W}}}}" --feedback
 \end{lstlisting}
 
-\subsection{Measured values}
-\begin{itemize}
-  \item Final state of the goal (\emph{succeeded} or \emph{aborted}) and error code.
-  \item Navigation time and number of recoveries, from the feedback of the action.
-  \item Distance between the final position and the goal, as estimated by the robot.
-  \item Deviation of the heading at the goal.
-\end{itemize}
-
-\subsection{Expected result}
-The robot reaches all goals. The distance to the goal is smaller than the goal tolerance of \SI{0.10}{\metre} and the heading deviation smaller than \SI{0.25}{\radian} (about \SI{14}{\degree}).
-
 \subsection{Results}
-Table~\ref{tab:exp_nav_results} and Figure~\ref{fig:exp_nav} show the results.
+Table~\ref{tab:exp_nav_results} and Fig.~\ref{fig:exp_nav} show the results.
 
 \begin{table}[H]
   \centering
@@ -164,30 +125,19 @@ Table~\ref{tab:exp_nav_results} and Figure~\ref{fig:exp_nav} show the results.
   \label{fig:exp_nav}
 \end{figure}
 
-Goals 1 and 3 were reached quickly and without recoveries. Goals 2 and 4 were also reached, but took about 2 and 3.5 minutes and needed 5 and 9 recoveries. For these two goals, the distance estimated by the robot (\SI{18}{\centi\metre} and \SI{22}{\centi\metre}) was larger than the goal tolerance of \SI{10}{\centi\metre}, although Nav2 reported that the goal was reached. In all succeeded runs, the heading deviation was between \SI{10}{\degree} and \SI{12}{\degree}, just below the tolerance.
-
-Goal 5 was aborted immediately with error code 204 (\emph{goal outside map}). The log showed the message \emph{Goal Coordinates of (1.648, 2.486) was outside bounds}. At the start, the map only contains the area that the lidar can see from the start position, and goal 5 was outside of it. In the preparation, the goal was reachable because the map had already grown while driving to the other goals. Nav2 did not try any recoveries in this case.
+Goals 1 and 3 were reached in 9 and \SI{22}{\second}, without recoveries. Goals 2 and 4 took about 2 and 3.5 minutes with 5 and 9 recoveries. There, the distance to the goal (18 and \SI{22}{\centi\metre}) was larger than the tolerance, although Nav2 reported the goal as reached. The heading deviation was between \SI{10}{\degree} and \SI{12}{\degree}, just below the tolerance. Goal 5 was rejected right away with error code 204 (\emph{goal outside map}). At the start, the map only contained what the lidar could see from the start position. In the preparation, the goal had been reachable, because the map had already grown while driving to the other goals.
 
 \subsection{Discussion}
-Goals in open space were reached quickly and accurately: goals 1 and 3 in less than \SI{25}{\second}, without recoveries and within the goal tolerance. Goals 2 and 4, which lie behind or close to obstacles, took several minutes and needed many recoveries. Near obstacles, the controller has only little space, and the robot often could not make progress, so that Nav2 cleared the cost maps and planned again.
-
-For goals 2 and 4, Nav2 reported that the goal was reached, although the distance estimated by the robot was larger than the goal tolerance. A likely reason is the tolerance of the planner: if the goal itself cannot be reached, for example because it lies in the inflated area around an obstacle, the planner plans the path to the nearest free point within \SI{0.5}{\metre} (Section~\ref{sec:slam_method}). The controller then only checks whether the robot reached the end of this path. \emph{Succeeded} therefore does not always mean that the robot stands exactly at the goal.
-
-The heading deviation was between \SI{10}{\degree} and \SI{12}{\degree} in all succeeded runs, just below the tolerance of about \SI{14}{\degree}. The robot stops turning as soon as it is inside the tolerance. If a more exact heading is needed, the tolerance has to be reduced. Only the position estimated by the robot was evaluated. Errors of the localisation itself are therefore not included, and the real distance to the goal can be different.
-
-Goal 5 shows that goals outside the current map are rejected immediately. Goals in unknown areas inside the map are allowed (\texttt{allow\_unknown}), but the map only covers the area that the robot has already seen. For goals further away, the area has to be explored first, or a saved map has to be used.
+In open space, the goals were reached fast and accurately. Close to obstacles, the controller had little space, and Nav2 often had to clear the cost maps and plan again. The same reasons as in Experiment~1 are possible here. \emph{Succeeded} does not always mean that the robot is at the goal. Goals 2 and 4 were close to obstacles, probably inside their safety zone. In this case, the planner plans to the nearest free point within \SI{0.5}{\metre} instead. The controller then only checks whether the robot has reached the end of this path, not the original goal. This probably explains why Nav2 reported success at a distance of 18 and \SI{22}{\centi\metre}. All distances come from the position estimated by the robot, so how far it really was from the goal was not measured. Goal 5 shows that Nav2 rejects goals outside the current map. For goals further away, the robot first has to explore the area, or it needs a saved map.
 
 \subsection{Conclusion}
-Nav2 reached all goals inside the map without a saved map. Goals in open space were reached fast and within the tolerances, goals behind or close to obstacles only after several minutes and with a larger distance to the goal. Goals outside the current map are rejected.
+In open space, Nav2 reached the goals fast and within the tolerance, without a saved map. Close to obstacles, it needed several minutes and many recoveries, and \emph{succeeded} did not always mean that the robot was within the tolerance. Goals outside the current map are rejected, so for goals further away, the area has to be explored first.
 
 \section{Experiment 3: Unreachable goal}
 \label{sec:exp_unreachable}
 
-\subsection{Aim}
-If a goal cannot be reached, Nav2 should give up after a limited time, and the robot should stop safely instead of trying to reach the goal for ever.
-
-\subsection{Setup and procedure}
-For this experiment, the obstacles were moved together so that they enclose a small free area (Figure~\ref{fig:setup_unreachable}). The goal was placed in this area, at $x = \SI{1.054}{\metre}$, $y = \SI{0.842}{\metre}$. The goal was inside the map already at the start, and more than \SI{0.5}{\metre} away from any reachable cell, so that the planner tolerance could not move the goal to a reachable point. The goal was sent in the same way as in Experiment 2 (Listing~\ref{lst:exp_unreachable}). A run was stopped manually if Nav2 had not given up after \SI{5}{\minute}.
+\subsection{Aim and procedure}
+If a goal cannot be reached, Nav2 should give up after a limited time and the robot should stop safely. The obstacles were moved together so that they enclose a small free area, and the goal was placed inside it (Fig.~\ref{fig:setup_unreachable}). The goal was in the map from the start and more than \SI{0.5}{\metre} away from any reachable cell, so the planner could not use a nearby free point instead. It was sent in the same way as in Experiment 2 (Listing~\ref{lst:exp_unreachable}).
 
 \begin{figure}[H]
   \centering
@@ -203,19 +153,8 @@ sleep 15 && ros2 launch rasprover_bridge bringup.launch.py
 sleep 40 && ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: 1.054, y: 0.842}, orientation: {z: -0.722, w: 0.692}}}}" --feedback
 \end{lstlisting}
 
-\subsection{Measured values}
-\begin{itemize}
-  \item Final state of the goal and error code.
-  \item Time until Nav2 aborted the goal and number of recoveries, from the feedback of the action.
-  \item Final position of the robot.
-  \item Behaviour of the robot, from the video.
-\end{itemize}
-
-\subsection{Expected result}
-Nav2 does not find a path, executes recoveries and aborts the goal after a limited number of retries. The robot does not touch any obstacle.
-
 \subsection{Results}
-Table~\ref{tab:exp_unreachable_results} and Figure~\ref{fig:exp_unreachable} show the results.
+Table~\ref{tab:exp_unreachable_results} and Fig.~\ref{fig:exp_unreachable} show the results.
 
 \begin{table}[H]
   \centering
@@ -241,26 +180,89 @@ Table~\ref{tab:exp_unreachable_results} and Figure~\ref{fig:exp_unreachable} sho
   \label{fig:exp_unreachable}
 \end{figure}
 
-Nav2 aborted the goal in all five runs, and the robot did not touch any obstacle. In runs 1 to 4, the planner did not find a path. The robot stayed near the start position, turned on the spot and drove a few centimetres forward and backward. After 17 to 22 recoveries, the goal was aborted with error code 208 (\emph{no valid path}). The time until the abort varied between 120 and \SI{226}{\second}.
-
-Run 5 was different. In this run, the map at the start showed an open passage on the left side (Figure~\ref{fig:exp_unreachable}). The planner found a path through the unknown area behind it, and the robot drove about \SI{1.7}{\metre} towards the goal, until it could not make progress any more. The goal was aborted after \SI{345}{\second} with error code 105 (\emph{failed to make progress}), with \SI{2.3}{\metre} of the path remaining. This run took longer than the planned limit of \SI{5}{\minute}, but Nav2 gave up by itself.
+Nav2 aborted the goal in all five runs, and the robot did not touch any obstacle. In runs 1 to 4, no path was found. The robot stayed near the start, turned on the spot and moved a few centimetres forward and backward (recoveries). After 17 to 22 recoveries and 120 to \SI{226}{\second}, the goal was aborted with error code 208 (\emph{no valid path}). Run 5 was different. The planner found a path, and the robot drove about \SI{1.7}{\metre} along the left side and around the boxes until it could not make progress any more. After \SI{345}{\second}, Nav2 aborted the goal with error code 105 (\emph{failed to make progress}).
 
 \subsection{Discussion}
-In all five runs, Nav2 gave up by itself, and the robot did not touch any obstacle. An unreachable goal therefore does not block the robot for ever. However, Nav2 does not give up after a fixed time, but after a number of retries. The time until the abort was between 2 and almost 6 minutes. During this time, the robot turned on the spot and moved a little forward and backward because of the recovery behaviours.
-
-The recoveries clear the cost maps and move the robot a little, but they do not search for another way to the goal. Nav2 only plans on the current map, and if there is no path in this map, the robot stays where it is. Searching for new ways is not the task of Nav2, but of an exploration node like \texttt{explore\_lite}.
-
-Run 5 shows that the behaviour depends on what the map shows at the start. Because the planner may plan through unknown areas (\texttt{allow\_unknown}), it planned a path through the open passage, and the robot drove into the area behind it. The goal was only aborted when the robot could not make progress any more. In a large area, the robot could drive a long way before it gives up. A possible improvement is a time limit for each goal in the behavior tree of Nav2.
+Nav2 does not try forever. It gives up after a number of retries and not after a fixed time, and this took between 2 and almost 6 minutes. The recoveries clear the cost maps and move the robot a little, but they do not look for another way, because Nav2 only plans on the current map. Because the goal was enclosed, the path in run 5 probably led through an area that was still unknown, where the planner is allowed to plan. The result therefore depends on what the map shows at the start. In a large area, the robot could drive a long way before giving up. A time limit for each goal in the behavior tree of Nav2 could prevent this.
 
 \subsection{Conclusion}
-Nav2 does not get stuck at an unreachable goal: it gives up by itself, and the robot stays safe. The time until it gives up is not fixed (2 to 6 minutes), and if the map shows an open passage, the robot first drives into the unknown area.
+The robot stays safe at an unreachable goal, and Nav2 gives up by itself. How long this takes is not fixed, because Nav2 gives up after a number of retries and not after a time limit. If the planner finds a path through unknown areas, the robot can drive a long way first, so a time limit for each goal would be useful.
 
-\section{Experiment 4: Exploration inside a zone}
-\label{sec:exp_zone}
-
-\todo{Not carried out yet. Zone with the Nav2 keepout filter, \texttt{explore\_lite} on the global cost map. Same structure as above.}
-
-\section{Experiment 5: Photos at waypoints}
+\section{Experiment 4: Photos at waypoints}
 \label{sec:exp_photo}
 
-\todo{Not carried out yet. Waypoint mission with \texttt{PhotoAtWaypoint}. Same structure as above.}
+\subsection{Aim and procedure}
+The robot should drive to three waypoints in a row and take a photo at each one with \texttt{PhotoAtWaypoint} (Section~\ref{sec:camera}). For this experiment, the boxes and the board were removed (Fig.~\ref{fig:setup_photo}). The waypoints were taken from Foxglove like in Experiment~2, and at each waypoint the robot looks in another direction (Table~\ref{tab:exp_photo_wp}). The mission was sent with the action \texttt{follow\_waypoints} after a new start of the system (Listing~\ref{lst:exp_photo}). The plugin uses the same file names in every run, so the photos were moved to a separate folder after each run. State, time and missed waypoints were taken from the terminal output, and each photo was compared with the view the robot should have at the waypoint.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/setup_exp4.jpg}
+  \caption{Test setup of Experiment 4 without obstacles. The robot stands at the start mark (bottom left).}
+  \label{fig:setup_photo}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Waypoints of Experiment 4 in the map frame. Heading: direction of the robot at the waypoint relative to the start direction.}
+  \label{tab:exp_photo_wp}
+  \begin{tabular}{crrr}
+    \toprule
+    Waypoint & $x$ [m] & $y$ [m] & Heading \\
+    \midrule
+    1 & 1.961 & 1.092 & \SI{2}{\degree} \\
+    2 & 1.233 & 1.718 & \SI{90}{\degree} \\
+    3 & 0.430 & 1.376 & \SI{180}{\degree} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{lstlisting}[language=bash, numbers=none, caption={Commands for one run of Experiment 4 ($N$: number of the run).}, label={lst:exp_photo}]
+# Terminal 1: start of the system
+sleep 15 && ros2 launch rasprover_bridge bringup.launch.py
+# Terminal 2: waypoint mission, 25 s after the system
+sleep 40 && ros2 action send_goal /follow_waypoints nav2_msgs/action/FollowWaypoints "{poses: [{header: {frame_id: map}, pose: {position: {x: 1.961, y: 1.092}, orientation: {z: 0.014, w: 1.000}}}, {header: {frame_id: map}, pose: {position: {x: 1.233, y: 1.718}, orientation: {z: 0.705, w: 0.709}}}, {header: {frame_id: map}, pose: {position: {x: 0.430, y: 1.376}, orientation: {z: -1.000, w: 0.002}}}]}" --feedback
+# Terminal 2, after the end: keep the photos of this run
+mv /ros2_ws/photos /ros2_ws/photos_runN && mkdir /ros2_ws/photos
+\end{lstlisting}
+
+\subsection{Results}
+All five missions ended with \emph{succeeded}, and the robot drove to all 15 waypoints (Fig.~\ref{fig:exp_photo_maps}). One mission took 35 to \SI{45}{\second}, and Nav2 never reported a missed control rate. Most of the photos, however, were wrong (Table~\ref{tab:exp_photo_results}, Fig.~\ref{fig:exp_photo_examples}). Only one of the 15 photos, at waypoint 2 in run 2, shows the view at the waypoint.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/exp4_waypoint_runs.png}
+  \caption{Maps at the end of the five waypoint missions. Blue: pose graph of SLAM Toolbox (path of the robot).}
+  \label{fig:exp_photo_maps}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Results of Experiment 4. Time: from sending the mission until the last waypoint. Content of the photos: start = view from the start position, blurred = taken while the robot was moving, repeated = same image as at the waypoint before, none = no photo saved (error code 601).}
+  \label{tab:exp_photo_results}
+  \begin{tabular}{clrlll}
+    \toprule
+    Run & State & Time [s] & Waypoint 1 & Waypoint 2 & Waypoint 3 \\
+    \midrule
+    1 & succeeded & 45.1 & start & blurred & repeated \\
+    2 & succeeded & 40.0 & start & correct & repeated \\
+    3 & succeeded & 36.4 & start & repeated & repeated \\
+    4 & succeeded & 42.4 & start & blurred & repeated \\
+    5 & succeeded & 35.2 & none & none & blurred \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/exp4_photos.jpg}
+  \caption{Photos of Experiment 4. (a) Run 2, waypoint 1: view from the start position. (b) Run 2, waypoint 2: the only correct photo. (c) Run 2, waypoint 3: the same image as (b) with red and blue swapped. (d) Run 4, waypoint 2: taken while the robot was turning.}
+  \label{fig:exp_photo_examples}
+\end{figure}
+
+All photos at waypoint 1 show the view from the start position. The grey wall is right next to the robot, but at waypoint 1, it is more than \SI{1}{\metre} away. In four runs, the photo at waypoint 3 is the same image as the one before, only with red and blue swapped. In run 3, the photos at waypoints 1 and 3 are even the same file. Three photos are blurred, so they were taken while the robot was still moving. In run 5, the plugin had no image yet at waypoints 1 and 2. It reported \emph{Unrecognized image encoding}, and the mission went on without these two photos.
+
+\subsection{Discussion}
+Without obstacles, the navigation itself worked well, and the camera did not slow down Nav2. The photos were the problem. The plugin does not take a new photo at the waypoint, it saves the last image it has received. The camera sends one image per second, but new images rarely arrived at the waypoint follower. In run 3, not a single new image arrived during the whole mission. When the plugin saves the same image a second time, red and blue are swapped, so the photos with swapped colours are old images. Why the images arrive so rarely could not be found in the logs. One image has $2048 \times 1536$ pixels and about \SI{9}{\mega\byte}, which has to go through DDS. This could be the reason, and the live stream in Foxglove was also several seconds late (Section~\ref{sec:camera}). Even if every image arrived, a photo could still be up to one second old, so the robot would have to wait at the waypoint for a new image.
+
+\subsection{Conclusion}
+The robot reached all waypoints reliably. The photos cannot be used yet, because the plugin mostly saved an old image.

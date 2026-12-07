@@ -4,132 +4,47 @@
 \section{Commissioning}
 \label{sec:commissioning}
 
-At the beginning, the Raspberry Pi only booted with an external power supply, and drive commands from the web application were not executed, although the web application showed the battery voltage. A test over the Wi-Fi interface of the ESP32 showed that the ESP32 and the motors worked. The problem was that the Raspberry Pi had been mounted the wrong way round, so its 40-pin header was not plugged into the driver board and neither the \SI{5}{\volt} supply nor the UART connection worked. After mounting it correctly, the Pi booted from the battery and executed the drive commands. After the re-assembly, the camera was not detected anymore; reconnecting its cables fixed this.
+At the beginning, the Raspberry Pi only started with an external power supply, and the robot did not drive. The 40-pin header of the Raspberry Pi was not connected to the driver board, so the Raspberry Pi got neither power nor the UART connection from the driver board. After the Raspberry Pi was plugged onto the driver board, it started from the battery. A first serial test showed that the robot accepts commands and sends feedback.
 
-ROS2 Jazzy was installed in the Docker container as described in Section~\ref{sec:software}. The installation was tested with the talker/listener example and with a serial test from the container, in which the wheels turned and a feedback message was received.
-
-\section{Meaning of the ESP32 feedback}
+\section{Calibration and test of the bridge node}
 \label{sec:feedback_results}
+\label{sec:calibration_results}
+\label{sec:validation_results}
 
-Table~\ref{tab:feedback} shows the meaning and conversion of the feedback values determined in the calibration tests. The measured values are in Appendix~\ref{app:rawdata}.
+Before the bridge node could use the feedback of the ESP32, the raw values had to be converted into physical units. Table~\ref{tab:feedback} shows the conversions that were found. For the distance, the robot drove about \SI{95}{\centi\metre} forward, and the counters increased by about 97, so one unit is about \SI{1}{\centi\metre}. Standing still, the accelerometer showed 8156 on the vertical axis, which is close to the 8192 per $g$ in the table. 
+
+The gyroscope does not show exactly zero at standstill. This offset is therefore measured at every start and subtracted. In the turn test, the gyroscope gave 16.1 raw units per \si{\degree\per\second}, which is close to the 16.4 used in the bridge node. The test also showed that the robot only turned about half as far as commanded, because the wheels slip. This is why the heading is taken from the gyroscope and not from the wheels. 
 
 \begin{table}[H]
   \centering
   \small
-  \caption{Values of the ESP32 feedback message and their conversion to SI units ($b$: gyroscope offset, $g$: gravitational acceleration).}
+  \caption{Values of the ESP32 feedback and their conversion as used in the bridge node ($b$: gyroscope offset, measured at every start).}
   \label{tab:feedback}
   \begin{tabularx}{\textwidth}{@{}l X >{\raggedright\arraybackslash}p{3.8cm}@{}}
     \toprule
     \textbf{Value} & \textbf{Meaning} & \textbf{Conversion} \\
     \midrule
     \texttt{L}, \texttt{R}        & Speed of the left / right side & direct, \si{\metre\per\second} \\
-    \texttt{odl}, \texttt{odr}    & Distance of the left / right side; integer, adds up, signed, reset at ESP32 restart & $\times\,0.0097$ $\rightarrow$ \si{\metre} \\
+    \texttt{odl}, \texttt{odr}    & Distance of the left / right side, reset at ESP32 restart & $\times\,0.0097$ $\rightarrow$ \si{\metre} \\
     \texttt{ax}, \texttt{ay}, \texttt{az} & Acceleration, raw values & $/\,8192 \cdot g$ $\rightarrow$ \si{\metre\per\second\squared} \\
     \texttt{gx}, \texttt{gy}, \texttt{gz} & Angular rate, raw values & $(\text{raw} - b)/16.4$ $\rightarrow$ \si{\degree\per\second} \\
-    \texttt{mx}, \texttt{my}, \texttt{mz} & Magnetic field, raw values & not used \\
     \texttt{v}                    & Battery voltage & $/\,100$ $\rightarrow$ \si{\volt} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{Calibration}
-\label{sec:calibration_results}
+In the test of the bridge node, \texttt{/odom} was published at \SI{19.8}{\hertz}, close to the planned \SI{20}{\hertz}. For a straight drive of about \SI{1.05}{\metre}, the odometry showed \SI{1.084}{\metre}, about \SI{3}{\percent} too much. The scale factor was therefore changed from 0.01 to \SI{0.0097}{\metre} per unit. For a turn of a bit more than \SI{90}{\degree}, the odometry showed \SI{97}{\degree}. In the first version of the bridge node, the heading drifted by about \SI{0.03}{\degree\per\second} at standstill. With the zero-velocity update, it did not change at all during \SI{60}{\second}.
 
-\paragraph{Wheel speed and distance.} With a commanded speed of \SI{0.3}{\metre\per\second}, \texttt{L}/\texttt{R} showed \SI{0.299}{\metre\per\second}. Driving forward for about \SI{95}{\centi\metre} increased \texttt{odl}/\texttt{odr} by 97 and 98, about 15 per \SI{0.5}{\second}. Driving backward over a similar distance changed them by $-99$ and $-98$. Between two tests, the counters jumped from 384 to 175 without any movement. In a first attempt without clearing the input buffer, a change of only 1 was measured for the same drive.
-
-\paragraph{Accelerometer.} When the robot was standing, the vertical axis showed $a_z = 8156$. Upside down, it showed $a_z = -8462$.
-
-\paragraph{Gyroscope.} The offset of the vertical axis was $b_z = 6.6$ (30 values), which is \SI{0.40}{\degree\per\second}. In the turn test, the integrated values (without offset) were \num{1930.3} raw units$\cdot$\si{\second} for an estimated rotation of \SI{120}{\degree}. This gives a scale factor of $1930.3/120 \approx 16.1$ raw units per \si{\degree\per\second}. The mean value during the turn was 730 raw units, i.e.\ \SI{44.5}{\degree\per\second} or \SI{0.78}{\radian\per\second}. This is only \SI{52}{\percent} of the commanded \SI{1.5}{\radian\per\second}.
-
-Table~\ref{tab:calibration} shows the values that were used in the bridge node.
-
-\begin{table}[H]
-  \centering
-  \small
-  \caption{Calibration values used in the bridge node.}
-  \label{tab:calibration}
-  \begin{tabular}{@{}l l l@{}}
-    \toprule
-    \textbf{Parameter} & \textbf{Value} & \textbf{Based on} \\
-    \midrule
-    Distance scale $s$      & \SI{0.0097}{\metre} per unit     & distance tests, straight drive \\
-    Accelerometer scale     & 8192 per $g$                     & value while standing \\
-    Gyroscope scale         & 16.4 per \si{\degree\per\second} & turn test (16.1) \\
-    Gyroscope offset $b_z$  & measured at every start          & mean over \SI{2}{\second} while standing \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\section{Test of the bridge node}
-\label{sec:validation_results}
-
-\paragraph{Rate.} \texttt{/odom} was published with \SI{19.8}{\hertz} on average, with time steps between \SI{50}{\milli\second} and \SI{57}{\milli\second} (standard deviation about \SI{1}{\milli\second}). At the start, the node measured a gyroscope offset of $b_z = 6.7$ from 43 values. The robot followed the keyboard commands without interruptions.
-
-\paragraph{Straight drive and turn.} Table~\ref{tab:validation} compares the odometry with the measured or estimated movement. For the straight drive, the first scale factor of \SI{0.01}{\metre} per unit was still used.
-
-\begin{table}[H]
-  \centering
-  \small
-  \caption{Odometry compared with the measured movement.}
-  \label{tab:validation}
-  \begin{tabular}{@{}l l r l@{}}
-    \toprule
-    \textbf{Test} & \textbf{Value} & \textbf{Odometry} & \textbf{Measured / estimated} \\
-    \midrule
-    Straight drive & Distance $x$       & \SI{1.084}{\metre}  & about \SI{1.05}{\metre} \\
-                   & Lateral offset $y$ & \SI{-0.028}{\metre} & slight drift to the right \\
-                   & Heading $\psi$     & \SI{-4.4}{\degree}  & slight turn to the right \\
-    \midrule
-    Turn           & Heading, start     & \SI{-10.4}{\degree} ($q_z = -0.0905$) & -- \\
-                   & Heading, end       & \SI{86.7}{\degree} ($q_z = 0.6865$)  & -- \\
-                   & Rotation           & \SI{97.1}{\degree}  & a bit more than \SI{90}{\degree} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-The odometry overestimated the distance by about \SI{3}{\percent}, so the scale factor was changed to \SI{0.0097}{\metre} per unit. While standing still, the heading changed by about \SI{0.1}{\degree} in \SI{4}{\second} after the straight drive and by about \SI{0.3}{\degree} in \SI{9}{\second} before the turn. This corresponds to a remaining drift of about \SI{0.03}{\degree\per\second}.
-
-\section{Lidar integration}
+\section{Lidar}
 \label{sec:lidar_results}
 
-At the first start, the driver connected to the lidar and read its serial number, firmware version (1.32) and health status (OK), but the scan could not be started (error code \texttt{80008002}, timeout), and the lidar motor did not turn. At the same time, the kernel log showed that the USB camera was disconnected and connected again, which points to a voltage drop on the USB ports. The USB current limit of the Raspberry Pi was active (\texttt{usb\_max\_current\_enable=0}). After switching off the limit and restarting, the motor turned, the scan ran without errors, and no undervoltage was reported (\texttt{throttled=0x0}). In addition, the launch file of the driver for the A2M12 had a space in its file name and had to be renamed before it could be used.
+At the first start, the driver connected to the lidar, but the scan did not start, and the motor of the lidar did not turn. At the same moment, the USB camera lost its connection, so the USB ports probably did not get enough power. After the USB current limit was switched off, the scan ran without errors at \SI{10.1}{\hertz}. In Foxglove, a hand in front of the robot appeared behind it, which showed that the lidar is turned by \SI{180}{\degree}. With the corrected URDF, objects were shown at the right position.
 
-The scan was published with \SI{10.1}{\hertz} on average (time steps \SIrange{0.092}{0.105}{\second}, standard deviation about \SI{2}{\milli\second}). A hand held close to the lidar appeared as a group of points at the expected distance of about \SIrange{0.15}{0.35}{\metre}. When the robot was standing on a table, many directions gave no measurement (\texttt{inf}), because the scan plane was just above the table. In the visualisation, an object in front of the robot appeared on the negative $x$-axis, which showed that the lidar is turned by \SI{180}{\degree} (raw data in Appendix~\ref{app:rawdata}). After mounting the lidar with the adapter plate and setting yaw $=\pi$ in the URDF, objects in front of the robot were shown in front of the robot model.
-
-\section{Mapping and navigation}
+\section{First navigation tests}
 \label{sec:nav_results}
 
-This section describes the first tests in a living room, which were used to set up and adjust the system. The systematic experiments are described in Chapter~\ref{ch:experiments}.
+Before the experiments, the system was set up and adjusted in first tests in a living room. In the first exploration, the robot drove over a door threshold and fell, because the lidar cannot see things below its scanning plane. With the door closed off, the robot explored the room on its own in about \SI{2}{\minute}, and it reached three goals in the finished map in 13 to \SI{21}{\second}.
 
-\subsection{Exploration and map}
+These tests led to the changes described in Section~\ref{sec:slam_method}. Turning was jerky, but a constant command of \SI{1.6}{\radian\per\second} without Nav2 turned the robot smoothly, so the problem was the controller and not the hardware. Even with the Rotation Shim Controller, the rotation stopped and started again at an angular acceleration limit of \SI{2.5}{\radian\per\second\squared}. At \SI{10}{\radian\per\second\squared}, it was smooth. At a controller rate of \SI{20}{\hertz}, the log often showed \emph{Control loop missed its desired rate}, and at \SI{10}{\hertz} only rarely.
 
-\paragraph{Indoor test (preliminary).} In a living room, the robot explored the room on its own with \texttt{explore\_lite}. The open door was closed off. Within about \SI{2}{\minute}, \texttt{explore\_lite} set six goals, and then stopped by itself because no reachable frontiers were left. Most goals were replaced by a new goal before they were reached, because the map grew while the robot was driving and a better frontier was found. Fig.~\ref{fig:map} shows the resulting map. In a first try without the door being closed off, the robot drove over the door threshold and fell, because the lidar does not detect the threshold.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.75\textwidth]{figures/map_exploration_indoor.png}
-  \caption{Map of a living room created autonomously with \texttt{explore\_lite} and SLAM Toolbox (indoor test). White: free, black: occupied, grey: unknown. Red: current lidar scan, blue: pose graph of SLAM Toolbox.}
-  \label{fig:map}
-\end{figure}
-
-
-
-\subsection{Reaching goals}
-
-\paragraph{Indoor test (preliminary).} After the exploration, three goals were set in the finished map. All three were reached, in \SI{14}{\second}, \SI{13}{\second} and \SI{21}{\second}, without any \texttt{Failed to make progress} messages.
-
-
-
-\subsection{Obstacle avoidance}
-
-\paragraph{Indoor test (preliminary).} The robot detected obstacles that were not in the map and drove around them, but the result varied between runs. Before the adjustments of the controller rate and the progress checker, detours took several minutes, with repeated \texttt{Failed to make progress} messages and recovery behaviours. With a black, matte box as obstacle, the robot turned on the spot repeatedly instead of driving around it, and Nav2 aborted the goal after about \SI{5}{\minute}.
-
-
-
-\subsection{Adjustment of Nav2}
-
-The first tests showed several problems, which led to the changes of the Nav2 configuration described in Section~\ref{sec:slam_method}. With the default robot radius of \SI{0.22}{\metre} and the inflation radius of \SI{0.70}{\metre}, the robot hardly moved in the small room. With higher velocity limits, driving straight was much smoother, but turning consisted of stuttering forward and backward movements. A constant command of \SI{1.6}{\radian\per\second}, sent with \texttt{ros2 topic pub} without Nav2, turned the robot smoothly, so the hardware was not the cause. With the Rotation Shim Controller, the robot turned on the spot, but with interruptions at an angular acceleration limit of \SI{2.5}{\radian\per\second\squared}. At \SI{10}{\radian\per\second\squared}, the rotation was much smoother. At the goal, the robot turned back and forth until the orientation was reached, which was solved with \texttt{rotate\_to\_goal\_heading}.
-
-At \SI{20}{\hertz}, the log showed the message \emph{Control loop missed its desired rate} (\SIrange{19}{19.7}{\hertz}, with drops to \SI{16}{\hertz}). At \SI{10}{\hertz}, the message only appeared rarely, after the cost maps were cleared. The topics \texttt{/cmd\_vel\_smoothed} and \texttt{/cmd\_vel} were identical, so the collision monitor did not slow down the robot. Near obstacles, the commands were very small (below \SI{0.05}{\metre\per\second}).
-
-At one start, Nav2 reported a missing transform between \texttt{base\_link} and \texttt{map}, and SLAM Toolbox dropped the scans, because \texttt{robot\_state\_publisher} was not running. This was fixed with a fixed start order, which was later put into \texttt{bringup.launch.py}. In Foxglove, the offset between \texttt{odom} and \texttt{base\_link} grew slowly because of the drift of the gyroscope. SLAM Toolbox corrected it with the transform \texttt{map}~$\rightarrow$~\texttt{odom}.
+Near obstacles, the controller sent very small commands (below \SI{0.05}{\metre\per\second}), and detours took several minutes. 
