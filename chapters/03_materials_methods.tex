@@ -32,12 +32,12 @@ The Raspberry Pi runs ROS2, and an ESP32 on the driver board controls the motors
     \textbf{Component} & \textbf{Interface} & \textbf{Function} \\
     \midrule
     Raspberry Pi 5 & USB, UART, WLAN & Main computer, runs ROS2 \\
-    ESP32      & UART & Controls the motors and reads the sensors~\citep{waveshare_rasprover} \\
-    Lidar      & UART over USB & 360° 2D scan~\citep{slamtec_a2m12} \\
-    USB camera & USB & Photos at the waypoints (Section~\ref{sec:camera}) \\
-    IMU        & I\textsuperscript{2}C & Acceleration, angular rate and magnetic field~\citep{waveshare_rasprover} \\
+    ESP32      & UART & Controls the motors and reads the sensors \\
+    Lidar      & UART over USB & 360° 2D scan \\
+    USB camera & USB & Photos at the waypoints \\
+    IMU        & I\textsuperscript{2}C & Acceleration, angular rate and magnetic field \\
     Motors     & PWM / encoder & Drive the four wheels, with encoders for speed and distance \\
-    Battery    & power & Power supply, the voltage is measured on the driver board~\citep{waveshare_rasprover} \\
+    Battery    & power & Power supply, the voltage is measured on the driver board \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -45,7 +45,7 @@ The Raspberry Pi runs ROS2, and an ESP32 on the driver board controls the motors
 \section{Software environment}
 \label{sec:software}
 
-The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image starts a web app for remote control, which blocks the serial port to the ESP32, so the autostart of the app was disabled. ROS2 Jazzy was used because it is a long-term support release~\citep{ros2_jazzy}, as recommended in the previous work~\citep{graham2024}. Jazzy is made for Ubuntu~24.04, and there are no installation packages for Raspberry Pi OS. It was therefore run in a Docker container based on the official image \texttt{ros:jazzy-ros-base}, so the Waveshare image did not have to be changed. The container uses the network of the Raspberry Pi and has access to the serial ports of the ESP32 and the lidar. The ROS2 workspace is a folder on the Raspberry Pi that is mounted into the container. Table~\ref{tab:packages} lists the added packages.
+The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image starts a web app for remote control, which blocks the serial port to the ESP32, so the autostart of the app was disabled. ROS2 Jazzy was used because it is a long-term support release, as recommended in the previous work~\citep{graham2024}. Jazzy is made for Ubuntu~24.04, and there are no installation packages for Raspberry Pi OS. It was therefore run in a Docker container based on the official image \texttt{ros:jazzy-ros-base}, so the Waveshare image did not have to be changed. The container uses the network of the Raspberry Pi and has access to the serial ports of the ESP32 and the lidar. The ROS2 workspace is a folder on the Raspberry Pi that is mounted into the container. Table~\ref{tab:packages} lists the added packages.
 
 \begin{table}[H]
   \centering
@@ -58,10 +58,10 @@ The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image start
     \midrule
     \texttt{ros:jazzy-ros-base} & Docker image & ROS2 core, \texttt{robot\_state\_publisher} \\
     \texttt{sllidar\_ros2} & source & Driver of the lidar \\
-    \texttt{slam\_toolbox} & apt & Mapping (SLAM)~\citep{slam_toolbox} \\
-    \texttt{navigation2}, \texttt{nav2\_bringup} & apt & Navigation~\citep{nav2_docs} \\
-    \texttt{explore\_lite} & source & Autonomous exploration~\citep{m_explore} \\
-    \texttt{foxglove\_bridge} & apt & Connection to Foxglove~\citep{foxglove_bridge} \\
+    \texttt{slam\_toolbox} & apt & Mapping (SLAM) \\
+    \texttt{navigation2}, \texttt{nav2\_bringup} & apt & Navigation \\
+    \texttt{explore\_lite} & source & Autonomous exploration \\
+    \texttt{foxglove\_bridge} & apt & Connection to Foxglove \\
     \texttt{joint\_state\_publisher} & apt & Positions of the wheel joints \\
     \texttt{v4l2\_camera} & apt & Driver of the USB camera \\
     \texttt{teleop\_twist\_keyboard} & apt & Driving with the keyboard \\
@@ -83,18 +83,18 @@ Waveshare provides a ROS2 workspace for its UGV robots~\citep{waveshare_ugv_ws}.
   \label{fig:bridge}
 \end{figure}
 
-The ESP32 is controlled over UART with JSON messages~\citep{waveshare_rasprover} (commands in Appendix~\ref{app:commands}). At the start, the node tells the firmware which robot it runs on (chassis type) and switches on the continuous feedback, so that the ESP32 sends the values of its sensors on its own. Then the robot has to stand still for \SI{2}{\second}, while the node measures the offset of the gyroscope. After that, the node sends the velocity from \texttt{/cmd\_vel} to the ESP32 every \SI{50}{\milli\second}. If no new velocity arrives on \texttt{/cmd\_vel} for \SI{0.5}{\second}, it sends a stop command. The firmware also stops the motors by itself when no command arrives for some time~\citep{waveshare_rasprover}, so the robot stops even if the bridge node crashes.
+The ESP32 is controlled over UART with JSON messages~\citep{waveshare_rasprover}. At the start, the node tells the firmware which robot it runs on (chassis type) and switches on the continuous feedback, so that the ESP32 sends the values of its sensors on its own. Then the robot has to stand still for \SI{2}{\second}, while the node measures the offset of the gyroscope. After that, the node sends the velocity from \texttt{/cmd\_vel} to the ESP32 every \SI{50}{\milli\second}. If no new velocity arrives on \texttt{/cmd\_vel} for \SI{0.5}{\second}, it sends a stop command. The firmware also stops the motors by itself when no command arrives for some time~\citep{waveshare_rasprover}.
 
 The ESP32 sends back the wheel speeds, the distance driven by each side, the raw values of the IMU and the battery voltage. Their units are not documented and had to be found with tests (Section~\ref{sec:calibration_method}).
 
-From these values, the node calculates the position of the robot (odometry). The robot turns by driving the left and right wheels at different speeds (skid steering). Because the wheels drift during turns, the wheel encoders are only used for the distance, and the direction of the robot (heading) comes from the gyroscope. When the robot stands still, its angular rate must be zero. The node then sets it to zero and slowly corrects the gyroscope offset (zero-velocity update), so the calculated direction of the robot does not change while it stands still.
+From these values, the node calculates the position of the robot (odometry). The robot turns with skid steering by driving the left and right wheels at different speeds. Because the wheels drift during turns, the wheel encoders are only used for the distance, and the direction of the robot (heading) comes from the gyroscope. When the robot stands still, its angular rate must be zero. The node then sets it to zero and slowly corrects the gyroscope offset (zero-velocity update), so the calculated direction of the robot does not change while it stands still.
 
 The node publishes the odometry on \texttt{/odom} and as the transform from \texttt{odom} to \texttt{base\_footprint}. It also publishes the IMU values and the battery voltage (Table~\ref{tab:nodes}).
 \section{Calibration and test of the bridge node}
 \label{sec:calibration_method}
 \label{sec:validation_method}
 
-The documentation of the firmware does not give the units of the feedback values, so they were determined with simple reference tests on a smooth floor. For the distance counters, the robot drove about \SI{1}{\metre} forward and back at \SI{0.3}{\metre\per\second}, and the change of the counters was compared with the distance measured with a measuring tape. The accelerometer values were read with the robot standing normally and upside down, which corresponds to $+1\,g$ and $-1\,g$. For the gyroscope, the offset was averaged at standstill. To find its scale factor, the robot turned on the spot at \SI{1.5}{\radian\per\second} for \SI{3}{\second}, and the integrated values were divided by the turned angle. This angle could only be estimated visually. For the odometry, this is accurate enough, because SLAM Toolbox corrects the remaining errors with the transform from \texttt{map} to \texttt{odom} (Section~\ref{sec:theory_slam}).
+The documentation of the firmware does not give the units of the feedback values, so they were determined with simple reference tests. For the distance counters, the robot drove about \SI{1}{\metre} forward and back at \SI{0.3}{\metre\per\second}, and the change of the counters was compared with the distance measured with a measuring tape. The accelerometer values were read with the robot standing normally and upside down, which corresponds to $+1\,g$ and $-1\,g$. For the gyroscope, the offset was averaged at standstill. To find its scale factor, the robot turned on the spot at \SI{1.5}{\radian\per\second} for \SI{3}{\second}, and the integrated values were divided by the turned angle. This angle was only estimated visually. For the odometry, this is accurate enough, because SLAM Toolbox corrects the remaining errors with the transform from \texttt{map} to \texttt{odom}.
 
 Finally, the whole bridge node was tested to check whether the odometry is correct with these factors. A straight drive of about \SI{1}{\metre} checks the distance from the wheel encoders, and a turn of about \SI{90}{\degree} on the spot checks the heading from the gyroscope. For this test, it does not matter how exactly the robot is driven, because the odometry is compared with the movement that the robot actually made. The driven distance was measured with a measuring tape, and the turned angle was estimated visually.
 
@@ -103,7 +103,7 @@ Finally, the whole bridge node was tested to check whether the odometry is corre
 
 The lidar is connected to a USB port of the Raspberry Pi with its USB--UART adapter, and the driver \texttt{sllidar\_ros2} from Slamtec publishes the scans on \texttt{/scan}. The Raspberry Pi is powered by the driver board and not by its official power supply. In this case, the Raspberry Pi~5 limits the current of its USB ports, and the lidar could not start. This limit was switched off in \texttt{/boot/firmware/config.txt} with \texttt{usb\_max\_current\_enable=1}.
 
-The lidar is mounted with an adapter plate, which was designed in FreeCAD and printed from PLA on a Bambu Lab P1S 3D printer (Fig.~\ref{fig:mount}). The plate is \SI{5}{\milli\metre} thick and has one hole pattern for the lidar and one for the robot. The centre of the lidar is about \SI{1}{\centi\metre} in front of the centre of the robot, the scan plane is about \SI{19}{\centi\metre} above the floor, and the lidar is turned by \SI{180}{\degree} (Section~\ref{sec:lidar_results}).
+The lidar is mounted with an adapter plate, which was designed in FreeCAD and printed from PLA on a Bambu Lab P1S (Fig.~\ref{fig:mount}). The plate is \SI{5}{\milli\metre} thick and has one hole pattern for the lidar and one for the robot. The centre of the lidar is about \SI{1}{\centi\metre} in front of the centre of the robot, the scan plane is about \SI{19}{\centi\metre} above the floor, and the lidar is turned by \SI{180}{\degree} (Section~\ref{sec:lidar_results}).
 
 \begin{figure}[H]
   \centering
@@ -121,7 +121,7 @@ The lidar is mounted with an adapter plate, which was designed in FreeCAD and pr
   \label{fig:mount}
 \end{figure}
 
-The position of the lidar is described in the robot model. For this, the official URDF (Unified Robot Description Format) of the RaspRover was used~\citep{waveshare_ugv_ws}, a file that describes the parts of the robot and their positions. The pan-tilt camera was removed from it, because it is not mounted on this robot, and the frame \texttt{laser} was added at the measured position and turned by \SI{180}{\degree}. The top frame of the model is \texttt{base\_footprint}, the point on the floor below the centre of the robot, so the bridge node publishes the odometry to this frame. This way, all frames form one chain from \texttt{map} to \texttt{laser}.
+The position of the lidar is described in the robot model. For this, the official URDF (Unified Robot Description Format) of the RaspRover was used~\citep{waveshare_ugv_ws}, a file that describes the parts of the robot and their positions. The pan-tilt camera was removed from it, because it is from a different model, and the frame \texttt{laser} was added at the measured position and turned by \SI{180}{\degree}. The top frame of the model is \texttt{base\_footprint}, the point on the floor below the centre of the robot, so the bridge node publishes the odometry to this frame. 
 
 \section{Visualisation with Foxglove}
 \label{sec:foxglove_method}
@@ -147,7 +147,7 @@ Nav2 aborts a goal if the robot does not move a minimum distance within a certai
 \section{Camera}
 \label{sec:camera}
 
-At each waypoint, the robot should take a photo. The driver \texttt{v4l2\_camera} reads the USB camera and publishes the images on \texttt{/image\_raw}. The photos are saved by the plugin \texttt{PhotoAtWaypoint} of the Nav2 waypoint follower, which stores the latest image as JPEG when a waypoint is reached~\citep{nav2_docs}. This only works for waypoint missions, in which the robot drives to a list of goals one after the other (action \texttt{follow\_waypoints}), and not for single goals from Foxglove or \texttt{explore\_lite}. A live stream in Foxglove was also tried, but the images arrived several seconds late.
+At each waypoint, the robot should take a photo. The driver \texttt{v4l2\_camera} reads the USB camera and publishes the images on \texttt{/image\_raw}. The photos are saved by the plugin \texttt{PhotoAtWaypoint} of the Nav2 waypoint follower, which stores the latest image as JPEG when a waypoint is reached~\citep{nav2_docs}. This only works for waypoint missions, in which the robot drives to a list of goals one after the other (action \texttt{follow\_waypoints}), and not for single goals from Foxglove or \texttt{explore\_lite}. A live stream in Foxglove was also tried, but the images arrived several seconds late and the Raspberry Pi was at the limit of its computing power.
 
 \section{Overall system}
 \label{sec:model_method}
