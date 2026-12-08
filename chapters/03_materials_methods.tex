@@ -8,7 +8,12 @@ The robot is a Waveshare RaspRover with a Raspberry Pi~5~\citep{waveshare_raspro
 
 The Raspberry Pi runs ROS2, and an ESP32 on the driver board controls the motors and reads the sensors (Fig.~\ref{fig:architecture}). The Raspberry Pi is mounted on the driver board, from which it gets the \SI{5}{\volt} supply and the UART connection to the ESP32~\citep{waveshare_rasprover}. The power comes from three 18650 lithium-ion cells. In Table~\ref{tab:components} the sensors and actuators are listed.
 
-\input{figures/architecture}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/architecture.png}
+  \caption{Overview of the hardware of the robot. Details are given in Table~\ref{tab:components}.}
+  \label{fig:architecture}
+\end{figure}
 
 \begin{table}[H]
   \centering
@@ -64,7 +69,12 @@ The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image start
 
 Waveshare does not provide a ROS2 driver for the robot, so a bridge node (\texttt{rasprover\_bridge}) was written in Python (Fig.~\ref{fig:bridge}, code in Appendix~\ref{app:code}). It translates between the standard ROS2 topics and the commands of the ESP32.
 
-\input{figures/bridge}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/bridge.png}
+  \caption{The bridge node translates between the ROS2 topics and the messages of the ESP32.}
+  \label{fig:bridge}
+\end{figure}
 
 The ESP32 is controlled over UART with one JSON message per line~\citep{waveshare_rasprover} (commands in Appendix~\ref{app:commands}). At the start, the node tells the firmware which robot it runs on (chassis type) and switches on the continuous feedback, so that the ESP32 sends the values of its sensors on its own. Then the robot has to stand still for \SI{2}{\second}, while the node measures the offset of the gyroscope. After that, the node sends the velocity from \texttt{/cmd\_vel} to the ESP32 every \SI{50}{\milli\second}. If no new velocity arrives on \texttt{/cmd\_vel} for \SI{0.5}{\second}, it sends a stop command. The firmware also stops the motors by itself when no command arrives for some time~\citep{waveshare_rasprover}, so the robot stops even if the bridge node crashes.
 
@@ -148,7 +158,12 @@ At each waypoint, the robot should take a photo. The driver \texttt{v4l2\_camera
 
 The whole system is started with two launch files. \texttt{robot.launch.py} starts the nodes of the robot: the \texttt{robot\_state\_publisher}, the \texttt{joint\_state\_publisher}, the bridge node, the drivers of the lidar and the camera and, if wanted, the \texttt{foxglove\_bridge}. \texttt{bringup.launch.py} first starts \texttt{robot.launch.py}, then SLAM Toolbox after \SI{5}{\second} and Nav2 after \SI{15}{\second}. With these delays, the gyroscope offset is measured before SLAM Toolbox starts, and the transform from \texttt{map} to \texttt{odom} already exists when Nav2 starts. Fig.~\ref{fig:nodes} shows how the nodes are connected, and Table~\ref{tab:nodes} describes what they do.
 
-\input{figures/nodes}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/nodes.png}
+  \caption{Nodes and main topics on the robot. Nav2 also uses \texttt{/scan} and TF. \texttt{explore\_lite} sends its goals to Nav2 with the action \texttt{navigate\_to\_pose}. Dashed: only for tests.}
+  \label{fig:nodes}
+\end{figure}
 
 \begin{table}[H]
   \centering

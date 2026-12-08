@@ -1,0 +1,2204 @@
+Waiting for an action server to become available...
+Sending goal:
+     number_of_loops: 0
+goal_index: 0
+poses:
+- header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: map
+  pose:
+    position:
+      x: 1.961
+      y: 1.092
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.014
+      w: 1.0
+- header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: map
+  pose:
+    position:
+      x: 1.233
+      y: 1.718
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.705
+      w: 0.709
+- header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: map
+  pose:
+    position:
+      x: 0.43
+      y: 1.376
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: -1.0
+      w: 0.002
+
+Goal accepted with ID: 9d67c31b72104c7890ff9b57039458a7
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 0
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 1
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Feedback:
+    current_waypoint: 2
+
+Result:
+    missed_waypoints:
+- index: 0
+  goal:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: map
+    pose:
+      position:
+        x: 1.961
+        y: 1.092
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.014
+        w: 1.0
+  error_code: 601
+- index: 1
+  goal:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: map
+    pose:
+      position:
+        x: 1.233
+        y: 1.718
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.705
+        w: 0.709
+  error_code: 601
+error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED

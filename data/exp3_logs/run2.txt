@@ -1,0 +1,607 @@
+# Log files of all nodes of this run (system started 2026-12-01-12-47-34 UTC), merged and sorted by time
+[INFO] [1796129254.643839413] [robot_state_publisher]: Robot initialized
+[INFO] [1796129254.687829847] [sllidar_node]: SLLidar running on ROS2 package SLLidar.ROS2 SDK Version:1.0.1, SLLIDAR SDK Version:2.1.0
+[INFO] [1796129254.706732321] [sllidar_node]: SLLidar S/N: 98CDFA89C7E19EC8BCE499F0131A5670
+[INFO] [1796129254.706797062] [sllidar_node]: Firmware Ver: 1.32
+[INFO] [1796129254.706815932] [sllidar_node]: Hardware Rev: 6
+[INFO] [1796129254.708032692] [sllidar_node]: SLLidar health status : 0
+[INFO] [1796129254.708087637] [sllidar_node]: SLLidar health status : OK.
+[INFO] [1796129254.730597113] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[INFO] [1796129254.732777022] [foxglove_bridge]: Server listening on port 8765
+[INFO] [1796129254.733587060] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[INFO] [1796129254.734020078] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[INFO] [1796129254.977819077] [sllidar_node]: current scan mode: Sensitivity, sample rate: 16 Khz, max_distance: 16.0 m, scan frequency:10.0 Hz, 
+[INFO] [1796129255.005357705] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[INFO] [1796129255.019649121] [joint_state_publisher]: Got description, configuring robot
+[INFO] [1796129255.132921559] [rasprover_bridge]: Serial port /dev/ttyAMA0 opened
+[INFO] [1796129255.247295961] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[INFO] [1796129255.247531442] [foxglove_bridge]: Advertising new channel 5 for topic "/scan"
+[INFO] [1796129255.247643183] [foxglove_bridge]: Advertising new channel 6 for topic "/robot_description"
+[INFO] [1796129255.247661535] [foxglove_bridge]: Advertising new channel 7 for topic "/tf_static"
+[INFO] [1796129255.247805702] [foxglove_bridge]: Advertising new channel 8 for topic "/joint_states"
+[INFO] [1796129255.461835533] [rasprover_bridge]: Gyro calibration: keep the robot still for 2 s ...
+[INFO] [1796129255.777713704] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[INFO] [1796129255.777938093] [foxglove_bridge]: Advertising new channel 10 for topic "/imu/data_raw"
+[INFO] [1796129255.778062741] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[INFO] [1796129255.778315353] [foxglove_bridge]: Advertising new channel 12 for topic "/battery_state"
+[INFO] [1796129256.627106100] [foxglove_bridge]: received connection graph subscribe request
+[INFO] [1796129256.628802545] [foxglove_bridge]: received subscribe request for channel 4 from client 1
+[INFO] [1796129256.641575238] [foxglove_bridge]: Created ROS subscription on /tf (tf2_msgs/msg/TFMessage) for channel 4
+[INFO] [1796129256.641877923] [foxglove_bridge]: received subscribe request for channel 7 from client 1
+[INFO] [1796129256.645974240] [foxglove_bridge]: Created ROS subscription on /tf_static (tf2_msgs/msg/TFMessage) for channel 7
+[INFO] [1796129256.646104315] [foxglove_bridge]: received subscribe request for channel 11 from client 1
+[INFO] [1796129256.651378799] [foxglove_bridge]: Created ROS subscription on /cmd_vel (geometry_msgs/msg/Twist) for channel 11
+[INFO] [1796129256.651523559] [foxglove_bridge]: received subscribe request for channel 10 from client 1
+[INFO] [1796129256.658769489] [foxglove_bridge]: Created ROS subscription on /imu/data_raw (sensor_msgs/msg/Imu) for channel 10
+[INFO] [1796129256.780264950] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129257.281536303] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129257.493567336] [rasprover_bridge]: Gyro offset determined (49 samples): gx=-53.4 gy=11.1 gz=6.6
+[INFO] [1796129259.718435129] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129259.823060043] [slam_toolbox]: Node using stack size 40000000
+[INFO] [1796129260.179009010] [slam_toolbox]: Configuring
+[INFO] [1796129260.190108220] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [1796129260.190444350] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [1796129260.219824534] [foxglove_bridge]: Advertising new channel 13 for topic "/slam_toolbox/transition_event"
+[INFO] [1796129260.219957108] [foxglove_bridge]: Advertising new channel 14 for topic "/slam_toolbox/scan_visualization"
+[INFO] [1796129260.222019387] [foxglove_bridge]: Advertising new channel 15 for topic "/map"
+[INFO] [1796129260.235562728] [foxglove_bridge]: received subscribe request for channel 15 from client 1
+[INFO] [1796129260.240193213] [slam_toolbox]: Activating
+[INFO] [1796129260.242496306] [foxglove_bridge]: Created ROS subscription on /map (nav_msgs/msg/OccupancyGrid) for channel 15
+[INFO] [1796129260.313738422] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129260.814550437] [foxglove_bridge]: Advertising new channel 16 for topic "/slam_toolbox/graph_visualization"
+[INFO] [1796129260.814794307] [foxglove_bridge]: Advertising new channel 17 for topic "/pose"
+[INFO] [1796129260.814969307] [foxglove_bridge]: Advertising new channel 18 for topic "/map_metadata"
+[INFO] [1796129260.815296437] [foxglove_bridge]: Advertising new channel 19 for topic "/slam_toolbox/feedback"
+[INFO] [1796129260.815772345] [foxglove_bridge]: Advertising new channel 20 for topic "/slam_toolbox/update"
+[INFO] [1796129260.830503446] [foxglove_bridge]: received subscribe request for channel 16 from client 1
+[INFO] [1796129260.831521132] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129260.834367078] [foxglove_bridge]: Created ROS subscription on /slam_toolbox/graph_visualization (visualization_msgs/msg/MarkerArray) for channel 16
+[INFO] [1796129261.333396498] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129269.879077265] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129269.973235781] [waypoint_follower]: 
+	waypoint_follower lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129269.974689615] [waypoint_follower]: Creating
+[INFO] [1796129270.379760636] [foxglove_bridge]: Advertising new channel 21 for topic "/waypoint_follower/transition_event"
+[INFO] [1796129270.441180374] [behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129270.609086559] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129270.613218099] [planner_server]: Creating
+[INFO] [1796129270.668373370] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129270.669794945] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1796129270.784312545] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129270.821485566] [docking_server]: 
+	docking_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129270.821706770] [docking_server]: Creating docking_server
+[INFO] [1796129270.848288284] [controller_server]: Creating controller server
+[INFO] [1796129270.895268718] [velocity_smoother]: 
+	velocity_smoother lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129270.922617418] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129270.937727834] [lifecycle_manager_navigation]: Creating
+[INFO] [1796129270.961632403] [bt_navigator]: Creating
+[INFO] [1796129271.039475390] [smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129271.040098057] [lifecycle_manager_navigation]: Creating and initializing lifecycle service clients
+[INFO] [1796129271.048036210] [route_server]: 
+	route_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129271.059064457] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129271.075104021] [smoother_server]: Creating smoother server
+[INFO] [1796129271.183191155] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796129271.188294009] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1796129271.262370198] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129271.766989866] [lifecycle_manager_navigation]: Starting managed nodes bringup...
+[INFO] [1796129271.767066106] [lifecycle_manager_navigation]: Configuring controller_server
+[INFO] [1796129271.767171106] [foxglove_bridge]: Advertising new channel 22 for topic "/velocity_smoother/transition_event"
+[INFO] [1796129271.767250329] [foxglove_bridge]: Advertising new channel 23 for topic "/smoother_server/transition_event"
+[INFO] [1796129271.767303384] [foxglove_bridge]: Advertising new channel 24 for topic "/route_server/transition_event"
+[INFO] [1796129271.767351255] [foxglove_bridge]: Advertising new channel 25 for topic "/planner_server/transition_event"
+[INFO] [1796129271.767407218] [foxglove_bridge]: Advertising new channel 26 for topic "/local_costmap/local_costmap/transition_event"
+[INFO] [1796129271.767465495] [foxglove_bridge]: Advertising new channel 27 for topic "/global_costmap/global_costmap/transition_event"
+[INFO] [1796129271.767554125] [foxglove_bridge]: Advertising new channel 28 for topic "/docking_server/transition_event"
+[INFO] [1796129271.768087144] [foxglove_bridge]: Advertising new channel 29 for topic "/diagnostics"
+[INFO] [1796129271.768185422] [foxglove_bridge]: Advertising new channel 30 for topic "/controller_server/transition_event"
+[INFO] [1796129271.769258533] [controller_server]: Configuring controller interface
+[INFO] [1796129271.769357311] [controller_server]: getting progress checker plugins..
+[INFO] [1796129271.769769923] [foxglove_bridge]: Advertising new channel 31 for topic "/collision_monitor/transition_event"
+[INFO] [1796129271.770155404] [foxglove_bridge]: Advertising new channel 32 for topic "/bt_navigator/transition_event"
+[INFO] [1796129271.770911516] [foxglove_bridge]: Advertising new channel 33 for topic "/behavior_server/transition_event"
+[INFO] [1796129271.771011331] [controller_server]: getting goal checker plugins..
+[INFO] [1796129271.773954721] [controller_server]: Controller frequency set to 10.0000Hz
+[INFO] [1796129271.775499296] [local_costmap.local_costmap]: Configuring
+[INFO] [1796129271.818799357] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1796129271.834865403] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1796129271.893480046] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1796129271.893583380] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1796129271.898656697] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796129271.985093541] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1796129271.988755469] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1796129271.992756157] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1796129271.997267604] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1796129272.007056961] [controller_server]: Created controller : FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[INFO] [1796129272.028685232] [controller_server]: Created internal controller for rotation shimming: FollowPath of type nav2_mppi_controller::MPPIController
+[INFO] [1796129272.043894518] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796129272.057327488] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796129272.057445470] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[INFO] [1796129272.062951510] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[INFO] [1796129272.063030492] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796129272.067503716] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796129272.067591013] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796129272.070368625] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796129272.070719237] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796129272.074736942] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796129272.074793072] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796129272.080404001] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796129272.081111576] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[INFO] [1796129272.081156372] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796129272.091004396] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796129272.091362748] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796129272.096605325] [controller_server]: Optimizer reset
+[INFO] [1796129272.133932679] [MPPIController]: Configured MPPI Controller: FollowPath
+[INFO] [1796129272.134109716] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1796129272.188676931] [lifecycle_manager_navigation]: Configuring smoother_server
+[INFO] [1796129272.189855265] [smoother_server]: Configuring smoother server
+[INFO] [1796129272.247017037] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[INFO] [1796129272.249640612] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[INFO] [1796129272.280306296] [lifecycle_manager_navigation]: Configuring planner_server
+[INFO] [1796129272.283096501] [planner_server]: Configuring
+[INFO] [1796129272.283193909] [global_costmap.global_costmap]: Configuring
+[INFO] [1796129272.326048877] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1796129272.338350476] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1796129272.346218665] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1796129272.346472443] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1796129272.351468002] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1796129272.371537439] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1796129272.371847328] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1796129272.375940126] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796129272.496540155] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1796129272.496624174] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1796129272.499554027] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1796129272.569888251] [lifecycle_manager_navigation]: Configuring route_server
+[INFO] [1796129272.571088659] [route_server]: Configuring
+[INFO] [1796129272.716227517] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[INFO] [1796129272.716302072] [route_server]: Configuring geojson graph file loader
+[INFO] [1796129272.716404813] [route_server]: No graph file provided to load yet.
+[INFO] [1796129272.721630408] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[INFO] [1796129272.721718649] [route_server]: Configuring distance scorer.
+[INFO] [1796129272.722224594] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[INFO] [1796129272.722271038] [route_server]: Configuring costmap scorer.
+[INFO] [1796129272.740756919] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[INFO] [1796129272.740833549] [route_server]: Configuring Adjust speed limit operation.
+[INFO] [1796129272.749081849] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[INFO] [1796129272.750083720] [route_server]: Configuring Rerouting service operation.
+[INFO] [1796129272.761471190] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[INFO] [1796129272.763843932] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[INFO] [1796129272.796571338] [lifecycle_manager_navigation]: Configuring behavior_server
+[INFO] [1796129272.797758376] [behavior_server]: Configuring
+[INFO] [1796129272.826117243] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[INFO] [1796129272.835096137] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[INFO] [1796129272.847018348] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[INFO] [1796129272.852146591] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[INFO] [1796129272.861836874] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[INFO] [1796129272.897188097] [behavior_server]: Configuring spin
+[INFO] [1796129272.934352192] [behavior_server]: Configuring backup
+[INFO] [1796129272.982804848] [behavior_server]: Configuring drive_on_heading
+[INFO] [1796129273.019094331] [behavior_server]: Configuring assisted_teleop
+[INFO] [1796129273.059215279] [behavior_server]: Configuring wait
+[INFO] [1796129273.063966059] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 58 X 51 at 0.050000 m/pix
+[INFO] [1796129273.092108093] [lifecycle_manager_navigation]: Configuring velocity_smoother
+[INFO] [1796129273.095000187] [velocity_smoother]: Configuring velocity smoother
+[INFO] [1796129273.116377106] [lifecycle_manager_navigation]: Configuring collision_monitor
+[INFO] [1796129273.119128700] [collision_monitor]: Configuring
+[INFO] [1796129273.145199733] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1796129273.158345296] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[INFO] [1796129273.158547962] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[INFO] [1796129273.165709707] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[INFO] [1796129273.225481332] [lifecycle_manager_navigation]: Configuring bt_navigator
+[INFO] [1796129273.228309241] [bt_navigator]: Configuring
+[INFO] [1796129273.263982409] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[WARN] [1796129273.408326488] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+[INFO] [1796129273.632658443] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[INFO] [1796129273.785897360] [lifecycle_manager_navigation]: Configuring waypoint_follower
+[INFO] [1796129273.789284195] [waypoint_follower]: Configuring
+[INFO] [1796129274.263507435] [waypoint_follower]: Created waypoint_task_executor : photo_at_waypoint of type nav2_waypoint_follower::PhotoAtWaypoint
+[INFO] [1796129274.266613974] [nav2_waypoint_follower]: Initializing photo at waypoint plugin, subscribing to camera topic named; /image_raw
+[INFO] [1796129274.278535999] [lifecycle_manager_navigation]: Configuring docking_server
+[INFO] [1796129274.280090518] [docking_server]: Configuring docking_server
+[INFO] [1796129274.280205407] [docking_server]: Controller frequency set to 50.0000Hz
+[INFO] [1796129274.426725375] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[WARN] [1796129274.457223744] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [1796129274.457297485] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[INFO] [1796129274.467599064] [lifecycle_manager_navigation]: Activating controller_server
+[INFO] [1796129274.468519268] [controller_server]: Activating
+[INFO] [1796129274.468581509] [local_costmap.local_costmap]: Activating
+[INFO] [1796129274.468719232] [local_costmap.local_costmap]: Checking transform
+[INFO] [1796129274.469327306] [local_costmap.local_costmap]: start
+[INFO] [1796129274.662617892] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129274.678678845] [controller_server]: Activating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[WARN] [1796129274.678778494] [controller_server]: Parameter controller_server.verbose not found
+[INFO] [1796129274.679041623] [controller_server]: Optimizer reset
+[INFO] [1796129274.679428290] [MPPIController]: Activated MPPI Controller: FollowPath
+[INFO] [1796129274.679970142] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1796129274.791363295] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1796129274.791460907] [lifecycle_manager_navigation]: Activating smoother_server
+[INFO] [1796129274.792508407] [smoother_server]: Activating
+[INFO] [1796129274.792572315] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[INFO] [1796129274.909020304] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1796129274.909092211] [lifecycle_manager_navigation]: Activating planner_server
+[INFO] [1796129274.909909767] [planner_server]: Activating
+[INFO] [1796129274.910008119] [global_costmap.global_costmap]: Activating
+[INFO] [1796129274.910030249] [global_costmap.global_costmap]: Checking transform
+[INFO] [1796129274.910325582] [global_costmap.global_costmap]: start
+[INFO] [1796129275.165367887] [foxglove_bridge]: Advertising new channel 34 for topic "/transformed_global_plan"
+[INFO] [1796129275.165492331] [foxglove_bridge]: Advertising new channel 35 for topic "/trajectories"
+[INFO] [1796129275.166029406] [foxglove_bridge]: Advertising new channel 36 for topic "/staging_pose"
+[INFO] [1796129275.166136498] [foxglove_bridge]: Advertising new channel 37 for topic "/route_graph"
+[INFO] [1796129275.166286054] [foxglove_bridge]: Advertising new channel 38 for topic "/plan_smoothed"
+[INFO] [1796129275.166350017] [foxglove_bridge]: Advertising new channel 39 for topic "/plan"
+[INFO] [1796129275.166672239] [foxglove_bridge]: Advertising new channel 40 for topic "/speed_limit"
+[INFO] [1796129275.166751165] [foxglove_bridge]: Advertising new channel 41 for topic "/optimal_trajectory"
+[INFO] [1796129275.167186184] [foxglove_bridge]: Advertising new channel 42 for topic "/local_costmap/voxel_layer_updates"
+[INFO] [1796129275.167902110] [foxglove_bridge]: Advertising new channel 43 for topic "/local_costmap/voxel_layer_raw"
+[INFO] [1796129275.168131777] [foxglove_bridge]: Advertising new channel 44 for topic "/local_costmap/voxel_layer"
+[INFO] [1796129275.168633666] [foxglove_bridge]: Advertising new channel 45 for topic "/preempt_teleop"
+[INFO] [1796129275.169343908] [foxglove_bridge]: Advertising new channel 46 for topic "/local_costmap/voxel_grid"
+[INFO] [1796129275.169901538] [foxglove_bridge]: Advertising new channel 47 for topic "/local_costmap/published_footprint"
+[INFO] [1796129275.170272297] [foxglove_bridge]: Advertising new channel 48 for topic "/local_costmap/footprint"
+[INFO] [1796129275.170395501] [foxglove_bridge]: Advertising new channel 49 for topic "/local_costmap/costmap_updates"
+[INFO] [1796129275.170796038] [foxglove_bridge]: Advertising new channel 50 for topic "/local_costmap/costmap_raw_updates"
+[INFO] [1796129275.171054168] [foxglove_bridge]: Advertising new channel 51 for topic "/local_costmap/voxel_layer_raw_updates"
+[INFO] [1796129275.171150723] [foxglove_bridge]: Advertising new channel 52 for topic "/local_costmap/costmap_raw"
+[INFO] [1796129275.171357668] [foxglove_bridge]: Advertising new channel 53 for topic "/local_costmap/costmap"
+[INFO] [1796129275.172038650] [foxglove_bridge]: Advertising new channel 54 for topic "/local_costmap/clearing_endpoints"
+[INFO] [1796129275.172236891] [foxglove_bridge]: Advertising new channel 55 for topic "/goal_pose"
+[INFO] [1796129275.172414391] [foxglove_bridge]: Advertising new channel 56 for topic "/global_costmap/static_layer_updates"
+[INFO] [1796129275.172597687] [foxglove_bridge]: Advertising new channel 57 for topic "/global_costmap/static_layer_raw_updates"
+[INFO] [1796129275.172741965] [foxglove_bridge]: Advertising new channel 58 for topic "/global_costmap/static_layer"
+[INFO] [1796129275.172912706] [foxglove_bridge]: Advertising new channel 59 for topic "/global_costmap/published_footprint"
+[INFO] [1796129275.173028354] [foxglove_bridge]: Advertising new channel 60 for topic "/global_costmap/obstacle_layer_updates"
+[INFO] [1796129275.173175558] [foxglove_bridge]: Advertising new channel 61 for topic "/global_costmap/obstacle_layer_raw_updates"
+[INFO] [1796129275.173304613] [foxglove_bridge]: Advertising new channel 62 for topic "/global_costmap/costmap_updates"
+[INFO] [1796129275.173447799] [foxglove_bridge]: Advertising new channel 63 for topic "/global_costmap/costmap_raw_updates"
+[INFO] [1796129275.173555410] [foxglove_bridge]: Advertising new channel 64 for topic "/global_costmap/costmap_raw"
+[INFO] [1796129275.173703947] [foxglove_bridge]: Advertising new channel 65 for topic "/global_costmap/costmap"
+[INFO] [1796129275.173794151] [foxglove_bridge]: Advertising new channel 66 for topic "/filtered_dock_pose"
+[INFO] [1796129275.174072892] [foxglove_bridge]: Advertising new channel 67 for topic "/docking_trajectory"
+[INFO] [1796129275.174215577] [foxglove_bridge]: Advertising new channel 68 for topic "/global_costmap/footprint"
+[INFO] [1796129275.174267058] [foxglove_bridge]: Advertising new channel 69 for topic "/detected_dock_pose"
+[INFO] [1796129275.174724373] [foxglove_bridge]: Advertising new channel 70 for topic "/collision_monitor_state"
+[INFO] [1796129275.174798466] [foxglove_bridge]: Advertising new channel 71 for topic "/global_costmap/obstacle_layer"
+[INFO] [1796129275.174948688] [foxglove_bridge]: Advertising new channel 72 for topic "/collision_monitor/collision_points_marker"
+[INFO] [1796129275.175412318] [foxglove_bridge]: Advertising new channel 73 for topic "/image_raw"
+[INFO] [1796129275.175579966] [foxglove_bridge]: Advertising new channel 74 for topic "/global_costmap/obstacle_layer_raw"
+[INFO] [1796129275.175674892] [foxglove_bridge]: Advertising new channel 75 for topic "/cmd_vel_teleop"
+[INFO] [1796129275.175853652] [foxglove_bridge]: Advertising new channel 76 for topic "/global_costmap/static_layer_raw"
+[INFO] [1796129275.175923893] [foxglove_bridge]: Advertising new channel 77 for topic "/cmd_vel_smoothed"
+[INFO] [1796129275.175977782] [foxglove_bridge]: Advertising new channel 78 for topic "/cmd_vel_nav"
+[INFO] [1796129275.176191467] [foxglove_bridge]: Advertising new channel 79 for topic "/bond"
+[INFO] [1796129275.176262948] [foxglove_bridge]: Advertising new channel 80 for topic "/dock_pose"
+[INFO] [1796129275.449946763] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129275.916095329] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1796129275.922395129] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1796129275.975565380] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129276.031328540] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1796129276.031512632] [lifecycle_manager_navigation]: Activating route_server
+[INFO] [1796129276.032860337] [route_server]: Activating
+[INFO] [1796129276.033099281] [route_server]: Creating bond (route_server) to lifecycle manager.
+[INFO] [1796129276.148357973] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[INFO] [1796129276.148429195] [lifecycle_manager_navigation]: Activating behavior_server
+[INFO] [1796129276.149782659] [behavior_server]: Activating
+[INFO] [1796129276.149821140] [behavior_server]: Activating spin
+[INFO] [1796129276.149837511] [behavior_server]: Activating backup
+[INFO] [1796129276.149848529] [behavior_server]: Activating drive_on_heading
+[INFO] [1796129276.149859733] [behavior_server]: Activating assisted_teleop
+[INFO] [1796129276.150254437] [behavior_server]: Activating wait
+[INFO] [1796129276.150474937] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[INFO] [1796129276.265439943] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1796129276.265506369] [lifecycle_manager_navigation]: Activating velocity_smoother
+[INFO] [1796129276.266369999] [velocity_smoother]: Activating
+[INFO] [1796129276.266467166] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[INFO] [1796129276.376025891] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1796129276.376092576] [lifecycle_manager_navigation]: Activating collision_monitor
+[INFO] [1796129276.376786206] [collision_monitor]: Activating
+[INFO] [1796129276.376855114] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1796129276.488192489] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[INFO] [1796129276.488251470] [lifecycle_manager_navigation]: Activating bt_navigator
+[INFO] [1796129276.489096767] [bt_navigator]: Activating
+[INFO] [1796129276.505759128] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129276.845801718] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1796129276.967489357] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1796129276.967573653] [lifecycle_manager_navigation]: Activating waypoint_follower
+[INFO] [1796129276.968984858] [waypoint_follower]: Activating
+[INFO] [1796129276.969047006] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[INFO] [1796129277.011762955] [foxglove_bridge]: Advertising new channel 81 for topic "/planner_selector"
+[INFO] [1796129277.011913881] [foxglove_bridge]: Advertising new channel 82 for topic "/controller_selector"
+[INFO] [1796129277.013422511] [foxglove_bridge]: Advertising new channel 83 for topic "/behavior_tree_log"
+[INFO] [1796129277.033821281] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129277.082745326] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1796129277.082845104] [lifecycle_manager_navigation]: Activating docking_server
+[INFO] [1796129277.083524364] [docking_server]: Activating docking_server
+[INFO] [1796129277.123788941] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[INFO] [1796129277.242947226] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[INFO] [1796129277.242999060] [lifecycle_manager_navigation]: Managed nodes are active
+[INFO] [1796129277.243013264] [lifecycle_manager_navigation]: Creating bond timer...
+[INFO] [1796129277.558999451] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129282.054006433] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129282.572312462] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129282.909746285] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (1.05, 0.84)
+[INFO] [1796129282.928968925] [controller_server]: Received a goal, begin computing control effort.
+[WARN] [1796129282.929034351] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[WARN] [1796129282.929054184] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[INFO] [1796129283.092300750] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129284.030028309] [controller_server]: Passing new path to controller.
+[INFO] [1796129285.030019157] [controller_server]: Passing new path to controller.
+[INFO] [1796129286.030167853] [controller_server]: Passing new path to controller.
+[INFO] [1796129287.030022695] [controller_server]: Passing new path to controller.
+[WARN] [1796129287.512396124] [rclcpp]: Failed to get parameters: parameter 'dock_database' is not initialized
+[INFO] [1796129287.646389025] [foxglove_bridge]: publishing connection graph
+[WARN] [1796129287.863106560] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+[INFO] [1796129288.030026496] [controller_server]: Passing new path to controller.
+[INFO] [1796129288.186104945] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129289.130024253] [controller_server]: Passing new path to controller.
+[INFO] [1796129290.130026567] [controller_server]: Passing new path to controller.
+[INFO] [1796129291.130027601] [controller_server]: Passing new path to controller.
+[INFO] [1796129292.130026558] [controller_server]: Passing new path to controller.
+[ERROR] [1796129292.594329657] [foxglove_bridge]: Failed to retrieve parameters from node '/bt_navigator_navigate_to_pose_rclcpp_node': Failed to retrieve parameter names for node '/bt_navigator_navigate_to_pose_rclcpp_node'
+[WARN] [1796129292.594493083] [foxglove_bridge]: Adding node /bt_navigator_navigate_to_pose_rclcpp_node to the ignore list to prevent repeated timeouts or failures in future parameter requests.
+[ERROR] [1796129292.697313467] [foxglove_bridge]: Failed to retrieve parameters from node '/bt_navigator_navigate_through_poses_rclcpp_node': Failed to retrieve parameter names for node '/bt_navigator_navigate_through_poses_rclcpp_node'
+[WARN] [1796129292.697420874] [foxglove_bridge]: Adding node /bt_navigator_navigate_through_poses_rclcpp_node to the ignore list to prevent repeated timeouts or failures in future parameter requests.
+[INFO] [1796129292.749035103] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129293.230027876] [controller_server]: Passing new path to controller.
+[INFO] [1796129293.280583105] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129294.230023883] [controller_server]: Passing new path to controller.
+[INFO] [1796129295.230024294] [controller_server]: Passing new path to controller.
+[INFO] [1796129296.330303251] [controller_server]: Passing new path to controller.
+[INFO] [1796129297.330041342] [controller_server]: Passing new path to controller.
+[INFO] [1796129298.330026726] [controller_server]: Passing new path to controller.
+[INFO] [1796129299.330021737] [controller_server]: Passing new path to controller.
+[INFO] [1796129300.330027301] [controller_server]: Passing new path to controller.
+[INFO] [1796129301.430031223] [controller_server]: Passing new path to controller.
+[INFO] [1796129302.430028837] [controller_server]: Passing new path to controller.
+[WARN] [1796129302.529033531] [rclcpp]: Failed to get parameters: parameter 'dock_database' is not initialized
+[WARN] [1796129302.696865442] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+[ERROR] [1796129303.030156134] [controller_server]: Failed to make progress
+[INFO] [1796129303.030730819] [controller_server]: Optimizer reset
+[WARN] [1796129303.030818579] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1796129303.041501843] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[INFO] [1796129303.043929770] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1796129303.444267455] [controller_server]: Passing new path to controller.
+[INFO] [1796129304.444313285] [controller_server]: Passing new path to controller.
+[INFO] [1796129305.544104769] [controller_server]: Passing new path to controller.
+[INFO] [1796129306.544104224] [controller_server]: Passing new path to controller.
+[INFO] [1796129307.544118620] [controller_server]: Passing new path to controller.
+[INFO] [1796129308.544111994] [controller_server]: Passing new path to controller.
+[INFO] [1796129309.644111615] [controller_server]: Passing new path to controller.
+[INFO] [1796129310.644139947] [controller_server]: Passing new path to controller.
+[INFO] [1796129311.644102221] [controller_server]: Passing new path to controller.
+[INFO] [1796129312.644098770] [controller_server]: Passing new path to controller.
+[INFO] [1796129313.744128822] [controller_server]: Passing new path to controller.
+[INFO] [1796129314.744094736] [controller_server]: Passing new path to controller.
+[INFO] [1796129315.744128017] [controller_server]: Passing new path to controller.
+[INFO] [1796129316.744103926] [controller_server]: Passing new path to controller.
+[WARN] [1796129317.527393184] [rclcpp]: Failed to get parameters: parameter 'dock_database' is not initialized
+[WARN] [1796129317.700585665] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+[INFO] [1796129317.844103929] [controller_server]: Passing new path to controller.
+[INFO] [1796129318.844094165] [controller_server]: Passing new path to controller.
+[INFO] [1796129319.844119399] [controller_server]: Passing new path to controller.
+[INFO] [1796129320.844251685] [controller_server]: Passing new path to controller.
+[INFO] [1796129321.844094710] [controller_server]: Passing new path to controller.
+[INFO] [1796129322.944103606] [controller_server]: Passing new path to controller.
+[ERROR] [1796129323.144220595] [controller_server]: Failed to make progress
+[INFO] [1796129323.144601558] [controller_server]: Optimizer reset
+[WARN] [1796129323.144652651] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1796129323.161743417] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[INFO] [1796129323.162617325] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129323.914440613] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.3327 Hz
+[INFO] [1796129323.932043805] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1796129325.032202232] [controller_server]: Passing new path to controller.
+[INFO] [1796129326.032274264] [controller_server]: Passing new path to controller.
+[INFO] [1796129327.032232534] [controller_server]: Passing new path to controller.
+[INFO] [1796129328.132220675] [controller_server]: Passing new path to controller.
+[INFO] [1796129329.132201532] [controller_server]: Passing new path to controller.
+[INFO] [1796129330.132204942] [controller_server]: Passing new path to controller.
+[INFO] [1796129331.132201350] [controller_server]: Passing new path to controller.
+[INFO] [1796129332.232209386] [controller_server]: Passing new path to controller.
+[WARN] [1796129332.509101807] [rclcpp]: Failed to get parameters: parameter 'dock_database' is not initialized
+[WARN] [1796129332.698595028] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+[INFO] [1796129333.232216603] [controller_server]: Passing new path to controller.
+[INFO] [1796129334.232201187] [controller_server]: Passing new path to controller.
+[INFO] [1796129335.232203177] [controller_server]: Passing new path to controller.
+[INFO] [1796129336.332380387] [controller_server]: Passing new path to controller.
+[INFO] [1796129337.332211852] [controller_server]: Passing new path to controller.
+[INFO] [1796129338.332228260] [controller_server]: Passing new path to controller.
+[INFO] [1796129339.332383109] [controller_server]: Passing new path to controller.
+[INFO] [1796129340.332206808] [controller_server]: Passing new path to controller.
+[INFO] [1796129340.947807180] [controller_server]: Optimizer reset
+[INFO] [1796129340.951484256] [controller_server]: Optimizer reset
+[WARN] [1796129340.951832052] [controller_server]: Optimizer fail to compute path
+[INFO] [1796129341.432207263] [controller_server]: Passing new path to controller.
+[INFO] [1796129342.432203252] [controller_server]: Passing new path to controller.
+[INFO] [1796129343.432208073] [controller_server]: Passing new path to controller.
+[INFO] [1796129344.432220947] [controller_server]: Passing new path to controller.
+[INFO] [1796129345.532207019] [controller_server]: Passing new path to controller.
+[INFO] [1796129346.532316536] [controller_server]: Passing new path to controller.
+[WARN] [1796129347.515756637] [rclcpp]: Failed to get parameters: parameter 'dock_database' is not initialized
+[INFO] [1796129347.532204087] [controller_server]: Passing new path to controller.
+[WARN] [1796129347.695937440] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+[INFO] [1796129348.532200580] [controller_server]: Passing new path to controller.
+[INFO] [1796129349.460245786] [collision_monitor]: Robot to approach for 1.200000 seconds away from collision
+[INFO] [1796129349.632233327] [controller_server]: Passing new path to controller.
+[INFO] [1796129349.822129428] [collision_monitor]: Robot to continue normal operation
+[INFO] [1796129350.632293425] [controller_server]: Passing new path to controller.
+[INFO] [1796129351.632206892] [controller_server]: Passing new path to controller.
+[INFO] [1796129352.632200578] [controller_server]: Passing new path to controller.
+[INFO] [1796129353.732225647] [controller_server]: Passing new path to controller.
+[INFO] [1796129354.732203291] [controller_server]: Passing new path to controller.
+[INFO] [1796129355.732220563] [controller_server]: Passing new path to controller.
+[INFO] [1796129356.832220901] [controller_server]: Passing new path to controller.
+[ERROR] [1796129357.732300579] [controller_server]: Failed to make progress
+[INFO] [1796129357.732654302] [controller_server]: Optimizer reset
+[WARN] [1796129357.732694376] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1796129357.753188512] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[INFO] [1796129357.755489828] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1796129357.875884051] [controller_server]: Passing new path to controller.
+[WARN] [1796129357.909414007] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 6.5004 Hz.
+[INFO] [1796129358.809753294] [controller_server]: Passing new path to controller.
+[INFO] [1796129359.909731994] [controller_server]: Passing new path to controller.
+[INFO] [1796129360.909895586] [controller_server]: Passing new path to controller.
+[INFO] [1796129361.909625268] [controller_server]: Passing new path to controller.
+[INFO] [1796129362.909641985] [controller_server]: Passing new path to controller.
+[INFO] [1796129363.909872792] [controller_server]: Passing new path to controller.
+[INFO] [1796129365.009794645] [controller_server]: Passing new path to controller.
+[INFO] [1796129366.009617484] [controller_server]: Passing new path to controller.
+[INFO] [1796129367.009713042] [controller_server]: Passing new path to controller.
+[INFO] [1796129368.009795006] [controller_server]: Passing new path to controller.
+[INFO] [1796129369.009667078] [controller_server]: Passing new path to controller.
+[INFO] [1796129370.109776010] [controller_server]: Passing new path to controller.
+[INFO] [1796129371.109727837] [controller_server]: Passing new path to controller.
+[INFO] [1796129372.109672957] [controller_server]: Passing new path to controller.
+[INFO] [1796129373.109791390] [controller_server]: Passing new path to controller.
+[INFO] [1796129374.109918858] [controller_server]: Passing new path to controller.
+[INFO] [1796129375.210316684] [controller_server]: Passing new path to controller.
+[INFO] [1796129376.209765739] [controller_server]: Passing new path to controller.
+[INFO] [1796129377.209844847] [controller_server]: Passing new path to controller.
+[ERROR] [1796129377.909991890] [controller_server]: Failed to make progress
+[INFO] [1796129377.910354520] [controller_server]: Optimizer reset
+[WARN] [1796129377.910400835] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1796129377.922007819] [behavior_server]: Running spin
+[INFO] [1796129377.922668412] [behavior_server]: Turning 1.57 for spin behavior.
+[INFO] [1796129380.822981691] [behavior_server]: spin completed successfully
+[INFO] [1796129380.851635069] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1796129381.951813934] [controller_server]: Passing new path to controller.
+[INFO] [1796129382.951806806] [controller_server]: Passing new path to controller.
+[INFO] [1796129383.951803362] [controller_server]: Passing new path to controller.
+[INFO] [1796129385.052385422] [controller_server]: Passing new path to controller.
+[INFO] [1796129386.051817417] [controller_server]: Passing new path to controller.
+[INFO] [1796129387.051801095] [controller_server]: Passing new path to controller.
+[INFO] [1796129388.151808110] [controller_server]: Passing new path to controller.
+[INFO] [1796129389.151798875] [controller_server]: Passing new path to controller.
+[INFO] [1796129390.151801064] [controller_server]: Passing new path to controller.
+[INFO] [1796129391.151867788] [controller_server]: Passing new path to controller.
+[INFO] [1796129392.151796973] [controller_server]: Passing new path to controller.
+[INFO] [1796129393.251801864] [controller_server]: Passing new path to controller.
+[INFO] [1796129394.252227895] [controller_server]: Passing new path to controller.
+[INFO] [1796129395.251800980] [controller_server]: Passing new path to controller.
+[INFO] [1796129396.251810877] [controller_server]: Passing new path to controller.
+[INFO] [1796129397.251804402] [controller_server]: Passing new path to controller.
+[INFO] [1796129398.351812188] [controller_server]: Passing new path to controller.
+[INFO] [1796129399.351807634] [controller_server]: Passing new path to controller.
+[INFO] [1796129400.351805133] [controller_server]: Passing new path to controller.
+[ERROR] [1796129400.851885743] [controller_server]: Failed to make progress
+[INFO] [1796129400.852246743] [controller_server]: Optimizer reset
+[WARN] [1796129400.852302113] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1796129400.871444710] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[INFO] [1796129400.873433062] [controller_server]: Received a goal, begin computing control effort.
+[WARN] [1796129401.118569894] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 4.0809 Hz.
+[INFO] [1796129401.418709366] [controller_server]: Passing new path to controller.
+[INFO] [1796129402.418712639] [controller_server]: Passing new path to controller.
+[INFO] [1796129403.418711705] [controller_server]: Passing new path to controller.
+[WARN] [1796129403.508143965] [rclcpp]: Failed to get parameters: parameter 'dock_database' is not initialized
+[WARN] [1796129403.611297376] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+[INFO] [1796129404.418706380] [controller_server]: Passing new path to controller.
+[INFO] [1796129405.518712426] [controller_server]: Passing new path to controller.
+[INFO] [1796129406.518813152] [controller_server]: Passing new path to controller.
+[INFO] [1796129407.518709098] [controller_server]: Passing new path to controller.
+[INFO] [1796129408.518711634] [controller_server]: Passing new path to controller.
+[INFO] [1796129409.618716114] [controller_server]: Passing new path to controller.
+[INFO] [1796129410.618708961] [controller_server]: Passing new path to controller.
+[INFO] [1796129411.618710046] [controller_server]: Passing new path to controller.
+[INFO] [1796129412.618711795] [controller_server]: Passing new path to controller.
+[INFO] [1796129413.618709006] [controller_server]: Passing new path to controller.
+[WARN] [1796129414.621799770] [planner_server]: GridBased plugin failed to plan from (-0.13, 0.13) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129414.621867251] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129414.623775955] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129414.915826881] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 3.4403 Hz
+[INFO] [1796129415.018711697] [controller_server]: Passing new path to controller.
+[INFO] [1796129416.018723327] [controller_server]: Passing new path to controller.
+[INFO] [1796129417.018709030] [controller_server]: Passing new path to controller.
+[INFO] [1796129418.018714638] [controller_server]: Passing new path to controller.
+[WARN] [1796129419.002511908] [planner_server]: GridBased plugin failed to plan from (-0.14, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129419.002569167] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129419.011504021] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129419.912906588] [planner_server]: GridBased plugin failed to plan from (-0.14, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129419.912997885] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1796129419.952706262] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[INFO] [1796129419.953851318] [behavior_server]: Running wait
+[INFO] [1796129420.018708274] [controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1796129420.018775922] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1796129420.019145663] [controller_server]: Optimizer reset
+[INFO] [1796129424.954114341] [behavior_server]: wait completed successfully
+[WARN] [1796129424.967714881] [planner_server]: GridBased plugin failed to plan from (-0.14, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129424.967795751] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129424.969112418] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129425.920622760] [planner_server]: GridBased plugin failed to plan from (-0.14, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129425.920687871] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129425.936309633] [behavior_server]: Running backup
+[WARN] [1796129425.936658633] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[WARN] [1796129425.936734948] [behavior_server]: backup failed
+[WARN] [1796129425.936757355] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[INFO] [1796129425.955799729] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[INFO] [1796129425.956458007] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129426.920217404] [planner_server]: GridBased plugin failed to plan from (-0.14, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129426.920281200] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129426.935950129] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129427.918748453] [planner_server]: GridBased plugin failed to plan from (-0.14, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129427.918812916] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129427.936061641] [behavior_server]: Running spin
+[INFO] [1796129427.936173641] [behavior_server]: Turning 1.57 for spin behavior.
+[INFO] [1796129432.536547853] [behavior_server]: spin completed successfully
+[WARN] [1796129432.556850393] [planner_server]: GridBased plugin failed to plan from (-0.13, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129432.556905615] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129432.566588116] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129432.918030965] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.8553 Hz
+[INFO] [1796129432.936102301] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1796129434.036260149] [controller_server]: Passing new path to controller.
+[INFO] [1796129435.036290795] [controller_server]: Passing new path to controller.
+[WARN] [1796129435.986819098] [planner_server]: GridBased plugin failed to plan from (-0.12, 0.10) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129435.986884616] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129435.995947821] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129436.917083951] [planner_server]: GridBased plugin failed to plan from (-0.12, 0.14) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129436.917216507] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129436.936278065] [controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1796129436.936352825] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1796129436.937243547] [controller_server]: Optimizer reset
+[INFO] [1796129436.938860751] [behavior_server]: Running wait
+[INFO] [1796129441.939272890] [behavior_server]: wait completed successfully
+[WARN] [1796129441.956138651] [planner_server]: GridBased plugin failed to plan from (-0.12, 0.17) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129441.956191540] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796129441.966742819] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1796129442.919171664] [planner_server]: GridBased plugin failed to plan from (-0.12, 0.17) to (1.05, 0.84): "Failed to create plan with tolerance of: 0.500000"
+[WARN] [1796129442.919232701] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[WARN] [1796129442.945670242] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1796129442.946051909] [bt_navigator]: Goal failed
+[INFO] [1796129443.055331719] [foxglove_bridge]: publishing connection graph
+[INFO] [1796129443.582566730] [foxglove_bridge]: publishing connection graph
+
+[WARN] [1796129463.502463011] [rclcpp]: Failed to get parameters: parameter 'dock_database' is not initialized
+
+[WARN] [1796129463.524570513] [rclcpp]: Failed to get parameters: parameter 'FootprintApproach.max_points' is not initialized
+

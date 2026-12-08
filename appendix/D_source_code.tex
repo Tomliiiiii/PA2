@@ -3,6 +3,8 @@
 
 The bridge node is a ROS2 Python package (\texttt{ament\_python}) named \texttt{rasprover\_bridge}. It is built with \texttt{colcon build} inside the ROS2 container. The bridge node is started by the launch file \texttt{robot.launch.py} together with the lidar driver, the URDF and the camera, and the whole system is started with \texttt{bringup.launch.py} (Listings~\ref{lst:launch} and~\ref{lst:bringuplaunch}). The calibrated distance scale is passed to the bridge node as parameter \texttt{odom\_scale} in \texttt{robot.launch.py}.
 
+The complete code, including the launch files and the URDF, is also available in the GitHub repository of this work (\url{https://github.com/Tomliiiiii/PA2}) in the folder \texttt{code}.
+
 The container was created with the following command on the Raspberry Pi:
 
 \begin{lstlisting}[language=bash, numbers=none, caption={Creation of the ROS2 container.}, label={lst:docker}]

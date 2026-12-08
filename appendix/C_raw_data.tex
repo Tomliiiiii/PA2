@@ -1,9 +1,13 @@
-\chapter{Videos and Maps of the Experiments}
+\chapter{Raw Data of the Experiments}
 \label{app:rawdata}
 \label{app:videos}
 
-All runs of the experiments were filmed. The videos are stored in the OneDrive folder \emph{PA2\_Testcases\_videos}:
+All runs of the experiments were filmed. The videos are stored in the OneDrive folder \emph{PA2\_\allowbreak Testcases\_\allowbreak videos}:
 
 \url{https://zhaw-my.sharepoint.com/:f:/g/personal/badertim_students_zhaw_ch/IgDSbu0AMUn7RZ8hkspVyWz0AR0SyUP7sJZxUemcRSTRZ2c}
 
-The maps saved at the end of the five runs of Experiment~1 are stored in the repository in the folder \texttt{data/exp1\_maps}. Each map consists of an image file (\texttt{.pgm}) and a description file (\texttt{.yaml}).
+The maps saved at the end of the five runs of Experiment~1 are stored in the GitHub repository of this work (\url{https://github.com/Tomliiiiii/PA2}) in the folder \texttt{data/exp1\_maps}. Each map consists of an image file (\texttt{.pgm}) and a description file (\texttt{.yaml}).
+
+The folders \texttt{data/exp1\_logs}, \texttt{data/exp2\_logs} and \texttt{data/exp3\_logs} in the same repository contain the log files of all nodes of each run, merged into one file and sorted by time (\texttt{runN.txt} for Experiments~1 and~3, \texttt{goalN.txt} for the five goals of Experiment~2). The files show the goals, the state and the time of each run. For Experiments~2 and~3, the terminal output of the action client was not saved. The number of recoveries, the distance to the goal and the heading deviation were taken from its feedback, which is not part of these files.
+
+The photos and the terminal output of the five runs of Experiment~4 are stored in the same repository. The folder \texttt{data/exp4\_photos} contains one subfolder for each run with the photos saved by \texttt{PhotoAtWaypoint}. The first number in the file name is the index of the waypoint, starting at 0. In run 5, only the photo at the third waypoint was saved. The folder \texttt{data/exp4\_logs} contains the output of the system (\texttt{system\_runN.txt}) and of the mission (\texttt{mission\_runN.txt}) for each run.
