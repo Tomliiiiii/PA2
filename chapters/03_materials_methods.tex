@@ -67,7 +67,7 @@ The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image start
 \label{sec:bridge}
 \label{sec:protocol}
 
-Waveshare does not provide a ROS2 driver for the robot, so a bridge node (\texttt{rasprover\_bridge}) was written in Python (Fig.~\ref{fig:bridge}, code in Appendix~\ref{app:code}). It translates between the standard ROS2 topics and the commands of the ESP32.
+Waveshare provides a ROS2 workspace for its UGV robots~\citep{waveshare_ugv_ws}. It is made for ROS2 Humble on Ubuntu and only lists the UGV Rover and the UGV Beast, so a separate bridge node (\texttt{rasprover\_bridge}) was written in Python (Fig.~\ref{fig:bridge}, code in Appendix~\ref{app:code}). It translates between the standard ROS2 topics and the commands of the ESP32.
 
 \begin{figure}[H]
   \centering
@@ -76,7 +76,7 @@ Waveshare does not provide a ROS2 driver for the robot, so a bridge node (\textt
   \label{fig:bridge}
 \end{figure}
 
-The ESP32 is controlled over UART with one JSON message per line~\citep{waveshare_rasprover} (commands in Appendix~\ref{app:commands}). At the start, the node tells the firmware which robot it runs on (chassis type) and switches on the continuous feedback, so that the ESP32 sends the values of its sensors on its own. Then the robot has to stand still for \SI{2}{\second}, while the node measures the offset of the gyroscope. After that, the node sends the velocity from \texttt{/cmd\_vel} to the ESP32 every \SI{50}{\milli\second}. If no new velocity arrives on \texttt{/cmd\_vel} for \SI{0.5}{\second}, it sends a stop command. The firmware also stops the motors by itself when no command arrives for some time~\citep{waveshare_rasprover}, so the robot stops even if the bridge node crashes.
+The ESP32 is controlled over UART with JSON messages~\citep{waveshare_rasprover} (commands in Appendix~\ref{app:commands}). At the start, the node tells the firmware which robot it runs on (chassis type) and switches on the continuous feedback, so that the ESP32 sends the values of its sensors on its own. Then the robot has to stand still for \SI{2}{\second}, while the node measures the offset of the gyroscope. After that, the node sends the velocity from \texttt{/cmd\_vel} to the ESP32 every \SI{50}{\milli\second}. If no new velocity arrives on \texttt{/cmd\_vel} for \SI{0.5}{\second}, it sends a stop command. The firmware also stops the motors by itself when no command arrives for some time~\citep{waveshare_rasprover}, so the robot stops even if the bridge node crashes.
 
 The ESP32 sends back the wheel speeds, the distance driven by each side, the raw values of the IMU and the battery voltage. Their units are not documented and had to be found with tests (Section~\ref{sec:calibration_method}).
 
@@ -87,20 +87,14 @@ The node publishes the odometry on \texttt{/odom} and as the transform from \tex
 \label{sec:calibration_method}
 \label{sec:validation_method}
 
-The documentation of the firmware does not give the units of the feedback values. They were therefore determined with simple reference tests on a smooth floor:
-\begin{itemize}
-  \item \textbf{Distance counters:} The robot drove about \SI{1}{\metre} forward and back at \SI{0.3}{\metre\per\second}. The change of the counters was compared with the distance measured with a measuring tape.
-  \item \textbf{Accelerometer:} The values were read with the robot standing normally and upside down, which corresponds to $+1\,g$ and $-1\,g$.
-  \item \textbf{Gyroscope:} The offset was averaged at standstill. For the scale factor, the robot turned on the spot at \SI{1.5}{\radian\per\second} for \SI{3}{\second}, and the integrated values were divided by the turned angle.
-\end{itemize}
-The turned angle could only be estimated visually. For the odometry, this is accurate enough, because SLAM Toolbox corrects the remaining errors with the transform from \texttt{map} to \texttt{odom} (Section~\ref{sec:theory_slam}).
+The documentation of the firmware does not give the units of the feedback values, so they were determined with simple reference tests on a smooth floor. For the distance counters, the robot drove about \SI{1}{\metre} forward and back at \SI{0.3}{\metre\per\second}, and the change of the counters was compared with the distance measured with a measuring tape. The accelerometer values were read with the robot standing normally and upside down, which corresponds to $+1\,g$ and $-1\,g$. For the gyroscope, the offset was averaged at standstill. To find its scale factor, the robot turned on the spot at \SI{1.5}{\radian\per\second} for \SI{3}{\second}, and the integrated values were divided by the turned angle. This angle could only be estimated visually. For the odometry, this is accurate enough, because SLAM Toolbox corrects the remaining errors with the transform from \texttt{map} to \texttt{odom} (Section~\ref{sec:theory_slam}).
 
 Finally, the whole bridge node was tested to check whether the odometry is correct with these factors. A straight drive of about \SI{1}{\metre} checks the distance from the wheel encoders, and a turn of about \SI{90}{\degree} on the spot checks the heading from the gyroscope. For this test, it does not matter how exactly the robot is driven, because the odometry is compared with the movement that the robot actually made. The driven distance was measured with a measuring tape, and the turned angle was estimated visually.
 
 \section{Lidar}
 \label{sec:lidar_method}
 
-The lidar is connected to a USB port of the Raspberry Pi with its USB--UART adapter, and the driver \texttt{sllidar\_ros2} from Slamtec publishes the scans on \texttt{/scan}. The Raspberry Pi is powered by the driver board and not by its official power supply. In this case, the Raspberry Pi~5 limits the current of its USB ports, and the lidar could not start. The limit was therefore switched off in \texttt{/boot/firmware/config.txt} with \texttt{usb\_max\_current\_enable=1}.
+The lidar is connected to a USB port of the Raspberry Pi with its USB--UART adapter, and the driver \texttt{sllidar\_ros2} from Slamtec publishes the scans on \texttt{/scan}. The Raspberry Pi is powered by the driver board and not by its official power supply. In this case, the Raspberry Pi~5 limits the current of its USB ports, and the lidar could not start. This limit was switched off in \texttt{/boot/firmware/config.txt} with \texttt{usb\_max\_current\_enable=1}.
 
 The lidar is mounted with an adapter plate, which was designed in FreeCAD and printed from PLA on a Bambu Lab P1S 3D printer (Fig.~\ref{fig:mount}). The plate is \SI{5}{\milli\metre} thick and has one hole pattern for the lidar and one for the robot. The centre of the lidar is about \SI{1}{\centi\metre} in front of the centre of the robot, the scan plane is about \SI{19}{\centi\metre} above the floor, and the lidar is turned by \SI{180}{\degree} (Section~\ref{sec:lidar_results}).
 
@@ -120,7 +114,7 @@ The lidar is mounted with an adapter plate, which was designed in FreeCAD and pr
   \label{fig:mount}
 \end{figure}
 
-The position of the lidar is described in the robot model. For this, the official URDF (Unified Robot Description Format) of the RaspRover was used~\citep{waveshare_ugv_ws}, a file that describes the parts of the robot and their positions. The pan-tilt camera was removed from it, because it is not mounted on this robot, and the frame \texttt{laser} was added at the measured position and turned by \SI{180}{\degree}. The top frame of the model is \texttt{base\_footprint}, the point on the floor below the centre of the robot. The bridge node therefore publishes the odometry to \texttt{base\_footprint}, so that all frames form one chain from \texttt{map} to \texttt{laser}.
+The position of the lidar is described in the robot model. For this, the official URDF (Unified Robot Description Format) of the RaspRover was used~\citep{waveshare_ugv_ws}, a file that describes the parts of the robot and their positions. The pan-tilt camera was removed from it, because it is not mounted on this robot, and the frame \texttt{laser} was added at the measured position and turned by \SI{180}{\degree}. The top frame of the model is \texttt{base\_footprint}, the point on the floor below the centre of the robot, so the bridge node publishes the odometry to this frame. This way, all frames form one chain from \texttt{map} to \texttt{laser}.
 
 \section{Visualisation with Foxglove}
 \label{sec:foxglove_method}
@@ -132,21 +126,16 @@ Foxglove is an application for visualising robot data. It was used to look at th
 
 SLAM Toolbox was run in the asynchronous online mode, so it does not fall behind when the Raspberry Pi cannot process every scan. The map resolution was set to \SI{0.05}{\metre} and the maximum laser range to \SI{12}{\metre}, which is the upper limit of the lidar. The lower limit is \SI{0.2}{\metre}, so the lidar does not see objects closer than this~\citep{slamtec_a2m12}. Maps were saved with \texttt{map\_saver\_cli}.
 
-Nav2 runs together with SLAM Toolbox, which provides the map and the position of the robot~\citep{nav2_docs}, so no saved map is needed. Because the map grows while driving, the planner is allowed to plan through unknown areas (\texttt{allow\_unknown}). If the goal itself cannot be reached, the planner plans to the nearest free point within \SI{0.5}{\metre}. MPPI was used as controller. To save computing power, the number of sampled trajectories was reduced to 1000 and the visualisation was switched off.
+Nav2 runs together with SLAM Toolbox, which provides the map and the position of the robot~\citep{nav2_docs}, so no saved map is needed. Because the map grows while driving, the planner is allowed to plan through unknown areas (\texttt{allow\_unknown}). If the goal itself cannot be reached, the planner plans to the nearest free point within \SI{0.5}{\metre}. MPPI was used as controller. To save computing power, the number of sampled trajectories was reduced from 2000 to 1000 and the visualisation was switched off.
 
-In the first tests, five problems appeared, which were solved by changing parameters of Nav2:
-\begin{itemize}
-  \item \textbf{Size of the robot:} Nav2 treats the robot as a circle and keeps a safety zone around obstacles (inflation radius). At first, the default values of Nav2 were used, which are meant for a larger robot. The radius was reduced to the real size of the RaspRover (\SI{0.14}{\metre} instead of \SI{0.22}{\metre}) and the inflation radius from \SI{0.70}{\metre} to \SI{0.30}{\metre}.
-  \item \textbf{Turning:} MPPI turned the robot with many small forward and backward movements. Therefore, the Rotation Shim Controller was put in front of it. When the path points more than \SI{45}{\degree} away from the direction of the robot, it first turns the robot on the spot. At the goal, it turns the robot into the final heading.
-  \item \textbf{Computing power:} MPPI simulates and rates many possible trajectories in every cycle. At \SI{20}{\hertz}, there are only \SI{50}{\milli\second} for this, which was too short for the Raspberry Pi. The controller rate was reduced to \SI{10}{\hertz}.
-  \item \textbf{Aborted goals:} Nav2 aborts a goal if the robot does not move a minimum distance within a certain time (progress checker). During slow manoeuvres around obstacles, this happened too early. The robot now has to move \SI{0.25}{\metre} in \SI{20}{\second} instead of \SI{0.5}{\metre} in \SI{10}{\second}.
-  \item \textbf{Goal tolerance:} A goal counts as reached when the robot is closer than this distance. With \SI{0.25}{\metre}, \texttt{explore\_lite} got stuck: it chose a frontier only \SI{18}{\centi\metre} away, Nav2 reported it as reached at once, and the same frontier was chosen again many times per second. The tolerance was reduced to \SI{0.10}{\metre}.
-\end{itemize}
+After the first tests (Section~\ref{sec:nav_results}), several parameters of Nav2 were changed. Nav2 treats the robot as a circle and keeps a safety zone around obstacles (inflation radius). At first, the values of the example configuration of Nav2 were used, which are meant for a larger robot. The radius was reduced to the real size of the RaspRover (\SI{0.14}{\metre} instead of \SI{0.22}{\metre}) and the inflation radius from \SI{0.70}{\metre} to \SI{0.30}{\metre}. To make the robot turn smoothly, the Rotation Shim Controller was put in front of MPPI. When the path points more than \SI{45}{\degree} away from the direction of the robot, it first turns the robot on the spot, and at the goal, it turns the robot into the final heading. MPPI simulates and rates many trajectories in every cycle. At \SI{20}{\hertz}, there are only \SI{50}{\milli\second} for this, which was too short for the Raspberry Pi, so the controller rate was reduced to \SI{10}{\hertz}.
+
+Nav2 aborts a goal if the robot does not move a minimum distance within a certain time (progress checker). During slow manoeuvres around obstacles, this happened too early, so the robot now has to move \SI{0.25}{\metre} in \SI{20}{\second} instead of \SI{0.5}{\metre} in \SI{10}{\second}. A goal counts as reached when the robot is closer than the goal tolerance. With \SI{0.25}{\metre}, \texttt{explore\_lite} got stuck: it chose a frontier only \SI{18}{\centi\metre} away, Nav2 reported it as reached at once, and the same frontier was chosen again many times per second. The tolerance was reduced to \SI{0.10}{\metre}.
 
 \section{Exploration}
 \label{sec:exploration_method}
 
-\texttt{explore\_lite} is part of \texttt{m-explore-ros2}, the ROS2 version of the original package. It is not available as a ready-made package for Jazzy and was therefore built from source~\citep{m_explore}. It was started with its default parameters as soon as Nav2 was ready. Its launch file sets \texttt{use\_sim\_time} to \texttt{true}, so the node uses the clock of a simulation instead of the real time. On the real robot, there is no simulation, so this clock did not run. The progress timeout never ran out, and unreachable frontiers were never put on the blacklist. Therefore, \texttt{explore\_lite} was started with \texttt{use\_sim\_time:=false}.
+\texttt{explore\_lite} is part of \texttt{m-explore-ros2}, the ROS2 version of the original package. It is not available as a ready-made package for Jazzy, so it was built from source~\citep{m_explore}. It was started with its default parameters as soon as Nav2 was ready. Its launch file sets \texttt{use\_sim\_time} to \texttt{true}, so the node uses the clock of a simulation instead of the real time. On the real robot, there is no simulation, so this clock did not run. The progress timeout never ran out, and unreachable frontiers were never put on the blacklist. Therefore, \texttt{explore\_lite} was started with \texttt{use\_sim\_time:=false}.
 
 \section{Camera}
 \label{sec:camera}

@@ -4,7 +4,7 @@
 \section{Commissioning}
 \label{sec:commissioning}
 
-At the start, the Raspberry Pi only started with an external power supply, and had no connection to the robot. The 40-pin header of the Raspberry Pi was not properly connected to the driver board, so the Raspberry Pi got no power and no connection to the driver board. After the Raspberry Pi was plugged onto the driver board, it started from the battery. First tests showed that the robot accepts commands and sends feedback.
+At the start, the Raspberry Pi only started with an external power supply and had no connection to the robot. The reason was that its 40-pin header was not properly connected to the driver board. After the Raspberry Pi was plugged onto the driver board, it started from the battery. First tests showed that the robot accepts commands and sends feedback.
 
 \section{Calibration and test of the bridge node}
 \label{sec:feedback_results}
@@ -45,6 +45,6 @@ At the first start, the driver connected to the lidar, but the scan did not star
 
 Before the experiments, the system was set up and adjusted in first tests in a living room. In one of the first explorations, the robot drove over a door threshold and fell, because the lidar cannot see things below its scanning plane. With the door closed off, the robot explored the room on its own in about \SI{2}{\minute}, and it reached three goals in the finished map in about 13 to \SI{21}{\second}.
 
-These initial tests also showed several problems, which led to the changes in Section~\ref{sec:slam_method}. With Nav2, the robot did not turn smoothly, but with many small forward and backward movements. Without Nav2, a constant turning command of \SI{1.6}{\radian\per\second} turned it smoothly, so the problem was the controller and not the hardware. Therefore, the Rotation Shim Controller was added. At first, the rotation still stopped and started again, until the acceleration limit of this controller was raised from 2.5 to \SI{10}{\radian\per\second\squared}. The Raspberry Pi also had problems with the computing load. At a controller rate of \SI{20}{\hertz}, the log often showed \emph{Control loop missed its desired rate}. At \SI{10}{\hertz}, this message did almost never appear.
+These initial tests also showed several problems, which led to the changes in Section~\ref{sec:slam_method}. With Nav2, the robot did not turn smoothly, but with many small forward and backward movements. Without Nav2, a constant turning command of \SI{1.6}{\radian\per\second} turned it smoothly, so the problem was the controller and not the hardware. With the Rotation Shim Controller (Section~\ref{sec:slam_method}), the rotation still stopped and started again at first, until the acceleration limit of this controller was raised from 2.5 to \SI{10}{\radian\per\second\squared}. The Raspberry Pi also had problems with the computing load. At a controller rate of \SI{20}{\hertz}, the log often showed \emph{Control loop missed its desired rate}. At \SI{10}{\hertz}, this message almost never appeared.
 
 Near obstacles, the controller sent very small commands (below \SI{0.05}{\metre\per\second}), and detours took several minutes. 
