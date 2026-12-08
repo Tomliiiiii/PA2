@@ -4,7 +4,14 @@
 \section{Robot platform}
 \label{sec:platform}
 
-The robot is a Waveshare RaspRover with a Raspberry Pi~5~\citep{waveshare_rasprover}. It was used instead of rebuilding the chassis of the previous work~\citep{graham2024} because it already has four driven wheels with encoders. A Slamtec RPLIDAR A2M12 lidar was added to measure the environment~\citep{slamtec_a2m12}.
+The robot is a Waveshare RaspRover with a Raspberry Pi~5~\citep{waveshare_rasprover}. It was used instead of rebuilding the chassis of the previous work~\citep{graham2024} because it already has four driven wheels with encoders. A Slamtec RPLIDAR A2M12 lidar was added to measure the environment~\citep{slamtec_a2m12} (Fig.~\ref{fig:rover}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{figures/rasprover.jpg}
+  \caption{The RaspRover used in this work, with the RPLIDAR A2M12 on the 3D-printed adapter plate (blue) and the USB camera.}
+  \label{fig:rover}
+\end{figure}
 
 The Raspberry Pi runs ROS2, and an ESP32 on the driver board controls the motors and reads the sensors (Fig.~\ref{fig:architecture}). The Raspberry Pi is mounted on the driver board, from which it gets the \SI{5}{\volt} supply and the UART connection to the ESP32~\citep{waveshare_rasprover}. The power comes from three 18650 lithium-ion cells. In Table~\ref{tab:components} the sensors and actuators are listed.
 
