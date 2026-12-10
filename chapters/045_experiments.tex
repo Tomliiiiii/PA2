@@ -218,7 +218,7 @@ mv /ros2_ws/photos /ros2_ws/photos_runN && mkdir /ros2_ws/photos
 \end{lstlisting}
 
 \subsection{Results}
-All five missions ended with \emph{succeeded}, and the robot drove to all 15 waypoints (Fig.~\ref{fig:exp_photo_maps}). Each mission took 35 to \SI{45}{\second}, and Nav2 never reported a missed control rate. Most of the photos, however, were wrong (Table~\ref{tab:exp_photo_results}, Fig.~\ref{fig:exp_photo_examples}). Only one of the 15 photos, at waypoint 2 in run 2, shows the view at the waypoint.
+All five missions ended with \emph{succeeded}, and the robot drove to all 15 waypoints (Fig.~\ref{fig:exp_photo_maps}). Each mission took 35 to \SI{45}{\second}, and Nav2 never reported a missed control rate. Most of the photos, however, were wrong (Table~\ref{tab:exp_photo_results}, Fig.~\ref{fig:exp_photo_examples}). Only one photo, at waypoint 2 in run 2, shows the view at the waypoint.
 
 \begin{figure}[H]
   \centering
@@ -251,7 +251,7 @@ All five missions ended with \emph{succeeded}, and the robot drove to all 15 way
   \label{fig:exp_photo_examples}
 \end{figure}
 
-All photos at waypoint 1 show the view from the start position. In four runs, the photo at waypoint 3 is the same image as the one before, only with red and blue swapped. In run 3, the photos at waypoints 1 and 3 are even the same file. Three photos are blurred, so they were taken while the robot was still moving. In run 5, the plugin had no image yet at waypoints 1 and 2. It reported \emph{Unrecognized image encoding}.
+In runs 1 to 4, the photo at waypoint 1 shows the view from the start position. In four runs, the photo at waypoint 3 is the same image as the one before, only with red and blue swapped. In run 3, the photos at waypoints 1 and 3 are even the same file. Three photos are blurred, so they were taken while the robot was still moving. In run 5, the plugin had no image yet at waypoints 1 and 2. It reported \emph{Unrecognized image encoding}.
 
 \subsection{Discussion}
 Without obstacles, the navigation itself worked well, and the camera did not slow down Nav2. The photos were the problem. The plugin does not take a new photo at the waypoint. Instead, it saves the last image it has received. The camera sends one image per second, but new images rarely arrived at the waypoint follower. In run 3, not a single new image arrived during the whole mission. When the plugin saves the same image a second time, red and blue are swapped, so the photos with swapped colours are old images. 
