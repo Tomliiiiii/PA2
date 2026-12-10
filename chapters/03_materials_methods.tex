@@ -4,7 +4,7 @@
 \section{Robot platform}
 \label{sec:platform}
 
-The robot is a Waveshare RaspRover with a Raspberry Pi~5~\citep{waveshare_rasprover}. It was used instead of rebuilding the chassis of the previous work~\citep{graham2024} because it already has four driven wheels with encoders. A Slamtec RPLIDAR A2M12 lidar was added to measure the environment~\citep{slamtec_a2m12} (Fig.~\ref{fig:rover}).
+The robot is a Waveshare RaspRover with a Raspberry Pi~5~\citep{waveshare_rasprover}. It was used instead of rebuilding the chassis of the previous work~\citep{graham2024} because it already has four driven wheels with encoders. A Slamtec RPLIDAR A2M12 lidar was added to measure the environment~\citep{slamtec_a2m12}. Fig.~\ref{fig:rover} shows the robot with the lidar on top and the USB camera at the front.
 
 \begin{figure}[H]
   \centering
@@ -13,7 +13,7 @@ The robot is a Waveshare RaspRover with a Raspberry Pi~5~\citep{waveshare_raspro
   \label{fig:rover}
 \end{figure}
 
-The Raspberry Pi runs ROS2, and an ESP32 on the driver board controls the motors and reads the sensors (Fig.~\ref{fig:architecture}). The Raspberry Pi is mounted on the driver board, from which it gets the \SI{5}{\volt} supply and the UART connection to the ESP32~\citep{waveshare_rasprover}. The power comes from three 18650 lithium-ion cells. In Table~\ref{tab:components} the sensors and actuators are listed.
+The Raspberry Pi runs ROS2, and an ESP32 on the driver board controls the motors and reads the sensors (Fig.~\ref{fig:architecture}). The Raspberry Pi is mounted on the driver board, from which it gets the \SI{5}{\volt} supply and the UART connection to the ESP32~\citep{waveshare_rasprover}. The power comes from three 18650 lithium-ion cells. Fig.~\ref{fig:architecture} and Table~\ref{tab:components} show the components and how they are connected. The Raspberry Pi is the main computer. The lidar and the camera are connected to it over USB, and the laptop over WLAN. All other components are connected to the ESP32: it drives the four motors with PWM, reads their encoders and reads the IMU over I\textsuperscript{2}C. The Raspberry Pi gets all these values from the ESP32 over UART and does not access the motors or the IMU directly.
 
 \begin{figure}[H]
   \centering
@@ -45,7 +45,7 @@ The Raspberry Pi runs ROS2, and an ESP32 on the driver board controls the motors
 \section{Software environment}
 \label{sec:software}
 
-The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image starts a web app for remote control, which blocks the serial port to the ESP32, so the autostart of the app was disabled. ROS2 Jazzy was used because it is a long-term support release, as recommended in the previous work~\citep{graham2024}. Jazzy is made for Ubuntu~24.04, and there are no installation packages for Raspberry Pi OS. It was therefore run in a Docker container based on the official image \texttt{ros:jazzy-ros-base}, so the Waveshare image did not have to be changed. The container uses the network of the Raspberry Pi and has access to the serial ports of the ESP32 and the lidar. The ROS2 workspace is a folder on the Raspberry Pi that is mounted into the container. Table~\ref{tab:packages} lists the added packages.
+The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image starts a web app for remote control, which blocks the serial port to the ESP32, so the autostart of the app was disabled. ROS2 Jazzy was used because it is a long-term support release, as recommended in the previous work~\citep{graham2024}. Jazzy is made for Ubuntu~24.04, and there are no installation packages for Raspberry Pi OS. It was therefore run in a Docker container based on the official image \texttt{ros:jazzy-ros-base}, so the Waveshare image did not have to be changed. The container uses the network of the Raspberry Pi and has access to the serial ports of the ESP32 and the lidar. The ROS2 workspace is a folder on the Raspberry Pi that is mounted into the container. Table~\ref{tab:packages} lists the packages that were added to the container. Most of them were installed as ready-made packages with apt. The driver of the lidar, \texttt{explore\_lite} and the own package \texttt{rasprover\_bridge} were built from the source code.
 
 \begin{table}[H]
   \centering
@@ -74,7 +74,7 @@ The Raspberry Pi runs the Raspberry Pi OS image from Waveshare. This image start
 \label{sec:bridge}
 \label{sec:protocol}
 
-Waveshare provides a ROS2 workspace for its UGV robots~\citep{waveshare_ugv_ws}. It is made for ROS2 Humble on Ubuntu and only lists the UGV Rover and the UGV Beast, so a separate bridge node (\texttt{rasprover\_bridge}) was written in Python (Fig.~\ref{fig:bridge}, code in Appendix~\ref{app:code}). It translates between the standard ROS2 topics and the commands of the ESP32.
+Waveshare provides a ROS2 workspace for its UGV robots~\citep{waveshare_ugv_ws}. It is made for ROS2 Humble on Ubuntu and only lists the UGV Rover and the UGV Beast, so a separate bridge node (\texttt{rasprover\_bridge}) was written in Python (code in Appendix~\ref{app:code}). It translates between the standard ROS2 topics and the commands of the ESP32. Fig.~\ref{fig:bridge} shows the topics that it receives and publishes.
 
 \begin{figure}[H]
   \centering
@@ -83,7 +83,7 @@ Waveshare provides a ROS2 workspace for its UGV robots~\citep{waveshare_ugv_ws}.
   \label{fig:bridge}
 \end{figure}
 
-The ESP32 is controlled over UART with JSON messages~\citep{waveshare_rasprover}. At the start, the node tells the firmware which robot it runs on (chassis type) and switches on the continuous feedback, so that the ESP32 sends the values of its sensors on its own. Then the robot has to stand still for \SI{2}{\second}, while the node measures the offset of the gyroscope. After that, the node sends the velocity from \texttt{/cmd\_vel} to the ESP32 every \SI{50}{\milli\second}. If no new velocity arrives on \texttt{/cmd\_vel} for \SI{0.5}{\second}, it sends a stop command. The firmware also stops the motors by itself when no command arrives for some time~\citep{waveshare_rasprover}.
+The ESP32 is controlled over UART with JSON messages~\citep{waveshare_rasprover}. The commands that were used are listed in Table~\ref{tab:commandref}. At the start, the node tells the firmware which robot it runs on (chassis type) and switches on the continuous feedback, so that the ESP32 sends the values of its sensors on its own. Then the robot has to stand still for \SI{2}{\second}, while the node measures the offset of the gyroscope. After that, the node sends the velocity from \texttt{/cmd\_vel} to the ESP32 every \SI{50}{\milli\second}. If no new velocity arrives on \texttt{/cmd\_vel} for \SI{0.5}{\second}, it sends a stop command. The firmware also stops the motors by itself when no command arrives for some time~\citep{waveshare_rasprover}.
 
 The ESP32 sends back the wheel speeds, the distance driven by each side, the raw values of the IMU and the battery voltage. Their units are not documented and had to be found with tests (Section~\ref{sec:calibration_method}).
 
@@ -121,12 +121,16 @@ The lidar is mounted with an adapter plate, which was designed in FreeCAD and pr
   \label{fig:mount}
 \end{figure}
 
-The position of the lidar is described in the robot model. For this, the official URDF (Unified Robot Description Format) of the RaspRover was used~\citep{waveshare_ugv_ws}, a file that describes the parts of the robot and their positions. The pan-tilt camera was removed from it, because it is from a different model, and the frame \texttt{laser} was added at the measured position and turned by \SI{180}{\degree}. The top frame of the model is \texttt{base\_footprint}, the point on the floor below the centre of the robot, so the bridge node publishes the odometry to this frame. 
+The position of the lidar is described in the robot model. For this, the official URDF of the RaspRover was used~\citep{waveshare_ugv_ws}, a file that describes the parts of the robot and their positions. The pan-tilt camera was removed from it, because it is from a different model, and the frame \texttt{laser} was added at the measured position and turned by \SI{180}{\degree}. The top frame of the model is \texttt{base\_footprint}, the point on the floor below the centre of the robot, so the bridge node publishes the odometry to this frame. 
 
 \section{Visualisation with Foxglove}
 \label{sec:foxglove_method}
 
-Foxglove is an application for visualising robot data. It was used to look at the data of the robot and to send goals. The \texttt{foxglove\_bridge} on the robot provides the ROS2 topics over a WebSocket connection, so the Foxglove app on the laptop can show them and also publish messages~\citep{foxglove_bridge}. In the 3D panel, the scan, the map, the frames and the frontiers of \texttt{explore\_lite} were shown. Goals were set with the \emph{2D pose} tool, which publishes on \texttt{/goal\_pose}, and Nav2 then drives the robot to this goal.
+Foxglove is a platform for the visualisation and debugging of robot data. It supports ROS2 directly and can show live data from a robot as well as recorded data. To use it, a free Foxglove account is needed, and the app runs in the browser or as a desktop app~\citep{foxglove_bridge}. In this work, the desktop app was used instead of RViz, the 3D visualisation tool of ROS2~\citep{macenski2022}, because the laptop runs Windows and RViz needs a ROS2 installation, while Foxglove only needs the app.
+
+The connection to the robot works over the node \texttt{foxglove\_bridge}, which runs on the robot. It provides the ROS2 topics over a WebSocket connection, so Foxglove can show them and also publish messages~\citep{foxglove_bridge}. The app connects directly to this bridge over the network of the robot.
+
+It was needed during the whole work. In the 3D panel, the scan of the lidar, the map, the frames of the robot and the frontiers of \texttt{explore\_lite} were shown. In this view, the sensors could be checked during the commissioning, for example the orientation of the lidar and the drift of the gyroscope (Chapter~\ref{ch:results}). Goals for Nav2 were set with the \emph{2D pose} tool, which publishes on \texttt{/goal\_pose}, and Nav2 then drives the robot to this goal. For a short time, the camera image was also shown in an image panel (Section~\ref{sec:camera}). At the end of each run of the experiments, a screenshot of the map was taken in Foxglove (Section~\ref{sec:exp_general}). In this way, Foxglove took over the monitoring of the robot and the sending of goals.
 
 \section{Mapping and navigation}
 \label{sec:slam_method}
@@ -152,7 +156,7 @@ At each waypoint, the robot should take a photo. The driver \texttt{v4l2\_camera
 \section{Overall system}
 \label{sec:model_method}
 
-The whole system is started with two launch files. \texttt{robot.launch.py} starts the nodes of the robot: the \texttt{robot\_state\_publisher}, the \texttt{joint\_state\_publisher}, the bridge node, the drivers of the lidar and the camera and, if wanted, the \texttt{foxglove\_bridge}. \texttt{bringup.launch.py} first starts \texttt{robot.launch.py}, then SLAM Toolbox after \SI{5}{\second} and Nav2 after \SI{15}{\second}. With these delays, the gyroscope offset is measured before SLAM Toolbox starts, and the transform from \texttt{map} to \texttt{odom} already exists when Nav2 starts. Fig.~\ref{fig:nodes} shows how the nodes are connected, and Table~\ref{tab:nodes} describes what they do.
+The whole system is started with two launch files. \texttt{robot.launch.py} starts the nodes of the robot: the \texttt{robot\_state\_publisher}, the \texttt{joint\_state\_publisher}, the bridge node, the drivers of the lidar and the camera and, if wanted, the \texttt{foxglove\_bridge}. \texttt{bringup.launch.py} first starts \texttt{robot.launch.py}, then SLAM Toolbox after \SI{5}{\second} and Nav2 after \SI{15}{\second}. With these delays, the gyroscope offset is measured before SLAM Toolbox starts, and the transform from \texttt{map} to \texttt{odom} already exists when Nav2 starts. Fig.~\ref{fig:nodes} shows how the nodes are connected, and Table~\ref{tab:nodes} describes what they do. All nodes run in the Docker container on the Raspberry Pi. SLAM Toolbox builds the map from the scans and the odometry, and Nav2 uses this map to drive the robot to the goals from \texttt{explore\_lite} or Foxglove. The velocity commands of Nav2 go to the bridge node, which is the only node that communicates with the ESP32.
 
 \begin{figure}[H]
   \centering
@@ -178,8 +182,22 @@ The whole system is started with two launch files. \texttt{robot.launch.py} star
     Nav2 (several nodes) & Plans a path, follows it, avoids obstacles and takes the photos at waypoints \\
     \texttt{explore\_lite} & Sends frontiers to Nav2 as goals \\
     \texttt{v4l2\_camera} & Driver of the USB camera \\
-    \texttt{foxglove\_bridge} & Connection to Foxglove on the laptop \\
+    \texttt{foxglove\_bridge} & Connection to Foxglove \\
     \texttt{teleop\_twist\_keyboard} & Driving with the keyboard (tests) \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+
+\section{Collaboration with UPM}
+\label{sec:collaboration}
+
+In the Farmbot project, the team at UPM develops the robotic arm, the firmware of its ESP32 and a mobile app for the arm. This project covers the mapping and navigation of the robot and the bridge node between ROS2 and the motor controller. The navigation does not depend on the arm, so both parts could be developed independently~\citep{farmbot_upm}.
+
+From November 2026, the two teams met online every two weeks for 30 minutes. In addition, progress was shared by email and in a common GitHub organisation, which holds one repository for each part and the notes of the meetings~\citep{farmbot_upm}. In the meetings, the state of the robot was shown, for example the first turn with lidar scans, the 3D-printed lidar mount and the navigation on the map in Foxglove. The team at UPM showed the arm, which was moved with byte commands. Since the lidar will probably not detect small plants reliably, a box will be used as a mock plant for tests~\citep{farmbot_upm}.
+
+The main goal of the UPM part is to define and document the interface between the robot and the arm. The physical integration is not required~\citep{farmbot_upm}. The arm has its own ESP32, which will be connected to the Raspberry Pi of the robot over UART. On the Raspberry Pi, a bridge node would translate the messages to ROS2, in the same way as the bridge node of this project does for the motor controller (Section~\ref{sec:bridge}). The mobile app connects to the ESP32 of the arm over Bluetooth.
+
+Two kinds of messages are planned. The arm reports its state to the robot as JSON, with the state (IDLE, BUSY, DONE or ERROR), an error code and a timestamp. The robot sends the position of the plant to the arm, either as x and y coordinates or as an angle and a distance, and the height z. All lengths are in millimetres. The reference is the robot itself, with \SI{0}{\degree} straight ahead and a range from \SI{-90}{\degree} to \SI{90}{\degree}. The acknowledgement of these messages will not be sent as JSON~\citep{farmbot_upm}.
+
+At the time of writing, some points were still open: the meaning of the error codes, the final format of the position, the format of the acknowledgement and how the arm reports that it is in a safe position for driving~\citep{farmbot_upm}. From the side of the robot, it was suggested that the arm confirms every command and reports this safe position, so that the robot knows when it is allowed to drive away.

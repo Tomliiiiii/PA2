@@ -9,11 +9,20 @@ One field where such robots could be used in the future is agriculture. There, t
 
 The project builds on a previous project at the EDXI Lab of ZHAW, in which the first steps towards a robot for plant management on green rooftops were made~\citep{graham2024}. A robot chassis and a digital twin in ROS2 were built, but the real robot had no sensors for the environment and no wheel encoders, so it could not drive on its own. For this project, the EDXI Lab provided a Waveshare RaspRover and an RPLIDAR A2M12 lidar.
 
+This project is part of Farmbot, a joint project of the EDXI Lab of ZHAW and the Universidad Politécnica de Madrid (UPM)~\citep{farmbot_upm}. The shared aim is a four-wheeled autonomous robot for agriculture that picks vegetables and removes weeds. The work is split between the two universities. At UPM, a team of four students develops a robotic arm with six degrees of freedom and a gripper, which will be mounted on the RaspRover. The team consists of Kike Revueltas, Sergio Valdivieso, Daniel McNeilis and V\'ictor Romera and is supervised by Bernardo Tabuenca. This project contributes the mapping and navigation, because the robot has to find its way to a plant before the arm can work on it. N\'oirin Graham, who did the previous project, integrates the different parts. Fig.~\ref{fig:farmbot_vision} shows how the complete robot could look.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/farmbot_vision.jpg}
+  \caption{AI-generated visualisation of the complete Farmbot robot: the RaspRover of this project with a robotic arm. Created with Gemini from a photo of the robot. The arm does not show the actual design of UPM.}
+  \label{fig:farmbot_vision}
+\end{figure}
+
 \section{Objectives}
 
 The aim of this work is to implement robot control and mapping with ROS2, so that the robot can map and navigate in the Schlosshof of ZHAW Wädenswil. All processing should run on the robot itself. Two main results are expected: first, the control of the robot and its sensors, and second, collision avoidance and mapping with the lidar.
 
-Table~\ref{tab:questions} lists the guiding questions of the project outline and where they are answered. Plant detection, additional actuators and the robotic arm that students in Madrid develop for the robot are not part of this work.
+Table~\ref{tab:questions} lists the guiding questions of the project outline and where they are answered. Plant detection and additional actuators are not part of this work. The robotic arm is developed at UPM, and its interface to the robot is described in Section~\ref{sec:collaboration}.
 
 \begin{table}[H]
   \centering
